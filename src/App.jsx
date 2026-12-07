@@ -32,6 +32,9 @@ const WeddingRSVPPage = lazy(() => import('./pages/WeddingRSVPPage'));
 const QrScannerPage = lazy(() => import('./pages/QrScannerPage'));
 const DevelopersPage = lazy(() => import('./pages/DevelopersPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const BarcodeGeneratorPage = lazy(() => import('./pages/BarcodeGeneratorPage'));
+const UtmBuilderPage = lazy(() => import('./pages/UtmBuilderPage'));
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -53,9 +56,15 @@ function ScrollHandler() {
 
 function PageLayout({ children, showHeader = true }) {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-fg focus:px-3 focus:py-2 focus:text-sm focus:text-canvas"
+      >
+        Skip to content
+      </a>
       {showHeader && <Header />}
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <main id="main" className="flex flex-1 flex-col">
         <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
       </main>
       <Footer />
@@ -64,17 +73,14 @@ function PageLayout({ children, showHeader = true }) {
 }
 
 function PrivateRoute({ children }) {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  if (loading) return <LoadingSpinner />;
   return user ? children : <Navigate to="/login" />;
 }
 
+// Public pages render immediately (and can be pre-rendered); only private
+// routes wait for the auth session to resolve.
 function AppRoutes() {
-  const { loading } = useAuth();
-
-  if (loading) {
-    return <LoadingSpinner />;
-  }
-
   return (
     <Routes>
       <Route path="/login" element={<PageLayout><Login /></PageLayout>} />
@@ -85,6 +91,9 @@ function AppRoutes() {
       <Route path="/hub/:shortId" element={<PageLayout showHeader={false}><SocialHubPage /></PageLayout>} />
       <Route path="/faq" element={<PageLayout><FaqPage /></PageLayout>} />
       <Route path="/privacy-policy" element={<PageLayout><PrivacyPolicyPage /></PageLayout>} />
+      <Route path="/terms" element={<PageLayout><TermsPage /></PageLayout>} />
+      <Route path="/barcode-generator" element={<PageLayout><BarcodeGeneratorPage /></PageLayout>} />
+      <Route path="/utm-builder" element={<PageLayout><UtmBuilderPage /></PageLayout>} />
       <Route path="/pricing" element={<PageLayout><PricingPage /></PageLayout>} />
       <Route path="/wedding-rsvp-qr-code-generator" element={<PageLayout><WeddingRSVPPage /></PageLayout>} />
       <Route path="/features" element={<PageLayout><FeaturesPage /></PageLayout>} />
@@ -115,6 +124,21 @@ function AppRoutes() {
   );
 }
 
+/** Everything except the router, so the server entry can supply a StaticRouter. */
+export function AppShell() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <ScrollHandler />
+        <div className="min-h-screen bg-canvas text-fg">
+          <AppRoutes />
+          <QrScannerModal />
+        </div>
+      </AuthProvider>
+    </ThemeProvider>
+  );
+}
+
 function App() {
   useEffect(() => {
     trackSiteVisit();
@@ -122,15 +146,7 @@ function App() {
 
   return (
     <Router>
-      <ThemeProvider>
-        <AuthProvider>
-          <ScrollHandler />
-          <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#09090B] dark:text-[#FAFAFA] transition-colors duration-200">
-            <AppRoutes />
-            <QrScannerModal />
-          </div>
-        </AuthProvider>
-      </ThemeProvider>
+      <AppShell />
     </Router>
   );
 }

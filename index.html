@@ -2,73 +2,138 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QR Gen | Create Beautiful QR Codes in Seconds</title>
-
-    <meta name="description" content="Create custom, high-resolution QR codes with embedded logos, live scan analytics, and instant SVG/PNG export. Free, fast, and no signup required." />
-    <meta name="keywords" content="QR code generator, custom QR code, branded QR, dynamic qr code, restaurant menu qr, upi qr code, qr analytics" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Free QR Code Generator with Logo &amp; Colors | QR Gen</title>
+    <meta name="description" content="Create free custom QR codes with your logo and brand colors. Export print-ready SVG or PNG, no sign-up or watermark. Dynamic QR codes with scan analytics." />
     <meta name="author" content="QR Gen" />
-    <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#FAFAFA" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://qr-generator.cloud" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBFA" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0B" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Apply saved theme before first paint to avoid a flash -->
     <script>
       try {
-        if (localStorage.getItem('qr-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
+        if (localStorage.getItem('qr-theme') === 'dark') document.documentElement.classList.add('dark');
       } catch (e) {}
     </script>
 
+    <!-- Fonts: Geist + Geist Mono. Preconnect, then load without blocking render. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+    </noscript>
 
-    <meta property="og:title" content="QR Gen | Create Beautiful QR Codes in Seconds" />
-    <meta property="og:description" content="Create custom, high-resolution QR codes with embedded logos, live scan analytics, and instant SVG/PNG export." />
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://qr-generator.cloud" />
-    <meta property="og:image" content="https://qr-generator.cloud/web-app-manifest-512x512.png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="QR Gen — Modern SaaS QR Code Platform" />
     <meta property="og:site_name" content="QR Gen" />
-
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://qr-generator.cloud" />
+    <meta property="og:title" content="Free QR Code Generator with Logo &amp; Colors | QR Gen" />
+    <meta property="og:description" content="Branded QR codes, ready to print in seconds. Add your logo and colours, export SVG or PNG, and switch to dynamic codes when you need analytics." />
+    <meta property="og:image" content="https://qr-generator.cloud/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="QR Gen — branded QR codes, ready to print" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="QR Gen | Create Beautiful QR Codes in Seconds" />
-    <meta name="twitter:description" content="Create custom, high-resolution QR codes with embedded logos, live scan analytics, and instant SVG/PNG export." />
     <meta name="twitter:site" content="@karthikboddu" />
-    <meta name="twitter:image" content="https://qr-generator.cloud/web-app-manifest-512x512.png" />
+    <meta name="twitter:title" content="Free QR Code Generator with Logo &amp; Colors | QR Gen" />
+    <meta name="twitter:description" content="Branded QR codes, ready to print in seconds. Free, no sign-up, no watermark." />
+    <meta name="twitter:image" content="https://qr-generator.cloud/og-image.png" />
 
-    <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Site-wide structured data. Page-level schema (FAQ, HowTo, Breadcrumbs) is injected by useSeo. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "QR Gen",
-        "operatingSystem": "Web",
-        "applicationCategory": "UtilityApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "sameAs": [
-          "https://qr-generator.cloud/faq",
-          "https://qr-generator.cloud/contact",
-          "https://qr-generator.cloud/about"
-        ],
-        "logo": "https://qr-generator.cloud/web-app-manifest-512x512.png",
-        "url": "https://qr-generator.cloud",
-        "description": "Create custom, high-resolution QR codes with embedded logos, live scan analytics, and instant SVG/PNG export."
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://qr-generator.cloud/#organization",
+            "name": "QR Gen",
+            "url": "https://qr-generator.cloud",
+            "logo": "https://qr-generator.cloud/web-app-manifest-512x512.png",
+            "sameAs": ["https://twitter.com/karthikboddu"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://qr-generator.cloud/#website",
+            "url": "https://qr-generator.cloud",
+            "name": "QR Gen",
+            "publisher": { "@id": "https://qr-generator.cloud/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "QR Gen",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Web",
+            "url": "https://qr-generator.cloud",
+            "description": "Free QR code generator with logo embedding, brand colors, dynamic QR codes and print-ready SVG and PNG export.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@id": "https://qr-generator.cloud/#organization" }
+          }
+        ]
       }
     </script>
+
+    <style>
+      /* Minimal pre-hydration styles so the static fallback below looks intentional */
+      html { background: #FBFBFA; color: #0B0B0C; }
+      html.dark { background: #0A0A0B; color: #F4F4F5; }
+      #root:empty { min-height: 100vh; }
+      .prerender { max-width: 760px; margin: 0 auto; padding: 120px 24px; font: 16px/1.6 Geist, system-ui, -apple-system, sans-serif; }
+      .prerender h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 16px; }
+      .prerender p { color: #56565D; margin: 0 0 24px; }
+      .prerender a { color: inherit; }
+      .prerender ul { padding-left: 18px; color: #56565D; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!--
+        Crawlable fallback. React replaces this on mount, so users never see it;
+        search engines and link previews that don't run JS still get real content.
+      -->
+      <main class="prerender">
+        <h1>Free QR Code Generator with Logo &amp; Colors</h1>
+        <p>
+          Create branded QR codes in seconds. Add your logo and brand colours, check that the code scans, and export
+          print-ready SVG or PNG. Free, with no sign-up and no watermark. Upgrade to dynamic QR codes to edit links
+          after printing and track scans.
+        </p>
+        <ul>
+          <li><a href="/generator/url-qr-generator">URL QR code generator</a></li>
+          <li><a href="/generator/dynamic-qr-generator">Dynamic QR code generator</a></li>
+          <li><a href="/generator/wifi-qr-code-generator">Wi-Fi QR code generator</a></li>
+          <li><a href="/generator/restaurant-menu-qr-code">Restaurant menu QR code</a></li>
+          <li><a href="/generator/digital-business-card-qr">vCard business card QR code</a></li>
+          <li><a href="/generator/upi-qr-generator">UPI payment QR code</a></li>
+          <li><a href="/generator/google-review-qr-code-generator">Google review QR code</a></li>
+          <li><a href="/qr-scanner">Online QR code scanner</a></li>
+          <li><a href="/bulk">Bulk QR code generator</a></li>
+          <li><a href="/pricing">Pricing</a> · <a href="/faq">FAQ</a> · <a href="/blog">Blog</a></li>
+        </ul>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

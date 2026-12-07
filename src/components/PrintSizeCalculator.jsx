@@ -17,17 +17,17 @@ function PrintSizeCalculator() {
   const recommendedExport = minQrCm >= 12 ? 'SVG Vector' : minQrCm >= 5 ? '1024px+ PNG / SVG' : '512px+ PNG';
 
   return (
-    <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 sm:p-8 shadow-card">
+    <div className="bg-surface border border-line rounded-[20px] p-6 sm:p-8 shadow-card">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#09090B] dark:text-[#FAFAFA] shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-subtle border border-line flex items-center justify-center text-fg shrink-0">
             <Ruler size={18} />
           </div>
           <div>
-            <h2 className="font-display font-bold text-xl text-[#09090B] dark:text-[#FAFAFA]">
+            <h2 className="font-display font-bold text-xl text-fg ">
               QR Print Size &amp; Distance Calculator
             </h2>
-            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">
+            <p className="text-sm text-fg-muted ">
               Calculate the minimum scannable print width using the 10:1 distance ratio.
             </p>
           </div>
@@ -41,8 +41,8 @@ function PrintSizeCalculator() {
               onClick={() => setDistanceCm(p.cm)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 distanceCm === p.cm
-                  ? 'bg-[#09090B] text-white border-[#09090B] dark:bg-[#FAFAFA] dark:text-[#09090B] dark:border-[#FAFAFA]'
-                  : 'bg-[#FAFAFA] text-[#52525B] border-[#E4E4E7] hover:text-[#09090B] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:border-white/[0.08] dark:hover:text-[#FAFAFA]'
+                  ? 'bg-fg text-canvas border-fg '
+                  : 'bg-canvas text-fg-muted border-line hover:text-fg '
               }`}
             >
               {p.label}
@@ -54,8 +54,8 @@ function PrintSizeCalculator() {
       <div className="space-y-6">
         <div>
           <div className="flex items-center justify-between text-sm mb-2">
-            <span className="text-[#52525B] dark:text-[#A1A1AA]">Expected Scanning Distance</span>
-            <span className="font-mono font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+            <span className="text-fg-muted ">Expected Scanning Distance</span>
+            <span className="font-mono font-semibold text-fg ">
               {distanceCm} cm ({(distanceCm / 100).toFixed(2)} m)
             </span>
           </div>
@@ -72,21 +72,21 @@ function PrintSizeCalculator() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4">
-            <p className="text-xs text-[#71717A]">Minimum Print Width</p>
-            <p className="font-display font-bold text-2xl text-[#09090B] dark:text-[#FAFAFA] mt-1">
-              {minQrCm} cm <span className="text-sm font-normal text-[#71717A]">({minQrIn} in)</span>
+          <div className="bg-canvas border border-line rounded-xl p-4">
+            <p className="text-xs text-fg-subtle">Minimum Print Width</p>
+            <p className="font-display font-bold text-2xl text-fg mt-1">
+              {minQrCm} cm <span className="text-sm font-normal text-fg-subtle">({minQrIn} in)</span>
             </p>
           </div>
-          <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4">
-            <p className="text-xs text-[#71717A]">Minimum Quiet Zone</p>
-            <p className="font-display font-bold text-2xl text-[#09090B] dark:text-[#FAFAFA] mt-1">
+          <div className="bg-canvas border border-line rounded-xl p-4">
+            <p className="text-xs text-fg-subtle">Minimum Quiet Zone</p>
+            <p className="font-display font-bold text-2xl text-fg mt-1">
               {quietZoneMm} mm
             </p>
           </div>
-          <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4">
-            <p className="text-xs text-[#71717A]">Recommended Export</p>
-            <p className="font-display font-bold text-lg text-[#059669] dark:text-[#10B981] mt-1.5">
+          <div className="bg-canvas border border-line rounded-xl p-4">
+            <p className="text-xs text-fg-subtle">Recommended Export</p>
+            <p className="font-display font-bold text-lg text-success mt-1.5">
               {recommendedExport}
             </p>
           </div>

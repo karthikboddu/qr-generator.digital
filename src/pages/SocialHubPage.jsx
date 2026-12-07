@@ -186,7 +186,7 @@ function SocialHubPage() {
           </div>
 
           <Link
-            to="/"
+            to="/generator/social-hub-qr-generator?ref=hub"
             style={{
               display: 'block',
               textAlign: 'center',
@@ -196,7 +196,7 @@ function SocialHubPage() {
               marginTop: 24,
             }}
           >
-            Powered by QR Gen
+            Made with QR Gen · Create your own free link page →
           </Link>
         </div>
       </main>

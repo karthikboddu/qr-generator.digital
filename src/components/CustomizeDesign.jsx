@@ -6,23 +6,23 @@ function AccordionSection({ icon, title, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[14px] overflow-hidden">
+    <div className="bg-canvas border border-line rounded-[14px] overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-[#F4F4F5]/70 dark:hover:bg-white/[0.02] transition-colors"
+        className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-subtle/70 transition-colors"
       >
         <div className="flex items-center gap-2.5">
-          <span className="text-[#52525B] dark:text-[#A1A1AA]">{icon}</span>
-          <span className="text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">{title}</span>
+          <span className="text-fg-muted ">{icon}</span>
+          <span className="text-sm font-medium text-fg ">{title}</span>
         </div>
         <ChevronRight
           size={15}
-          className={`text-[#71717A] transition-transform duration-150 ${open ? 'rotate-90' : ''}`}
+          className={`text-fg-subtle transition-transform duration-150 ${open ? 'rotate-90' : ''}`}
         />
       </button>
       {open && (
-        <div className="px-4 pb-4 pt-1 border-t border-[#E4E4E7] dark:border-white/[0.06]">
+        <div className="px-4 pb-4 pt-1 border-t border-line ">
           {children}
         </div>
       )}
@@ -36,7 +36,7 @@ function ColorSwatch({ label, value, onChange }) {
       <label className="form-label">{label}</label>
       <div className="flex items-center gap-2.5">
         <div
-          className="relative w-11 h-10 rounded-[10px] border border-[#E4E4E7] dark:border-white/[0.12] overflow-hidden shrink-0 cursor-pointer"
+          className="relative w-11 h-10 rounded-[10px] border border-line overflow-hidden shrink-0 cursor-pointer"
           style={{ backgroundColor: value }}
           title={`Select ${label.toLowerCase()}`}
         >
@@ -131,7 +131,7 @@ function CustomizeDesign({ customization, onChange }) {
                       aria-label={`Set foreground color ${color}`}
                       className={`w-6 h-6 rounded-full border transition-transform ${
                         customization.foreground.toLowerCase() === color.toLowerCase()
-                          ? 'border-[#09090B] dark:border-white scale-110 ring-2 ring-[#2563EB]/40'
+                          ? 'border-fg scale-110 ring-2 ring-brand/40'
                           : 'border-black/15 dark:border-white/20 hover:scale-105'
                       }`}
                       style={{ backgroundColor: color }}
@@ -158,7 +158,7 @@ function CustomizeDesign({ customization, onChange }) {
                       aria-label={`Set background color ${color}`}
                       className={`w-6 h-6 rounded-full border transition-transform ${
                         customization.background.toLowerCase() === color.toLowerCase()
-                          ? 'border-[#09090B] dark:border-white scale-110 ring-2 ring-[#2563EB]/40'
+                          ? 'border-fg scale-110 ring-2 ring-brand/40'
                           : 'border-black/15 dark:border-white/20 hover:scale-105'
                       }`}
                       style={{ backgroundColor: color }}
@@ -169,9 +169,9 @@ function CustomizeDesign({ customization, onChange }) {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#E4E4E7] dark:border-white/[0.06] space-y-3">
+          <div className="pt-3 border-t border-line space-y-3">
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA]">
+              <span className="text-xs font-medium text-fg ">
                 Enable 2-Color Foreground Gradient
               </span>
               <input
@@ -205,11 +205,11 @@ function CustomizeDesign({ customization, onChange }) {
       <AccordionSection icon={<Image size={15} />} title="Logo Embedding" defaultOpen>
         <div className="pt-2 space-y-4">
           {customization.logoDataURL ? (
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08]">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-surface border border-line ">
               <img src={customization.logoDataURL} alt="Embedded logo" className="logo-preview" />
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA]">Logo embedded</p>
-                <p className="text-[11px] text-[#52525B] dark:text-[#A1A1AA]">Level-H error correction active</p>
+                <p className="text-xs font-medium text-fg ">Logo embedded</p>
+                <p className="text-[11px] text-fg-muted ">Level-H error correction active</p>
               </div>
               <div className="flex items-center gap-2">
                 <label htmlFor="logo-upload-change" className="btn-secondary text-xs px-3 py-1.5 cursor-pointer">
@@ -218,7 +218,7 @@ function CustomizeDesign({ customization, onChange }) {
                 <button
                   type="button"
                   onClick={removeLogo}
-                  className="p-1.5 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-red-500 hover:bg-red-500/10 transition-colors"
+                  className="p-1.5 rounded-lg text-fg-muted hover:text-red-500 hover:bg-red-500/10 transition-colors"
                   aria-label="Remove logo"
                 >
                   <Trash2 size={14} />
@@ -241,14 +241,14 @@ function CustomizeDesign({ customization, onChange }) {
                 className="hidden"
                 id="logo-upload"
               />
-              <div className="w-9 h-9 rounded-lg bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#52525B] dark:text-[#A1A1AA]">
+              <div className="w-9 h-9 rounded-lg bg-subtle border border-line flex items-center justify-center text-fg-muted ">
                 <Upload size={16} />
               </div>
               <div>
-                <p className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA]">
+                <p className="text-xs font-medium text-fg ">
                   Click to upload logo
                 </p>
-                <p className="text-[11px] text-[#71717A] mt-0.5">
+                <p className="text-[11px] text-fg-subtle mt-0.5">
                   PNG, JPG, or SVG recommended
                 </p>
               </div>
@@ -272,8 +272,8 @@ function CustomizeDesign({ customization, onChange }) {
                     onClick={() => onChange({ ...customization, dotStyle: value })}
                     className={`py-2 px-2.5 rounded-[10px] border text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-[#09090B] border-[#09090B] text-white dark:bg-[#FAFAFA] dark:border-[#FAFAFA] dark:text-[#09090B]'
-                        : 'bg-white border-[#E4E4E7] text-[#52525B] hover:text-[#09090B] dark:bg-[#111113] dark:border-white/[0.08] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+                        ? 'bg-fg border-fg text-canvas '
+                        : 'bg-surface border-line text-fg-muted hover:text-fg '
                     }`}
                   >
                     {label}
@@ -296,8 +296,8 @@ function CustomizeDesign({ customization, onChange }) {
                       onClick={() => onChange({ ...customization, eyeStyle: value })}
                       className={`py-2 px-2 rounded-[10px] border text-xs font-medium transition-colors ${
                         active
-                          ? 'bg-[#09090B] border-[#09090B] text-white dark:bg-[#FAFAFA] dark:border-[#FAFAFA] dark:text-[#09090B]'
-                          : 'bg-white border-[#E4E4E7] text-[#52525B] hover:text-[#09090B] dark:bg-[#111113] dark:border-white/[0.08] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+                          ? 'bg-fg border-fg text-canvas '
+                          : 'bg-surface border-line text-fg-muted hover:text-fg '
                       }`}
                     >
                       {label}
@@ -322,8 +322,8 @@ function CustomizeDesign({ customization, onChange }) {
                       onClick={() => onChange({ ...customization, cornerStyle: value })}
                       className={`flex items-center justify-center gap-2 py-2 px-3 rounded-[10px] border text-xs font-medium transition-colors ${
                         active
-                          ? 'bg-[#09090B] border-[#09090B] text-white dark:bg-[#FAFAFA] dark:border-[#FAFAFA] dark:text-[#09090B]'
-                          : 'bg-white border-[#E4E4E7] text-[#52525B] hover:text-[#09090B] dark:bg-[#111113] dark:border-white/[0.08] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+                          ? 'bg-fg border-fg text-canvas '
+                          : 'bg-surface border-line text-fg-muted hover:text-fg '
                       }`}
                     >
                       <Icon size={13} />

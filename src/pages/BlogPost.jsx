@@ -3,6 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { blogPosts } from '../data/blogPosts';
 import { ArrowLeft, User, Calendar } from 'lucide-react';
 import Seo from '../components/Seo';
+import { Container } from '../components/ui';
 
 function BlogPost() {
   const { slug } = useParams();
@@ -44,39 +45,55 @@ function BlogPost() {
         image={post.image}
         jsonLd={articleJsonLd}
       />
-      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="animate-fadeInUp max-w-4xl mx-auto">
-          <div className="mb-8">
-            <Link to="/blog" className="inline-flex items-center text-[#52525B] dark:text-[#A1A1AA] text-sm font-medium hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Blog
-            </Link>
-          </div>
+      <article className="py-14 sm:py-20">
+        <Container size="narrow" className="animate-fadeInUp">
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
+          >
+            <ArrowLeft size={14} />
+            Blog
+          </Link>
 
-          <article className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] overflow-hidden shadow-card">
-            <img src={post.image} alt={post.title} className="w-full h-64 md:h-96 object-cover" />
-            <div className="p-6 md:p-10">
-              <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight mb-4">
-                {post.title}
-              </h1>
-              <div className="flex items-center space-x-4 text-sm text-[#52525B] dark:text-[#A1A1AA] mb-8 pb-8 border-b border-[#E4E4E7] dark:border-white/[0.08]">
-                <div className="flex items-center">
-                  <User className="w-4 h-4 mr-1.5" />
-                  <span>{post.author}</span>
-                </div>
-                <div className="flex items-center">
-                  <Calendar className="w-4 h-4 mr-1.5" />
-                  <span>{post.date}</span>
-                </div>
-              </div>
-              <div
-                className="prose prose-lg max-w-none dark:prose-invert prose-p:text-[#52525B] dark:prose-p:text-[#A1A1AA] prose-h2:text-[#09090B] dark:prose-h2:text-[#FAFAFA] prose-h2:font-bold prose-h2:text-2xl prose-h2:mb-4 prose-h2:mt-8 prose-li:text-[#52525B] dark:prose-li:text-[#A1A1AA] prose-a:text-[#2563EB] dark:prose-a:text-[#FAFAFA] prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2 prose-strong:text-[#09090B] dark:prose-strong:text-[#FAFAFA]"
-                dangerouslySetInnerHTML={{ __html: post.content }}
-              />
+          <header className="mt-8">
+            <h1 className="text-display-lg text-balance">{post.title}</h1>
+            {post.excerpt && <p className="mt-5 text-lg leading-relaxed text-fg-muted">{post.excerpt}</p>}
+            <div className="mt-6 flex items-center gap-4 text-sm text-fg-subtle">
+              <span className="inline-flex items-center gap-1.5">
+                <User size={14} />
+                {post.author}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar size={14} />
+                <time dateTime={post.dateIso}>{post.date}</time>
+              </span>
             </div>
-          </article>
-        </div>
-      </div>
+          </header>
+
+          {post.image && (
+            <img
+              src={post.image}
+              alt=""
+              width="1200"
+              height="630"
+              loading="eager"
+              className="mt-10 aspect-[1200/630] w-full rounded-2xl border border-line object-cover"
+            />
+          )}
+
+          <div className="article mt-12" dangerouslySetInnerHTML={{ __html: post.content }} />
+
+          <aside className="mt-16 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <h2 className="text-lg font-semibold">Create your QR code</h2>
+              <p className="mt-1 text-[15px] text-fg-muted">Free, no sign-up, print-ready in seconds.</p>
+            </div>
+            <Link to="/#generator" className="btn-primary shrink-0">
+              Open the generator
+            </Link>
+          </aside>
+        </Container>
+      </article>
     </>
   );
 }

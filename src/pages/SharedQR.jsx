@@ -103,11 +103,11 @@ function SharedQR() {
 
   if (loading) {
     return (
-      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center py-24">
+      <div className="flex-1 bg-canvas flex items-center justify-center py-24">
         <Seo title="Loading..." robots="noindex,nofollow" />
         <div className="text-center">
           <div className="w-10 h-10 border-2 border-[#A1A1AA] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">Loading QR details...</p>
+          <p className="text-sm text-fg-muted ">Loading QR details...</p>
         </div>
       </div>
     );
@@ -115,14 +115,14 @@ function SharedQR() {
 
   if (!qrData) {
     return (
-      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center px-4 py-24">
+      <div className="flex-1 bg-canvas flex items-center justify-center px-4 py-24">
         <Seo title="Not Found" robots="noindex,nofollow" />
-        <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] max-w-md w-full text-center p-9 shadow-card">
+        <div className="bg-surface border border-line rounded-[20px] max-w-md w-full text-center p-9 shadow-card">
           <div className="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-5 text-red-400">
             <QrCodeIcon size={24} />
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#09090B] dark:text-[#FAFAFA] mb-2">QR Code Not Found</h1>
-          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-6">
+          <h1 className="font-display text-2xl font-bold text-fg mb-2">QR Code Not Found</h1>
+          <p className="text-sm text-fg-muted leading-relaxed mb-6">
             The QR code you are looking for might have been deleted or the link is incorrect.
           </p>
           <Link to="/" className="btn-primary inline-flex">Go to Home</Link>
@@ -132,18 +132,18 @@ function SharedQR() {
   }
 
   return (
-    <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] py-16 px-4">
+    <div className="flex-1 bg-canvas py-16 px-4">
       {seoElement}
       <div className="max-w-md mx-auto animate-fadeInUp">
-        <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-8 shadow-card">
+        <div className="bg-surface border border-line rounded-[20px] p-7 sm:p-8 shadow-card">
           <div className="text-center mb-6">
-            <h1 className="font-display font-bold text-2xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            <h1 className="font-display font-bold text-2xl text-fg tracking-tight">
               Shared QR Code
             </h1>
-            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1">Scan or download this QR code</p>
+            <p className="text-sm text-fg-muted mt-1">Scan or download this QR code</p>
           </div>
 
-          <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-2xl p-6 flex justify-center mb-6">
+          <div className="bg-canvas border border-line rounded-2xl p-6 flex justify-center mb-6">
             <div className="bg-white p-4 rounded-xl">
               <img
                 src={qrData.qrImage}
@@ -154,22 +154,22 @@ function SharedQR() {
           </div>
 
           <div className="space-y-2.5 mb-6">
-            <div className="flex justify-between items-center px-4 py-3 bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl">
-              <span className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-medium">Type</span>
+            <div className="flex justify-between items-center px-4 py-3 bg-canvas border border-line rounded-xl">
+              <span className="text-xs text-fg-muted font-medium">Type</span>
               <span className="badge badge-purple capitalize">{qrData.type}</span>
             </div>
 
-            <div className="flex justify-between items-center px-4 py-3 bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl">
-              <span className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-medium">Total Scans</span>
-              <div className="flex items-center gap-1.5 text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">
-                <Eye size={14} className="text-[#71717A]" />
+            <div className="flex justify-between items-center px-4 py-3 bg-canvas border border-line rounded-xl">
+              <span className="text-xs text-fg-muted font-medium">Total Scans</span>
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-fg ">
+                <Eye size={14} className="text-fg-subtle" />
                 {qrData.scans}
               </div>
             </div>
 
-            <div className="px-4 py-3 bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl">
-              <p className="text-xs text-[#71717A] mb-1">Content</p>
-              <p className="text-xs text-[#09090B] dark:text-[#FAFAFA] font-mono break-all">{qrData.content}</p>
+            <div className="px-4 py-3 bg-canvas border border-line rounded-xl">
+              <p className="text-xs text-fg-subtle mb-1">Content</p>
+              <p className="text-xs text-fg font-mono break-all">{qrData.content}</p>
             </div>
           </div>
 
@@ -184,8 +184,8 @@ function SharedQR() {
             </button>
           </div>
 
-          <Link to="/" className="block text-center mt-6 text-xs text-[#71717A] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">
-            Create your own at <span className="text-[#09090B] dark:text-[#FAFAFA] font-medium">qr-generator.cloud</span>
+          <Link to="/?ref=shared" className="block text-center mt-6 text-[13px] text-fg-subtle hover:text-fg transition-colors">
+            Made with QR Gen · <span className="text-fg font-medium">Create your own free QR code →</span>
           </Link>
         </div>
       </div>

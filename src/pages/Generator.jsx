@@ -13,8 +13,14 @@ import SocialHubBuilder from '../components/SocialHubBuilder';
 import HeroSection from '../components/landing/HeroSection';
 import FeaturesSection from '../components/landing/FeaturesSection';
 import HowItWorksSection from '../components/landing/HowItWorksSection';
-import SeoDirectorySection, { HOME_FAQS } from '../components/landing/SeoDirectorySection';
+import SeoDirectorySection from '../components/landing/SeoDirectorySection';
+import { HOME_FAQS, HOW_IT_WORKS_STEPS } from '../data/landing';
+import { GENERATOR_GUIDES } from '../data/generatorGuides';
+import GuideSection from '../components/landing/GuideSection';
 import CtaSection from '../components/landing/CtaSection';
+import CompareSection from '../components/landing/CompareSection';
+import FaqSection from '../components/landing/FaqSection';
+import { Container } from '../components/ui';
 
 const AIPromptBox = lazy(() => import('../components/AIPromptBox'));
 import Seo from '../components/Seo';
@@ -59,6 +65,16 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
 
   const [text, setText] = useState('');
 
+  // Other tools (e.g. the UTM builder) can hand a ready link to the studio.
+  useEffect(() => {
+    const incoming = location.state?.initialText;
+    if (incoming) {
+      setActiveTab('url');
+      setContentType('url');
+      setText(incoming);
+    }
+  }, [location.state]);
+
   useEffect(() => {
     const nextTab = getInitialTab(initialContentType);
     setContentType(nextTab);
@@ -79,10 +95,10 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
   const isHome = activeTab === 'url' && location.pathname === '/';
 
   const generatorTitle = isHome
-    ? 'QR Gen — Create Beautiful QR Codes in Seconds'
+    ? 'Free QR Code Generator with Logo & Colors | QR Gen'
     : `${currentQrType.name} QR Code Generator | QR Gen`;
   const generatorDescription = isHome
-    ? 'Generate custom, high-resolution QR codes with embedded logos, live scan analytics, and instant SVG or PNG export.'
+    ? 'Create free custom QR codes with your logo and brand colors. Export print-ready SVG or PNG, no sign-up or watermark. Dynamic QR codes with scan analytics.'
     : `Create a custom ${currentQrType.name} QR code online. Customize brand colors, embed logos, and export high-resolution PNG or SVG instantly.`;
 
   const handleContentTypeSelect = (newContentType) => {
@@ -246,14 +262,15 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
     };
   });
 
-  const [recentHistory, setRecentHistory] = useState(() => {
+  const [recentHistory, setRecentHistory] = useState([]);
+  useEffect(() => {
     try {
       const raw = localStorage.getItem('qr_recent_history');
-      return raw ? JSON.parse(raw) : [];
+      if (raw) setRecentHistory(JSON.parse(raw));
     } catch {
-      return [];
+      // Ignore storage errors
     }
-  });
+  }, []);
 
   const [isSaving, setIsSaving] = useState(false);
   const [savedQrId, setSavedQrId] = useState(null);
@@ -435,14 +452,20 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
         name: 'How to create a custom QR code',
-        step: [
-          { '@type': 'HowToStep', position: 1, name: 'Enter content', text: 'Select your QR type and paste your URL, Wi-Fi, vCard, or payment details.' },
-          { '@type': 'HowToStep', position: 2, name: 'Customize QR', text: 'Choose colors, corner style, frame text, and embed your brand logo.' },
-          { '@type': 'HowToStep', position: 3, name: 'Download & Share', text: 'Export high-resolution PNG, SVG vector, or printable counter card.' },
-        ],
+        step: HOW_IT_WORKS_STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.description })),
       },
     ];
   }, [generatorDescription, generatorPath, generatorTitle, isHome]);
+
+  const handleHeroCreate = (url) => {
+    setActiveTab('url');
+    setContentType('url');
+    if (url) setText(url);
+    requestAnimationFrame(() => {
+      document.getElementById('generator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!url) document.getElementById('studio-content')?.querySelector('input')?.focus({ preventScroll: true });
+    });
+  };
 
   return (
     <>
@@ -457,203 +480,208 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
 
       {toast && (
         <div
-          className={`fixed top-20 right-6 z-50 px-4 py-3 rounded-xl border shadow-card flex items-center gap-2.5 text-sm font-medium ${
-            toast.type === 'success'
-              ? 'bg-white dark:bg-[#111113] border-[#059669]/40 dark:border-[#10B981]/40 text-[#059669] dark:text-[#10B981]'
-              : 'bg-white dark:bg-[#111113] border-red-500/40 text-red-600 dark:text-red-400'
-          }`}
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-fg shadow-float animate-fadeInUp"
         >
-          {toast.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
-          <span className="text-[#09090B] dark:text-[#FAFAFA]">{toast.message}</span>
+          {toast.type === 'success' ? (
+            <CheckCircle2 size={16} className="text-success" />
+          ) : (
+            <AlertCircle size={16} className="text-danger" />
+          )}
+          {toast.message}
         </div>
       )}
 
-      {/* 1. Hero Section */}
       <HeroSection
         customHeading={isHome ? null : `${currentQrType.name} QR Code Generator`}
         customDescription={isHome ? null : generatorDescription}
+        onCreate={handleHeroCreate}
       />
 
-      {/* 2. QR Generator Workspace */}
-      <section id="generator" className="py-20 lg:py-24 border-b border-[#E4E4E7] dark:border-white/[0.08] bg-white dark:bg-[#09090B]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      {/* Studio */}
+      <section id="generator" aria-labelledby="studio-title" className="scroll-mt-16 border-t border-line py-16 sm:py-20">
+        <Container>
+          <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-[#71717A] mb-2">
-                QR Studio
-              </p>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
-                {currentQrType.name} Generator
+              <p className="eyebrow mb-3">QR studio</p>
+              <h2 id="studio-title" className="text-display-md">
+                {isHome ? 'Design your QR code' : `${currentQrType.name} QR code`}
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex p-1 rounded-xl bg-[#F4F4F5] dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08]">
-                <button
-                  type="button"
-                  onClick={() => setQrStyleType('custom')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                    qrStyleType === 'custom'
-                      ? 'bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B]'
-                      : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA]'
-                  }`}
-                >
-                  <Palette size={13} />
-                  Standard Studio
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQrStyleType('art')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                    qrStyleType === 'art'
-                      ? 'bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B]'
-                      : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA]'
-                  }`}
-                >
-                  <Sparkles size={13} />
-                  Styled Presets
-                </button>
+              <div role="tablist" aria-label="Design mode" className="inline-flex rounded-[10px] border border-line bg-subtle p-0.5">
+                {[
+                  { id: 'custom', label: 'Custom', icon: Palette },
+                  { id: 'art', label: 'Presets', icon: Sparkles },
+                ].map(({ id, label, icon: Icon }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={qrStyleType === id}
+                    onClick={() => setQrStyleType(id)}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-colors ${
+                      qrStyleType === id ? 'bg-surface text-fg shadow-xs' : 'text-fg-muted hover:text-fg'
+                    }`}
+                  >
+                    <Icon size={14} />
+                    {label}
+                  </button>
+                ))}
               </div>
-
-              <Link
-                to="/templates"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.16] text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
-              >
-                <LayoutGrid size={13} />
+              <Link to="/templates" className="btn-secondary btn-sm">
+                <LayoutGrid size={14} />
                 Templates
               </Link>
-              <Link
-                to="/bulk"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.16] text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
-              >
-                <Package size={13} />
+              <Link to="/bulk" className="btn-secondary btn-sm">
+                <Package size={14} />
                 Bulk CSV
               </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-8 bg-[#FAFAFA] dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-5 sm:p-7 space-y-6 shadow-card">
-              <div>
-                <label className="form-label mb-2.5">1. Select QR Type</label>
-                <ContentTypeSelector
-                  selected={contentType}
-                  onSelect={handleContentTypeSelect}
-                  activeTab={activeTab}
-                  setActiveTab={setActiveTab}
-                  qrTypes={QR_TYPES}
-                />
-              </div>
-
-              <div className="pt-4 border-t border-[#E4E4E7] dark:border-white/[0.08]">
-                <label className="form-label mb-2.5">2. Enter {currentQrType.name} Details</label>
-                {activeTab === 'dynamic' ? (
-                  <DynamicQRCreator customization={customization} onQrValueChange={setFeatureQrValue} />
-                ) : activeTab === 'social-hub' ? (
-                  <SocialHubBuilder onQrValueChange={setFeatureQrValue} />
-                ) : (
-                  <ContentInput
-                    contentType={contentType}
-                    value={qrValue}
-                    onChange={() => {}}
-                    qrTypes={QR_TYPES}
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-soft">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Controls */}
+              <div className="divide-y divide-line lg:col-span-7 xl:col-span-8">
+                <StudioStep index={1} title="Type">
+                  <ContentTypeSelector
+                    selected={contentType}
+                    onSelect={handleContentTypeSelect}
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
-                    {...stateProps}
+                    qrTypes={QR_TYPES}
                   />
-                )}
+                </StudioStep>
+
+                <StudioStep index={2} title={`${currentQrType.name} details`} id="studio-content">
+                  {activeTab === 'dynamic' ? (
+                    <DynamicQRCreator customization={customization} onQrValueChange={setFeatureQrValue} />
+                  ) : activeTab === 'social-hub' ? (
+                    <SocialHubBuilder onQrValueChange={setFeatureQrValue} />
+                  ) : (
+                    <ContentInput
+                      contentType={contentType}
+                      value={qrValue}
+                      onChange={() => {}}
+                      qrTypes={QR_TYPES}
+                      activeTab={activeTab}
+                      setActiveTab={setActiveTab}
+                      {...stateProps}
+                    />
+                  )}
+                </StudioStep>
+
+                <StudioStep index={3} title="Design">
+                  {qrStyleType === 'custom' ? (
+                    <CustomizeDesign customization={customization} onChange={setCustomization} />
+                  ) : (
+                    <Suspense fallback={<div className="py-12 text-center text-sm text-fg-subtle">Loading presets…</div>}>
+                      <AIPromptBox qrValue={qrValue} />
+                    </Suspense>
+                  )}
+                </StudioStep>
               </div>
 
-              <div className="pt-4 border-t border-[#E4E4E7] dark:border-white/[0.08]">
-                <label className="form-label mb-2.5">3. Customize Appearance</label>
-                {qrStyleType === 'custom' ? (
-                  <CustomizeDesign customization={customization} onChange={setCustomization} />
-                ) : (
-                  <Suspense fallback={<div className="py-12 text-center text-sm text-[#71717A]">Loading preset studio...</div>}>
-                    <AIPromptBox qrValue={qrValue} />
-                  </Suspense>
-                )}
-              </div>
-            </div>
-
-            <div className="lg:col-span-4">
-              {qrStyleType === 'custom' && (
-                <QrCodePreview
-                  qrDataURL={qrDataURL}
-                  value={qrValue}
-                  customization={customization}
-                  activeTab={activeTab}
-                  onSave={handleSave}
-                  isSaving={isSaving}
-                  savedQrId={savedQrId}
-                  savedShortId={savedShortId}
-                />
-              )}
-              <div id="ai-preview-portal-target" />
+              {/* Preview */}
+              <aside
+                aria-label="Preview and download"
+                className="border-t border-line bg-subtle/50 p-5 sm:p-6 lg:col-span-5 lg:border-l lg:border-t-0 xl:col-span-4"
+              >
+                <div className="lg:sticky lg:top-24">
+                  {qrStyleType === 'custom' && (
+                    <QrCodePreview
+                      qrDataURL={qrDataURL}
+                      value={qrValue}
+                      customization={customization}
+                      activeTab={activeTab}
+                      onSave={handleSave}
+                      isSaving={isSaving}
+                      savedQrId={savedQrId}
+                      savedShortId={savedShortId}
+                    />
+                  )}
+                  <div id="ai-preview-portal-target" />
+                </div>
+              </aside>
             </div>
           </div>
 
           {recentHistory.length > 0 && (
-            <div className="mt-6 bg-[#FAFAFA] dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-5">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#71717A]">
+            <div className="mt-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="flex items-center gap-2 text-[13px] font-medium text-fg-muted">
                   <History size={14} />
-                  <span>Recent Local QR Codes</span>
-                </div>
+                  Recent on this device
+                </h3>
                 <button
                   type="button"
                   onClick={clearHistory}
-                  className="inline-flex items-center gap-1 text-xs text-[#71717A] hover:text-red-500 transition-colors"
+                  className="inline-flex items-center gap-1 text-[13px] text-fg-subtle transition-colors hover:text-danger"
                 >
-                  <Trash2 size={12} />
+                  <Trash2 size={13} />
                   Clear
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
                 {recentHistory.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => restoreRecent(item)}
-                    className="text-left p-3 rounded-xl bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.2] transition-colors flex items-center gap-2.5 min-w-0"
+                    className="flex min-w-0 items-center gap-2.5 rounded-xl border border-line bg-canvas p-3 text-left transition-colors hover:border-line-strong"
                   >
                     <span
-                      className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15"
-                      style={{ backgroundColor: item.foreground || '#09090B' }}
+                      className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/15"
+                      style={{ backgroundColor: item.foreground || '#0B0B0C' }}
                     />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA] truncate">
-                        {item.label}
-                      </p>
-                      <p className="text-[11px] text-[#71717A] truncate font-mono">{item.value}</p>
-                    </div>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-medium text-fg">{item.label}</span>
+                      <span className="block truncate font-mono text-[11px] text-fg-subtle">{item.value}</span>
+                    </span>
                   </button>
                 ))}
               </div>
             </div>
           )}
-        </div>
+        </Container>
       </section>
 
-      {/* 3. Features Section */}
       <FeaturesSection />
-
-      {/* 4. How It Works */}
       <HowItWorksSection />
 
       {isHome ? (
         <SeoDirectorySection />
+      ) : GENERATOR_GUIDES[activeTab] ? (
+        <GuideSection guide={GENERATOR_GUIDES[activeTab]} />
       ) : (
-        <section className="py-16 border-b border-[#E4E4E7] dark:border-white/[0.08] bg-[#FAFAFA] dark:bg-[#09090B]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="border-t border-line py-16 sm:py-20">
+          <Container>
             <InfoSection activeTab={activeTab} currentQrTypeName={currentQrType.name} />
-          </div>
+          </Container>
         </section>
       )}
 
-      {/* 5. CTA Banner */}
+      <CompareSection />
+      {isHome && <FaqSection />}
       <CtaSection />
     </>
+  );
+}
+
+function StudioStep({ index, title, id, children }) {
+  return (
+    <div id={id} className="p-5 sm:p-7">
+      <h3 className="mb-4 flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em]">
+        <span className="flex h-5 w-5 items-center justify-center rounded-md border border-line bg-canvas font-mono text-[11px] font-medium text-fg-muted">
+          {index}
+        </span>
+        {title}
+      </h3>
+      {children}
+    </div>
   );
 }
 

@@ -67,23 +67,23 @@ function TemplateModal({ isOpen, onClose, currentSettings, onSelect }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] shadow-card flex flex-col max-h-[85vh] overflow-hidden"
+        className="w-full max-w-4xl bg-surface border border-line rounded-[20px] shadow-card flex flex-col max-h-[85vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA] flex items-center gap-2">
-              <Layout className="text-[#52525B] dark:text-[#A1A1AA]" size={18} />
+            <h2 className="text-base font-semibold text-fg flex items-center gap-2">
+              <Layout className="text-fg-muted " size={18} />
               Brand QR Presets
             </h2>
-            <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
+            <p className="text-xs text-fg-muted mt-0.5">
               Apply a brand color scheme and embedded center icon in one click.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.06] transition-colors"
+            className="p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-subtle transition-colors"
           >
             <X size={18} />
           </button>
@@ -112,8 +112,8 @@ function TemplateModal({ isOpen, onClose, currentSettings, onSelect }) {
                   }}
                   className={`flex flex-col items-center gap-2 p-3 rounded-xl border transition-all ${
                     isSelected
-                      ? 'bg-[#F4F4F5] border-[#09090B] dark:bg-white/[0.08] dark:border-white/40'
-                      : 'bg-[#FAFAFA] border-[#E4E4E7] hover:border-[#D4D4D8] dark:bg-[#09090B] dark:border-white/[0.08] dark:hover:border-white/[0.2]'
+                      ? 'bg-subtle border-fg '
+                      : 'bg-canvas border-line hover:border-line-strong '
                   }`}
                 >
                   <div
@@ -130,7 +130,7 @@ function TemplateModal({ isOpen, onClose, currentSettings, onSelect }) {
                       {t.Icon && <t.Icon size={20} color="#ffffff" />}
                     </div>
                   </div>
-                  <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] truncate w-full text-center">
+                  <span className="text-xs font-medium text-fg-muted truncate w-full text-center">
                     {t.label}
                   </span>
                 </button>
@@ -158,11 +158,11 @@ function TemplateSelector({ currentSettings, onSelect }) {
 
   return (
     <>
-      <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[14px] p-4">
+      <div className="bg-canvas border border-line rounded-[14px] p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Layout size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />
-            <h3 className="text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA] uppercase tracking-wider">
+            <Layout size={14} className="text-fg-muted " />
+            <h3 className="text-xs font-semibold text-fg uppercase tracking-wider">
               Brand Presets
             </h3>
           </div>
@@ -170,7 +170,7 @@ function TemplateSelector({ currentSettings, onSelect }) {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA] hover:text-[#52525B] dark:hover:text-[#A1A1AA] transition-colors px-2.5 py-1 rounded-md bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08]"
+              className="text-xs font-medium text-fg hover:text-fg-muted transition-colors px-2.5 py-1 rounded-md bg-surface border border-line "
             >
               View All ({templates.length})
             </button>
@@ -179,7 +179,7 @@ function TemplateSelector({ currentSettings, onSelect }) {
                 type="button"
                 onClick={() => scroll('left')}
                 aria-label="Scroll left"
-                className="p-1 rounded-md text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7]/50 dark:hover:bg-white/[0.06]"
+                className="p-1 rounded-md text-fg-muted hover:text-fg hover:bg-line/50 "
               >
                 <ChevronLeft size={14} />
               </button>
@@ -187,7 +187,7 @@ function TemplateSelector({ currentSettings, onSelect }) {
                 type="button"
                 onClick={() => scroll('right')}
                 aria-label="Scroll right"
-                className="p-1 rounded-md text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7]/50 dark:hover:bg-white/[0.06]"
+                className="p-1 rounded-md text-fg-muted hover:text-fg hover:bg-line/50 "
               >
                 <ChevronRight size={14} />
               </button>
@@ -219,8 +219,8 @@ function TemplateSelector({ currentSettings, onSelect }) {
                 }}
                 className={`shrink-0 w-[72px] flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-all ${
                   isSelected
-                    ? 'bg-white border-[#09090B] dark:bg-white/[0.08] dark:border-white/40'
-                    : 'bg-white border-[#E4E4E7] hover:border-[#D4D4D8] dark:bg-[#111113] dark:border-white/[0.06] dark:hover:border-white/[0.16]'
+                    ? 'bg-surface border-fg '
+                    : 'bg-surface border-line hover:border-line-strong '
                 }`}
               >
                 <div
@@ -237,7 +237,7 @@ function TemplateSelector({ currentSettings, onSelect }) {
                     {t.Icon && <t.Icon size={16} color="#ffffff" />}
                   </div>
                 </div>
-                <span className="text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA] truncate w-full text-center">
+                <span className="text-[11px] font-medium text-fg-muted truncate w-full text-center">
                   {t.label}
                 </span>
               </button>

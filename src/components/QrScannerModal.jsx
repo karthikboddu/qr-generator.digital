@@ -156,26 +156,26 @@ function QrScannerModal() {
       aria-labelledby="qr-scanner-title"
     >
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] shadow-card overflow-hidden"
+        className="w-full max-w-lg bg-surface border border-line rounded-[20px] shadow-card overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#E4E4E7] dark:border-white/[0.08]">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-line ">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#09090B] dark:text-[#FAFAFA]">
+            <div className="w-9 h-9 rounded-xl bg-subtle border border-line flex items-center justify-center text-fg ">
               <ScanLine size={18} />
             </div>
             <div>
-              <h2 id="qr-scanner-title" className="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+              <h2 id="qr-scanner-title" className="text-base font-semibold text-fg ">
                 QR Code Scanner
               </h2>
-              <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
+              <p className="text-xs text-fg-muted ">
                 Verify any QR code via camera or image upload
               </p>
             </div>
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="p-2 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.06] transition-colors"
+            className="p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-subtle transition-colors"
             aria-label="Close scanner"
           >
             <X size={18} />
@@ -183,13 +183,13 @@ function QrScannerModal() {
         </div>
 
         <div className="px-6 pt-5">
-          <div className="grid grid-cols-2 gap-2 p-1 bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-subtle border border-line rounded-xl">
             <button
               onClick={() => setMode('upload')}
               className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium transition-all ${
                 mode === 'upload'
-                  ? 'bg-white dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] shadow-sm border border-[#E4E4E7] dark:border-white/[0.08]'
-                  : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA]'
+                  ? 'bg-surface text-fg shadow-sm border border-line '
+                  : 'text-fg-muted hover:text-fg '
               }`}
             >
               <ImageIcon size={14} />
@@ -199,8 +199,8 @@ function QrScannerModal() {
               onClick={() => setMode('camera')}
               className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium transition-all ${
                 mode === 'camera'
-                  ? 'bg-white dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] shadow-sm border border-[#E4E4E7] dark:border-white/[0.08]'
-                  : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA]'
+                  ? 'bg-surface text-fg shadow-sm border border-line '
+                  : 'text-fg-muted hover:text-fg '
               }`}
             >
               <Camera size={14} />
@@ -222,24 +222,24 @@ function QrScannerModal() {
                 <img
                   src={previewUrl}
                   alt="Uploaded QR"
-                  className="w-28 h-28 object-contain rounded-lg bg-white p-2 border border-[#E4E4E7]"
+                  className="w-28 h-28 object-contain rounded-lg bg-white p-2 border border-line"
                 />
               ) : (
-                <div className="w-11 h-11 rounded-xl bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#52525B] dark:text-[#A1A1AA]">
+                <div className="w-11 h-11 rounded-xl bg-subtle border border-line flex items-center justify-center text-fg-muted ">
                   <Upload size={20} />
                 </div>
               )}
               <div className="text-center">
-                <p className="text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">
+                <p className="text-sm font-medium text-fg ">
                   {previewUrl ? 'Upload a different QR image' : 'Select a QR image to decode'}
                 </p>
-                <p className="text-xs text-[#71717A] mt-1">
+                <p className="text-xs text-fg-subtle mt-1">
                   Supports PNG, JPG, SVG, and WebP
                 </p>
               </div>
             </label>
           ) : (
-            <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl overflow-hidden">
+            <div className="bg-canvas border border-line rounded-xl overflow-hidden">
               <div className="relative aspect-video flex items-center justify-center">
                 <video
                   ref={videoRef}
@@ -249,10 +249,10 @@ function QrScannerModal() {
                 />
                 {!cameraActive && (
                   <div className="text-center p-6 space-y-3">
-                    <div className="w-11 h-11 mx-auto rounded-xl bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#52525B] dark:text-[#A1A1AA]">
+                    <div className="w-11 h-11 mx-auto rounded-xl bg-surface border border-line flex items-center justify-center text-fg-muted ">
                       <Camera size={20} />
                     </div>
-                    <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">
+                    <p className="text-sm text-fg-muted ">
                       Point your camera at any QR code to inspect its payload.
                     </p>
                     <button onClick={startCamera} className="btn-primary text-xs px-4 py-2">
@@ -272,21 +272,21 @@ function QrScannerModal() {
           )}
 
           {result && (
-            <div className="p-4 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#059669]/30 dark:border-[#10B981]/30 space-y-3">
+            <div className="p-4 rounded-xl bg-canvas border border-success/30 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#059669] dark:text-[#10B981]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success ">
                   <Check size={14} />
                   QR Decoded Successfully
                 </span>
                 <button
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs text-fg-muted hover:text-fg transition-colors"
                 >
-                  {copied ? <Check size={13} className="text-[#059669] dark:text-[#10B981]" /> : <Copy size={13} />}
+                  {copied ? <Check size={13} className="text-success " /> : <Copy size={13} />}
                   {copied ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <p className="text-sm text-[#09090B] dark:text-[#FAFAFA] font-mono break-all bg-white dark:bg-white/[0.03] p-3 rounded-lg border border-[#E4E4E7] dark:border-white/[0.06]">
+              <p className="text-sm text-fg font-mono break-all bg-surface p-3 rounded-lg border border-line ">
                 {result}
               </p>
               {isUrl && (

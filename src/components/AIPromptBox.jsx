@@ -263,20 +263,20 @@ function ThemeModal({ isOpen, onClose, presets, onSelect }) {
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm" onClick={onClose}>
       <div 
-        className="w-full max-w-5xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] shadow-card flex flex-col max-h-[85vh] overflow-hidden"
+        className="w-full max-w-5xl bg-surface border border-line rounded-[20px] shadow-card flex flex-col max-h-[85vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between">
           <div>
-            <h3 className="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA] flex items-center gap-2">
-              <Sparkles className="text-[#52525B] dark:text-[#A1A1AA]" size={18} />
+            <h3 className="text-base font-semibold text-fg flex items-center gap-2">
+              <Sparkles className="text-fg-muted " size={18} />
               Styled QR Presets
             </h3>
-            <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">Select a curated visual style for your QR code.</p>
+            <p className="text-xs text-fg-muted mt-0.5">Select a curated visual style for your QR code.</p>
           </div>
           <button 
             onClick={onClose} 
-            className="p-2 hover:bg-[#F4F4F5] dark:hover:bg-white/[0.06] rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
+            className="p-2 hover:bg-subtle rounded-lg text-fg-muted hover:text-fg transition-colors"
           >
             <X size={18} />
           </button>
@@ -342,12 +342,12 @@ const MiniQRPreview = ({ themeName, presetName, onClick }) => {
       onClick={onClick}
       title={`Generate ${presetName} QR Code`}
       aria-label={`Apply ${presetName} Style Template`}
-      className="flex flex-col items-center justify-between gap-2 p-3 bg-[#FAFAFA] dark:bg-[#09090B] hover:border-[#D4D4D8] dark:hover:border-white/[0.2] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl transition-all duration-150"
+      className="flex flex-col items-center justify-between gap-2 p-3 bg-canvas hover:border-line-strong border border-line rounded-xl transition-all duration-150"
     >
       <div className="bg-black/5 dark:bg-white/5 p-1.5 rounded-lg">
         <div ref={ref} className="rounded-md overflow-hidden pointer-events-none" />
       </div>
-      <span className="text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA] text-center w-full truncate">{presetName}</span>
+      <span className="text-[11px] font-medium text-fg-muted text-center w-full truncate">{presetName}</span>
     </button>
   );
 };
@@ -503,18 +503,18 @@ export default function AIPromptBox({ qrValue = "https://example.com" }) {
   };
 
   const previewContent = (
-    <div className="w-full flex flex-col items-center justify-center p-5 bg-white dark:bg-[#111113] rounded-[20px] border border-[#E4E4E7] dark:border-white/[0.08] shadow-card">
-      <div className="w-full flex items-center justify-between pb-4 mb-4 border-b border-[#E4E4E7] dark:border-white/[0.08]">
+    <div className="w-full flex flex-col items-center justify-center p-5 bg-surface rounded-[20px] border border-line shadow-card">
+      <div className="w-full flex items-center justify-between pb-4 mb-4 border-b border-line ">
         <div>
-          <h4 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Styled Preview</h4>
-          <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">Vector dot geometry</p>
+          <h4 className="text-sm font-semibold text-fg ">Styled Preview</h4>
+          <p className="text-xs text-fg-muted ">Vector dot geometry</p>
         </div>
-        <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#18181B] text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-white/[0.08]">
+        <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-subtle text-fg-muted border border-line ">
           Preset Theme
         </span>
       </div>
 
-      <div className="w-full py-5 rounded-2xl bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center">
+      <div className="w-full py-5 rounded-2xl bg-subtle border border-line flex items-center justify-center">
         <div
           ref={qrRef}
           className="rounded-xl overflow-hidden"
@@ -535,7 +535,7 @@ export default function AIPromptBox({ qrValue = "https://example.com" }) {
           onClick={handleSave}
           disabled={isSaving || isSaved}
           className={`btn-secondary w-full py-2.5 text-xs ${
-            isSaved ? 'text-[#10B981] border-[#10B981]/30' : ''
+            isSaved ? 'text-success border-[#10B981]/30' : ''
           }`}
         >
           {isSaving ? <Loader2 size={14} className="animate-spin" /> : (isSaved ? <Check size={14} /> : <Save size={14} />)}
@@ -548,13 +548,13 @@ export default function AIPromptBox({ qrValue = "https://example.com" }) {
   const portalTarget = document.getElementById('ai-preview-portal-target');
 
   return (
-    <div className="space-y-5 bg-white dark:bg-[#09090B] rounded-[16px] border border-[#E4E4E7] dark:border-white/[0.08] p-5">
+    <div className="space-y-5 bg-surface rounded-[16px] border border-line p-5">
       <div>
-        <h3 className="text-sm font-semibold flex items-center gap-2 text-[#09090B] dark:text-[#FAFAFA]">
-          <Sparkles className="text-[#52525B] dark:text-[#A1A1AA]" size={16} />
+        <h3 className="text-sm font-semibold flex items-center gap-2 text-fg ">
+          <Sparkles className="text-fg-muted " size={16} />
           Prompt-Based Styling
         </h3>
-        <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1">
+        <p className="text-xs text-fg-muted mt-1">
           Describe a mood or industry theme to style the dot geometry and palette.
         </p>
       </div>
@@ -588,14 +588,14 @@ export default function AIPromptBox({ qrValue = "https://example.com" }) {
 
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h4 className="text-xs font-semibold text-[#71717A] uppercase tracking-wider">
+          <h4 className="text-xs font-semibold text-fg-subtle uppercase tracking-wider">
             Preset Themes
           </h4>
           <button 
             type="button"
             onClick={() => setIsModalOpen(true)}
             aria-label="View all AI QR Code templates"
-            className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA] hover:text-[#52525B] dark:hover:text-[#A1A1AA] transition-colors px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08]"
+            className="text-xs font-medium text-fg hover:text-fg-muted transition-colors px-2.5 py-1 rounded-md bg-subtle border border-line "
           >
             View All ({PRESETS.length})
           </button>

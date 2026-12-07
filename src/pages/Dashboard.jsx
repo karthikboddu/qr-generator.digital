@@ -300,7 +300,7 @@ function AnalyticsModal({ qr, onClose }) {
             </div>
 
             {analytics.total === 0 && (
-              <div style={{ textAlign: 'center', padding: '16px', background: 'rgba(124,58,237,0.05)', borderRadius: '12px', border: '1px solid rgba(124,58,237,0.1)' }}>
+              <div style={{ textAlign: 'center', padding: '16px', background: 'var(--bg-inset)', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
                 <Activity size={24} color="#A1A1AA" style={{ margin: '0 auto 8px', display: 'block' }} />
                 <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>
                   No scans recorded yet. Share your QR code to start tracking!
@@ -405,7 +405,7 @@ function LeadSubmissionsModal({ qr, onClose }) {
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '40px' }}>
-            <div style={{ width: 32, height: 32, border: '3px solid rgba(124,58,237,0.3)', borderTopColor: '#A1A1AA', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
+            <div style={{ width: 32, height: 32, border: '2px solid var(--border-subtle)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
           </div>
         ) : submissions.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '20px', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 16 }}>
@@ -559,7 +559,7 @@ function Dashboard() {
     return (
       <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ width: 40, height: 40, border: '3px solid rgba(124,58,237,0.2)', borderTopColor: '#A1A1AA', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
+          <div style={{ width: 40, height: 40, border: '2px solid var(--border-subtle)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Loading dashboard...</p>
         </div>
       </div>

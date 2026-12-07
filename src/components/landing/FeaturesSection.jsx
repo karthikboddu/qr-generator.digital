@@ -1,212 +1,218 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Palette,
-  Image,
-  Maximize2,
-  BarChart3,
-  Zap,
-  ScanLine,
-  ArrowRight,
-  Wifi,
-  CreditCard,
-  Utensils,
-  Heart,
-  Star,
-  Package,
-} from 'lucide-react';
+import QRCode from 'react-qr-code';
+import { ArrowRight, ArrowDown, FileCode2, FileImage, FileText, FolderArchive, ScanLine, Check } from 'lucide-react';
+import { Section, SectionHeader, Reveal, LogoMark, cn } from '../ui';
 import { openQrScanner } from '../QrScannerModal';
 
-const features = [
-  {
-    icon: Palette,
-    title: 'Custom Colors',
-    description:
-      'Match your brand identity with precise foreground, background, and corner geometry controls plus live contrast verification.',
-  },
-  {
-    icon: Image,
-    title: 'Logo Embedding',
-    description:
-      'Upload PNG, SVG, or JPG brand marks directly into the center of your QR code using Level-H error correction.',
-  },
-  {
-    icon: Maximize2,
-    title: 'High Resolution Export',
-    description:
-      'Download crisp print-ready PNG files up to 2048px, scalable SVG vectors, or multi-size ZIP bundles in one click.',
-  },
-  {
-    icon: BarChart3,
-    title: 'QR Analytics',
-    description:
-      'Track total scans, device breakdown, browser mix, and campaign performance with editable dynamic redirects.',
-  },
-  {
-    icon: Zap,
-    title: 'Instant Download',
-    description:
-      'Render and export directly in your browser in milliseconds with zero queues, watermarks, or forced signups.',
-  },
-  {
-    icon: ScanLine,
-    title: 'Mobile Scanner',
-    description:
-      'Verify every QR code before sending to print using our built-in camera and image upload scanner.',
-    actionLabel: 'Open scanner',
-    onAction: openQrScanner,
-  },
+const BRAND_SAMPLES = [
+  { fg: '#0B0B0C', bg: '#FFFFFF', label: '#0B0B0C' },
+  { fg: '#2338B8', bg: '#F3F5FF', label: '#2338B8' },
+  { fg: '#9A3412', bg: '#FFF7ED', label: '#9A3412' },
 ];
 
-const quickTools = [
-  { icon: Wifi, label: 'Wi-Fi QR', to: '/generator/wifi-qr-generator' },
-  { icon: CreditCard, label: 'UPI Payment', to: '/generator/upi-qr-generator' },
-  { icon: Utensils, label: 'PDF Menu', to: '/generator/menu-qr-code-generator' },
-  { icon: Heart, label: 'Wedding RSVP', to: '/wedding-rsvp-qr-code-generator' },
-  { icon: Star, label: 'Google Review', to: '/generator/google-review-qr-code-generator' },
-  { icon: Package, label: 'Bulk CSV', to: '/bulk' },
+const EXPORTS = [
+  { icon: FileCode2, name: 'SVG', detail: 'Vector · any size' },
+  { icon: FileImage, name: 'PNG', detail: 'Up to 2048 px' },
+  { icon: FileText, name: 'Print sheet', detail: 'Counter card' },
+  { icon: FolderArchive, name: 'ZIP', detail: 'All sizes + SVG' },
 ];
+
+function Cell({ className, eyebrow, title, description, children, footer }) {
+  return (
+    <Reveal
+      className={cn(
+        'group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-200 hover:border-line-strong',
+        className
+      )}
+    >
+      <div className="p-6 sm:p-7">
+        {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+        <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{title}</h3>
+        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-fg-muted">{description}</p>
+      </div>
+      <div className="mt-auto">{children}</div>
+      {footer}
+    </Reveal>
+  );
+}
+
+/** Insets inside feature cells share one look: subtle surface, top hairline. */
+function Stage({ className, children }) {
+  return <div className={cn('border-t border-line bg-subtle/50 px-6 py-7 sm:px-7', className)}>{children}</div>;
+}
 
 function FeaturesSection() {
   return (
-    <section id="features" className="py-20 lg:py-24 border-b border-[#E4E4E7] dark:border-white/[0.08] bg-[#FAFAFA] dark:bg-[#09090B]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-14">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#71717A] mb-3">
-            Platform Features
-          </p>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
-            Built for precision, speed, and brand control
-          </h2>
-          <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
-            Everything required to design, verify, and track production QR codes across print, packaging, and digital campaigns.
-          </p>
-        </div>
+    <Section id="features">
+      <SectionHeader
+        eyebrow="Features"
+        title="Everything a QR code needs to work in the real world."
+        description="Designed for print, packaging and screens. Make it look like your brand, check it scans, and export the right file for the job."
+      />
 
-        {/* 6 Feature Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="group bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.16] rounded-[20px] p-7 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between shadow-card"
-              >
-                <div>
-                  <div className="w-11 h-11 rounded-[12px] bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#52525B] dark:text-[#A1A1AA] group-hover:text-[#09090B] dark:group-hover:text-[#FAFAFA] transition-colors mb-6">
-                    <Icon size={20} strokeWidth={1.8} />
-                  </div>
-                  <h3 className="font-display font-semibold text-lg text-[#09090B] dark:text-[#FAFAFA] mb-2.5">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
-                    {item.description}
-                  </p>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {/* Brand colours */}
+        <Cell
+          className="md:col-span-2"
+          eyebrow="Brand styling"
+          title="Your colours, not ours"
+          description="Set foreground, background, dot shape and corner style. A live contrast check warns you before a low-contrast code goes to print."
+        >
+          <Stage className="flex flex-wrap items-end justify-center gap-5 sm:justify-start">
+            {BRAND_SAMPLES.map((s) => (
+              <div key={s.label} className="flex flex-col items-center gap-2.5">
+                <div className="rounded-xl border border-black/[0.06] p-3 shadow-xs" style={{ backgroundColor: s.bg }}>
+                  <QRCode value="https://qr-generator.cloud" size={92} fgColor={s.fg} bgColor={s.bg} level="M" aria-hidden="true" />
                 </div>
-
-                {item.actionLabel && (
-                  <button
-                    type="button"
-                    onClick={item.onAction}
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA] hover:text-[#2563EB] dark:hover:text-[#A1A1AA] transition-colors w-fit"
-                  >
-                    {item.actionLabel}
-                    <ArrowRight size={13} />
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Analytics + Specialized Generators Strip */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 flex flex-col justify-between shadow-card">
-            <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#059669] dark:text-[#10B981] mb-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669] dark:bg-[#10B981]" />
-                  Dynamic Redirects &amp; Telemetry
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-fg-subtle">
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.fg }} />
+                  {s.label}
                 </span>
-                <h3 className="font-display font-semibold text-xl text-[#09090B] dark:text-[#FAFAFA]">
-                  Update destinations without reprinting
-                </h3>
-                <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1">
-                  Monitor real-time scan activity, device distribution, and campaign links from your dashboard.
-                </p>
               </div>
-              <Link
-                to="/generator/dynamic-qr-generator"
-                className="btn-secondary text-xs py-2 px-3.5 shrink-0"
-              >
-                Create Dynamic QR
-                <ArrowRight size={13} />
-              </Link>
-            </div>
+            ))}
+          </Stage>
+        </Cell>
 
-            <div className="grid grid-cols-3 gap-3 mb-5">
-              <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4">
-                <p className="text-xs text-[#71717A]">Total Scans</p>
-                <p className="text-xl sm:text-2xl font-display font-bold text-[#09090B] dark:text-[#FAFAFA] mt-1">12,840</p>
-              </div>
-              <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4">
-                <p className="text-xs text-[#71717A]">Unique Users</p>
-                <p className="text-xl sm:text-2xl font-display font-bold text-[#09090B] dark:text-[#FAFAFA] mt-1">8,412</p>
-              </div>
-              <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4">
-                <p className="text-xs text-[#71717A]">Mobile Share</p>
-                <p className="text-xl sm:text-2xl font-display font-bold text-[#059669] dark:text-[#10B981] mt-1">78.4%</p>
+        {/* Logo */}
+        <Cell
+          eyebrow="Logo"
+          title="Your logo in the centre"
+          description="Upload a PNG, JPG or SVG. Level H error correction keeps the code readable."
+        >
+          <Stage className="flex justify-center">
+            <div className="relative rounded-xl border border-black/[0.06] bg-white p-3 shadow-xs">
+              <QRCode value="https://qr-generator.cloud/?logo" size={124} level="H" fgColor="#0B0B0C" aria-hidden="true" />
+              <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-lg bg-white p-1 text-[#0B0B0C]">
+                <LogoMark size={26} />
               </div>
             </div>
+          </Stage>
+        </Cell>
 
-            <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4 h-24 flex items-end gap-2">
-              {[38, 52, 44, 68, 60, 84, 56, 92, 74, 64, 88, 79].map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 rounded-t-sm bg-[#D4D4D8] hover:bg-[#09090B] dark:bg-[#3F3F46] dark:hover:bg-[#FAFAFA] transition-colors"
-                  style={{ height: `${h}%` }}
-                />
+        {/* Exports */}
+        <Cell
+          eyebrow="Export"
+          title="The right file for the job"
+          description="Vector for print, PNG for screens, or everything at once."
+        >
+          <Stage className="py-4">
+            <ul className="divide-y divide-line">
+              {EXPORTS.map(({ icon: Icon, name, detail }) => (
+                <li key={name} className="flex items-center justify-between py-2.5 text-sm">
+                  <span className="inline-flex items-center gap-2.5 font-medium">
+                    <Icon size={16} className="text-fg-subtle" aria-hidden="true" />
+                    {name}
+                  </span>
+                  <span className="font-mono text-[12px] text-fg-subtle">{detail}</span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </Stage>
+        </Cell>
 
-          <div className="lg:col-span-5 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 flex flex-col justify-between shadow-card">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-[#71717A] mb-2">
-                Specialized Workflows
-              </p>
-              <h3 className="font-display font-semibold text-xl text-[#09090B] dark:text-[#FAFAFA] mb-2">
-                Dedicated QR Generators
-              </h3>
-              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mb-6">
-                Jump straight into pre-configured formats for menus, payments, events, or CSV batches.
-              </p>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                {quickTools.map(({ icon: Icon, label, to }) => (
-                  <Link
-                    key={label}
-                    to={to}
-                    className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.18] text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-all"
-                  >
-                    <Icon size={15} className="shrink-0" />
-                    <span className="truncate">{label}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
+        {/* Dynamic */}
+        <Cell
+          className="md:col-span-2"
+          eyebrow="Dynamic QR"
+          title="Change the link after it's printed"
+          description="Dynamic codes point to a short link you control. Update the destination at any time and see how many people scanned, with no reprint."
+          footer={
             <Link
-              to="/templates"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#09090B] dark:text-[#FAFAFA] hover:text-[#2563EB] dark:hover:text-[#A1A1AA] transition-colors"
+              to="/generator/dynamic-qr-generator"
+              className="absolute right-6 top-6 hidden items-center gap-1 text-[13px] font-medium text-fg-muted transition-colors hover:text-fg sm:inline-flex"
             >
-              Browse all templates
+              Create one
               <ArrowRight size={14} />
             </Link>
-          </div>
-        </div>
+          }
+        >
+          <Stage>
+            <div className="mx-auto max-w-lg rounded-xl border border-line bg-surface shadow-xs">
+              <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                <span className="font-mono text-[12px] text-fg">qr-generator.cloud/r/menu</span>
+                <span className="badge badge-green">Live</span>
+              </div>
+              <div className="space-y-2 px-4 py-4">
+                <p className="text-[12px] font-medium text-fg-subtle">Destination</p>
+                <div className="flex items-center gap-2 rounded-lg border border-line bg-subtle px-3 py-2 font-mono text-[12px] text-fg-subtle line-through decoration-fg-subtle/60">
+                  cafe.com/menu-summer.pdf
+                </div>
+                <div className="flex justify-center text-fg-subtle" aria-hidden="true">
+                  <ArrowDown size={14} />
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-brand/40 bg-brand-soft px-3 py-2 font-mono text-[12px] text-brand-ink">
+                  cafe.com/menu-winter.pdf
+                  <Check size={14} aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+          </Stage>
+        </Cell>
+
+        {/* Bulk */}
+        <Cell
+          className="md:col-span-2"
+          eyebrow="Bulk"
+          title="Hundreds of codes from one spreadsheet"
+          description="Upload a CSV with a name and link per row and download every code in a single ZIP, ready for labels or name badges."
+          footer={
+            <Link
+              to="/bulk"
+              className="absolute right-6 top-6 hidden items-center gap-1 text-[13px] font-medium text-fg-muted transition-colors hover:text-fg sm:inline-flex"
+            >
+              Try bulk
+              <ArrowRight size={14} />
+            </Link>
+          }
+        >
+          <Stage className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
+            <table className="w-full flex-1 overflow-hidden rounded-xl border border-line bg-surface text-left font-mono text-[12px] shadow-xs">
+              <thead className="bg-subtle text-fg-subtle">
+                <tr>
+                  <th className="px-3 py-2 font-medium">name</th>
+                  <th className="px-3 py-2 font-medium">url</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line text-fg-muted">
+                {[
+                  ['table-01', 'cafe.com/t/01'],
+                  ['table-02', 'cafe.com/t/02'],
+                  ['table-03', 'cafe.com/t/03'],
+                ].map(([n, u]) => (
+                  <tr key={n}>
+                    <td className="px-3 py-2">{n}</td>
+                    <td className="px-3 py-2">{u}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ArrowRight size={16} className="mx-auto shrink-0 rotate-90 text-fg-subtle sm:rotate-0" aria-hidden="true" />
+            <div className="flex shrink-0 justify-center gap-2">
+              {['01', '02', '03'].map((n) => (
+                <div key={n} className="rounded-lg border border-black/[0.06] bg-white p-1.5 shadow-xs">
+                  <QRCode value={`https://cafe.com/t/${n}`} size={52} level="L" aria-hidden="true" />
+                </div>
+              ))}
+            </div>
+          </Stage>
+        </Cell>
+
+        {/* Scanner */}
+        <Cell
+          eyebrow="Scanner"
+          title="Test before you print"
+          description="Scan with your camera or upload an image to check any QR code, yours or someone else's."
+        >
+          <Stage>
+            <button type="button" onClick={openQrScanner} className="btn-secondary w-full">
+              <ScanLine size={16} />
+              Open scanner
+            </button>
+          </Stage>
+        </Cell>
       </div>
-    </section>
+    </Section>
   );
 }
 

@@ -103,16 +103,16 @@ function InspirationGallery() {
         ]}
       />
       
-      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div className="bg-canvas py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="animate-fadeInUp max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#71717A] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-fg-subtle mb-3">
               Inspiration Hub
             </p>
-            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-fg tracking-tight">
               QR Design Gallery
             </h1>
-            <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A1AA]">
+            <p className="mt-4 text-base text-fg-muted ">
               Explore curated QR presets from minimalist vCards to hospitality menus and event badges.
             </p>
           </div>
@@ -121,9 +121,9 @@ function InspirationGallery() {
             {inspirationItems.map((item) => (
               <div
                 key={item.id}
-                className="group bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.16] rounded-[20px] p-3.5 transition-all"
+                className="group bg-surface border border-line hover:border-line-strong rounded-[20px] p-3.5 transition-all"
               >
-                <div className="relative rounded-xl overflow-hidden mb-4 aspect-[4/3] bg-[#FAFAFA] dark:bg-[#09090B]">
+                <div className="relative rounded-xl overflow-hidden mb-4 aspect-[4/3] bg-canvas ">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -143,15 +143,15 @@ function InspirationGallery() {
 
                 <div className="px-2 pb-2">
                   <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">
                       {item.category}
                     </span>
-                    <div className="flex items-center gap-1 text-xs text-[#71717A]">
+                    <div className="flex items-center gap-1 text-xs text-fg-subtle">
                       <Heart size={12} />
                       {item.likes}
                     </div>
                   </div>
-                  <h3 className="font-display text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+                  <h3 className="font-display text-base font-semibold text-fg ">
                     {item.title}
                   </h3>
                 </div>

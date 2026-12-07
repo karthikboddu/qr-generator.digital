@@ -112,38 +112,38 @@ function InfoSection({ activeTab = 'url', currentQrTypeName = 'QR code' }) {
 
   return (
     <div className="space-y-12">
-      <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-10 shadow-card">
+      <div className="bg-surface border border-line rounded-[20px] p-7 sm:p-10 shadow-card">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#09090B] dark:text-[#FAFAFA] text-center">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-fg text-center">
             {activeGuide.title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] text-center leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-fg-muted text-center leading-relaxed">
             {activeGuide.intro}
           </p>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[16px] p-6">
-              <h3 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA] uppercase tracking-wider mb-4">
+            <div className="bg-canvas border border-line rounded-[16px] p-6">
+              <h3 className="text-sm font-semibold text-fg uppercase tracking-wider mb-4">
                 Common Use Cases
               </h3>
               <ul className="space-y-3">
                 {activeGuide.useCases.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-                    <CheckCircle2 size={15} className="text-[#09090B] dark:text-[#FAFAFA] shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-fg-muted ">
+                    <CheckCircle2 size={15} className="text-fg shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[16px] p-6">
-              <h3 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA] uppercase tracking-wider mb-4">
+            <div className="bg-canvas border border-line rounded-[16px] p-6">
+              <h3 className="text-sm font-semibold text-fg uppercase tracking-wider mb-4">
                 Best Practices
               </h3>
               <ul className="space-y-3">
                 {activeGuide.tips.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-                    <CheckCircle2 size={15} className="text-[#059669] dark:text-[#10B981] shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-fg-muted ">
+                    <CheckCircle2 size={15} className="text-success shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -154,27 +154,27 @@ function InfoSection({ activeTab = 'url', currentQrTypeName = 'QR code' }) {
       </div>
 
       <div className="max-w-3xl mx-auto">
-        <h3 className="font-display font-bold text-xl sm:text-2xl text-[#09090B] dark:text-[#FAFAFA] text-center mb-6">
+        <h3 className="font-display font-bold text-xl sm:text-2xl text-fg text-center mb-6">
           Frequently Asked Questions
         </h3>
         <div className="space-y-2.5">
           {faqs.map((faq, index) => (
-            <div key={index} className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[14px] overflow-hidden">
+            <div key={index} className="bg-surface border border-line rounded-[14px] overflow-hidden">
               <button
                 type="button"
                 onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                className="w-full flex items-center justify-between px-5 py-4 text-left text-sm font-medium text-[#09090B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5]/60 dark:hover:bg-white/[0.02]"
+                className="w-full flex items-center justify-between px-5 py-4 text-left text-sm font-medium text-fg hover:bg-subtle/60 "
               >
                 <span>{faq.question}</span>
                 <ChevronDown
                   size={16}
-                  className={`text-[#71717A] dark:text-[#A1A1AA] transition-transform duration-150 ${
+                  className={`text-fg-subtle transition-transform duration-150 ${
                     openFaq === index ? 'rotate-180' : ''
                   }`}
                 />
               </button>
               {openFaq === index && (
-                <div className="px-5 pb-4 pt-1 border-t border-[#E4E4E7] dark:border-white/[0.06] text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                <div className="px-5 pb-4 pt-1 border-t border-line text-sm text-fg-muted leading-relaxed">
                   {faq.answer}
                 </div>
               )}

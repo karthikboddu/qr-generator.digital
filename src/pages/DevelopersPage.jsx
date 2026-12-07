@@ -67,23 +67,23 @@ console.log(svg);`,
         path="/developers"
       />
 
-      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div className="bg-canvas py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto space-y-12 animate-fadeInUp">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-widest text-[#71717A] mb-3">
+            <p className="text-xs font-medium uppercase tracking-widest text-fg-subtle mb-3">
               Developers
             </p>
-            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-fg tracking-tight">
               QR Code Snippet &amp; Embed Playground
             </h1>
-            <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+            <p className="mt-4 text-base text-fg-muted leading-relaxed">
               Configure your payload and size below to generate clean, production-ready React, Node.js, or Vanilla HTML QR code snippets.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Controls + Code */}
-            <div className="lg:col-span-8 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 sm:p-7 space-y-6 shadow-card">
+            <div className="lg:col-span-8 bg-surface border border-line rounded-[20px] p-6 sm:p-7 space-y-6 shadow-card">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
                   <label className="form-label">Payload URL or Text</label>
@@ -108,8 +108,8 @@ console.log(svg);`,
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E4E4E7] dark:border-white/[0.08]">
-                <div className="inline-flex p-1 rounded-xl bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line ">
+                <div className="inline-flex p-1 rounded-xl bg-subtle border border-line ">
                   {[
                     { id: 'react', label: 'React', icon: Code2 },
                     { id: 'node', label: 'Node.js', icon: Terminal },
@@ -121,8 +121,8 @@ console.log(svg);`,
                       onClick={() => setLang(id)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                         lang === id
-                          ? 'bg-white dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] shadow-sm'
-                          : 'text-[#52525B] dark:text-[#A1A1AA]'
+                          ? 'bg-surface text-fg shadow-sm'
+                          : 'text-fg-muted '
                       }`}
                     >
                       <Icon size={13} />
@@ -132,36 +132,36 @@ console.log(svg);`,
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <label className="text-xs text-[#52525B] dark:text-[#A1A1AA] flex items-center gap-2">
+                  <label className="text-xs text-fg-muted flex items-center gap-2">
                     Foreground
                     <input
                       type="color"
                       value={fgColor}
                       onChange={(e) => setFgColor(e.target.value)}
-                      className="w-7 h-7 rounded border border-[#E4E4E7] cursor-pointer"
+                      className="w-7 h-7 rounded border border-line cursor-pointer"
                     />
                   </label>
                   <button type="button" onClick={handleCopy} className="btn-secondary text-xs py-2 px-3">
-                    {copied ? <Check size={13} className="text-[#059669]" /> : <Copy size={13} />}
+                    {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
                     {copied ? 'Copied' : 'Copy Code'}
                   </button>
                 </div>
               </div>
 
-              <pre className="p-5 rounded-2xl bg-[#09090B] text-[#FAFAFA] border border-[#E4E4E7] dark:border-white/[0.08] overflow-x-auto text-xs font-mono leading-relaxed">
+              <pre className="p-5 rounded-2xl bg-[#09090B] text-[#FAFAFA] border border-line overflow-x-auto text-xs font-mono leading-relaxed">
                 <code>{snippets[lang]}</code>
               </pre>
             </div>
 
             {/* Live Preview */}
-            <div className="lg:col-span-4 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 space-y-5 shadow-card">
+            <div className="lg:col-span-4 bg-surface border border-line rounded-[20px] p-6 space-y-5 shadow-card">
               <div>
-                <h2 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Output Preview</h2>
-                <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">Level-H SVG render</p>
+                <h2 className="text-sm font-semibold text-fg ">Output Preview</h2>
+                <p className="text-xs text-fg-muted ">Level-H SVG render</p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center">
-                <div className="bg-white p-4 rounded-xl border border-[#E4E4E7]">
+              <div className="p-6 rounded-2xl bg-subtle border border-line flex items-center justify-center">
+                <div className="bg-white p-4 rounded-xl border border-line">
                   <QRCode
                     value={url || 'https://qr-generator.cloud'}
                     size={172}

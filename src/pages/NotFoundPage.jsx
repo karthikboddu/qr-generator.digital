@@ -11,12 +11,12 @@ function NotFoundPage() {
         description="The page you are looking for does not exist."
         robots="noindex,nofollow"
       />
-      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex flex-col items-center justify-center text-center px-4 py-24">
-        <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-amber-400 mb-6">
+      <div className="flex-1 bg-canvas flex flex-col items-center justify-center text-center px-4 py-24">
+        <div className="w-14 h-14 rounded-2xl bg-surface border border-line flex items-center justify-center text-amber-400 mb-6">
           <AlertTriangle size={26} />
         </div>
-        <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] mb-3">404</h1>
-        <p className="text-base text-[#52525B] dark:text-[#A1A1AA] max-w-md mb-8">
+        <h1 className="font-display font-bold text-4xl sm:text-5xl text-fg mb-3">404</h1>
+        <p className="text-base text-fg-muted max-w-md mb-8">
           Sorry, the page you are looking for could not be found.
         </p>
         <Link to="/" className="btn-primary px-6 py-3">

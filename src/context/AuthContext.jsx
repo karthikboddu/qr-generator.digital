@@ -70,6 +70,16 @@ export function AuthProvider({ children }) {
     return data;
   };
 
+  // Requires the Google provider to be enabled in Supabase (Auth > Providers)
+  // with https://qr-generator.cloud/dashboard in the allowed redirect URLs.
+  const loginWithGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/dashboard` },
+    });
+    if (error) throw error;
+  };
+
   const logout = async () => {
     await supabase.auth.signOut();
     setUser(null);
@@ -79,6 +89,7 @@ export function AuthProvider({ children }) {
     user,
     login,
     register,
+    loginWithGoogle,
     logout,
     loading,
   };

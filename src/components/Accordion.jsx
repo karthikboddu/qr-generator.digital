@@ -1,30 +1,45 @@
-import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import React, { useId, useState } from 'react';
+import { Plus } from 'lucide-react';
 
-function Accordion({ question, answer }) {
-  const [isOpen, setIsOpen] = useState(false);
+/**
+ * Disclosure row with hairline dividers. Height animates via the
+ * grid-template-rows trick, so content is never clipped mid-transition.
+ */
+function Accordion({ question, answer, defaultOpen = false }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const id = useId();
 
   return (
-    <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.14] rounded-[16px] overflow-hidden transition-colors shadow-sm">
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full flex justify-between items-center gap-4 px-6 py-4 text-left font-medium text-sm sm:text-base text-[#09090B] dark:text-[#FAFAFA]"
-        aria-expanded={isOpen}
+    <div className="border-b border-line">
+      <h3 className="m-0 text-base font-medium tracking-normal">
+        <button
+          type="button"
+          id={`${id}-button`}
+          aria-controls={`${id}-panel`}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="group flex w-full items-center justify-between gap-6 py-5 text-left text-[16px] font-medium text-fg"
+        >
+          <span>{question}</span>
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-fg-muted transition-colors group-hover:border-line-strong group-hover:text-fg">
+            <Plus
+              size={14}
+              className={`transition-transform duration-200 ease-out ${isOpen ? 'rotate-45' : ''}`}
+              aria-hidden="true"
+            />
+          </span>
+        </button>
+      </h3>
+      <div
+        id={`${id}-panel`}
+        role="region"
+        aria-labelledby={`${id}-button`}
+        className={`grid transition-[grid-template-rows] duration-200 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
-        <span>{question}</span>
-        <ChevronDown
-          size={18}
-          className={`text-[#71717A] dark:text-[#A1A1AA] shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-[#09090B] dark:text-[#FAFAFA]' : ''
-          }`}
-        />
-      </button>
-      {isOpen && (
-        <div className="px-6 pb-5 pt-1 border-t border-[#E4E4E7] dark:border-white/[0.06] text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
-          {answer}
+        <div className="overflow-hidden">
+          <div className="max-w-2xl pb-6 pr-12 text-[15px] leading-relaxed text-fg-muted">{answer}</div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -1,31 +1,38 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Seo from '../components/Seo';
+import { Container } from '../components/ui';
+
+const SUGGESTIONS = [
+  { to: '/', label: 'QR code generator' },
+  { to: '/qr-scanner', label: 'QR scanner' },
+  { to: '/templates', label: 'Templates' },
+  { to: '/faq', label: 'FAQ' },
+];
 
 function NotFound() {
   return (
     <>
-      <Seo
-        title="404 - Page Not Found"
-        description="The page you were looking for could not be found."
-        robots="noindex,nofollow"
-      />
-      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex flex-col items-center justify-center text-center px-4 py-24">
-        <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-amber-400 mb-6">
-          <AlertTriangle size={26} />
-        </div>
-        <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] mb-3">
-          404 — Page Not Found
-        </h1>
-        <p className="text-base text-[#52525B] dark:text-[#A1A1AA] max-w-md mb-8">
-          The page you are looking for does not exist or has been moved.
+      <Seo title="Page not found | QR Gen" description="The page you were looking for could not be found." robots="noindex,nofollow" />
+      <Container size="narrow" className="flex flex-1 flex-col items-center justify-center py-28 text-center">
+        <p className="font-mono text-sm text-fg-subtle">404</p>
+        <h1 className="mt-3 text-display-lg">This page doesn't exist.</h1>
+        <p className="mt-4 max-w-md text-[17px] text-fg-muted">
+          The link may be broken, or the page may have moved. Try one of these instead.
         </p>
-        <Link to="/" className="btn-primary px-6 py-3">
-          <ArrowLeft size={16} />
-          Back to Homepage
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          {SUGGESTIONS.map((s) => (
+            <Link key={s.to} to={s.to} className="btn-secondary btn-sm">
+              {s.label}
+            </Link>
+          ))}
+        </div>
+        <Link to="/" className="mt-10 inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg">
+          <ArrowLeft size={14} />
+          Back to home
         </Link>
-      </div>
+      </Container>
     </>
   );
 }

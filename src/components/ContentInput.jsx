@@ -3,25 +3,6 @@ import { Upload, Check, Loader, Tag, ChevronDown, Download } from 'lucide-react'
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../context/AuthContext';
 
-const inputStyle = {
-  width: '100%',
-  padding: '12px 16px',
-  background: 'rgba(255, 255, 255, 0.04)',
-  border: '1px solid var(--border-subtle)',
-  borderRadius: '10px',
-  color: '#f0f0f8',
-  fontFamily: 'Inter, sans-serif',
-  fontSize: '14px',
-  transition: 'all 0.2s',
-  outline: 'none',
-};
-
-const inputFocus = {
-  borderColor: '#FAFAFA',
-  background: 'rgba(255,255,255, 0.05)',
-  boxShadow: '0 0 0 3px rgba(255,255,255, 0.12)',
-};
-
 const SimpleInput = ({ value, onChange, placeholder, type = 'text' }) => (
   <input
     type={type}
@@ -84,7 +65,7 @@ const UrlWithUtmInput = ({ value, onChange, placeholder }) => {
         <button
           type="button"
           onClick={() => setShowUtm((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted hover:text-fg transition-colors"
         >
           <Tag size={13} />
           <span>UTM Campaign Parameters (Optional)</span>
@@ -92,7 +73,7 @@ const UrlWithUtmInput = ({ value, onChange, placeholder }) => {
         </button>
 
         {showUtm && (
-          <div className="mt-3 p-3.5 rounded-xl bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="mt-3 p-3.5 rounded-xl bg-surface border border-line grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="form-label">utm_source</label>
               <input

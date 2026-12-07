@@ -31,10 +31,9 @@ export function ThemeProvider({ children }) {
       // Ignore storage errors
     }
 
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#09090B' : '#FAFAFA');
-    }
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute('content', theme === 'dark' ? '#0A0A0B' : '#FBFBFA');
+    });
   }, [theme]);
 
   const toggleTheme = () => {

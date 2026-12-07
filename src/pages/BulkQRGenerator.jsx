@@ -128,37 +128,37 @@ function BulkQRGenerator() {
         description="Upload CSV data and generate hundreds of high-resolution QR codes in a single ZIP archive."
         path="/bulk"
       />
-      <main className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <main className="bg-canvas py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto space-y-8 animate-fadeInUp">
           {/* Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-9 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#71717A]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-fg-subtle">
                 Batch Export
               </p>
-              <h1 className="font-display font-bold text-3xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+              <h1 className="font-display font-bold text-3xl sm:text-5xl text-fg tracking-tight">
                 Bulk QR Generator for campaigns and inventory
               </h1>
-              <p className="text-base text-[#52525B] dark:text-[#A1A1AA] max-w-2xl leading-relaxed">
+              <p className="text-base text-fg-muted max-w-2xl leading-relaxed">
                 Upload a CSV file or paste rows below, configure print resolution and colors, and export all QR codes with a manifest in one ZIP.
               </p>
             </div>
 
-            <div className="lg:col-span-3 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 flex flex-col items-center justify-center text-center">
-              <FileText size={22} className="text-[#71717A] mb-2" />
-              <span className="font-display font-bold text-4xl text-[#09090B] dark:text-[#FAFAFA]">{rows.length}</span>
-              <span className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1">QR rows detected</span>
+            <div className="lg:col-span-3 bg-surface border border-line rounded-[20px] p-6 flex flex-col items-center justify-center text-center">
+              <FileText size={22} className="text-fg-subtle mb-2" />
+              <span className="font-display font-bold text-4xl text-fg ">{rows.length}</span>
+              <span className="text-xs text-fg-muted mt-1">QR rows detected</span>
             </div>
           </div>
 
           {/* Workspace */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-8 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 space-y-4">
+            <div className="lg:col-span-8 bg-surface border border-line rounded-[20px] p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-display font-semibold text-lg text-[#09090B] dark:text-[#FAFAFA]">1. CSV Input</h2>
-                  <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
-                    Include columns named <code className="text-[#09090B] dark:text-[#FAFAFA]">name</code> and <code className="text-[#09090B] dark:text-[#FAFAFA]">url</code>.
+                  <h2 className="font-display font-semibold text-lg text-fg ">1. CSV Input</h2>
+                  <p className="text-xs text-fg-muted mt-0.5">
+                    Include columns named <code className="text-fg ">name</code> and <code className="text-fg ">url</code>.
                   </p>
                 </div>
                 <label className="btn-secondary text-xs px-3.5 py-2 cursor-pointer">
@@ -175,11 +175,11 @@ function BulkQRGenerator() {
               />
             </div>
 
-            <div className="lg:col-span-4 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-4 bg-surface border border-line rounded-[20px] p-6 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div>
-                  <h2 className="font-display font-semibold text-lg text-[#09090B] dark:text-[#FAFAFA]">2. Export Settings</h2>
-                  <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">Keep high contrast for print.</p>
+                  <h2 className="font-display font-semibold text-lg text-fg ">2. Export Settings</h2>
+                  <p className="text-xs text-fg-muted mt-0.5">Keep high contrast for print.</p>
                 </div>
 
                 <div>
@@ -188,7 +188,7 @@ function BulkQRGenerator() {
                     type="color"
                     value={foreground}
                     onChange={(e) => setForeground(e.target.value)}
-                    className="w-full h-11 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] p-1 cursor-pointer"
+                    className="w-full h-11 rounded-xl bg-canvas border border-line p-1 cursor-pointer"
                   />
                 </div>
 
@@ -198,7 +198,7 @@ function BulkQRGenerator() {
                     type="color"
                     value={background}
                     onChange={(e) => setBackground(e.target.value)}
-                    className="w-full h-11 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] p-1 cursor-pointer"
+                    className="w-full h-11 rounded-xl bg-canvas border border-line p-1 cursor-pointer"
                   />
                 </div>
 
@@ -240,19 +240,19 @@ function BulkQRGenerator() {
           </div>
 
           {/* Preview Rows */}
-          <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6">
-            <h2 className="font-display font-semibold text-base text-[#09090B] dark:text-[#FAFAFA] mb-4">Preview Rows</h2>
+          <div className="bg-surface border border-line rounded-[20px] p-6">
+            <h2 className="font-display font-semibold text-base text-fg mb-4">Preview Rows</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {rows.slice(0, 12).map((row, index) => (
                 <article
                   key={`${row.name}-${index}`}
-                  className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4 min-w-0"
+                  className="bg-canvas border border-line rounded-xl p-4 min-w-0"
                 >
-                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#F4F4F5] dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] text-[11px] font-semibold mb-2">
+                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-subtle text-fg text-[11px] font-semibold mb-2">
                     {index + 1}
                   </span>
-                  <strong className="block text-sm font-medium text-[#09090B] dark:text-[#FAFAFA] truncate">{row.name}</strong>
-                  <p className="text-xs text-[#71717A] truncate mt-0.5">{row.value}</p>
+                  <strong className="block text-sm font-medium text-fg truncate">{row.name}</strong>
+                  <p className="text-xs text-fg-subtle truncate mt-0.5">{row.value}</p>
                 </article>
               ))}
             </div>

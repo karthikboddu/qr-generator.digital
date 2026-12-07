@@ -1,1 +1,12 @@
-/*    /index.html    200
+# Pre-rendered pages (dist/<route>.html) are served directly and are not
+# affected by these rules. Only routes that need the app at runtime fall
+# back to the SPA shell; anything else is a real 404 for search engines.
+/r/*            /spa.html   200
+/hub/*          /spa.html   200
+/qr/*           /spa.html   200
+/dashboard      /spa.html   200
+/dashboard/*    /spa.html   200
+/login          /spa.html   200
+/register       /spa.html   200
+/auth/*         /spa.html   200
+/*              /404.html   404

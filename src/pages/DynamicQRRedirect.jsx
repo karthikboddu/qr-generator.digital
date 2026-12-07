@@ -7,36 +7,24 @@ import { detectDevice, incrementDynamicQRScanCount, logScanEvent } from '../lib/
 
 function CenterCard({ icon: Icon = QrCode, title, message, children }) {
   return (
-    <div style={{ minHeight: '100%', display: 'grid', placeItems: 'center', padding: 24, background: 'var(--bg-primary)', flex: 1 }}>
-      <div
-        style={{
-          width: '100%',
-          maxWidth: 460,
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 22,
-          padding: 28,
-          textAlign: 'center',
-          background: 'radial-gradient(circle at top, rgba(124,58,237,0.16), transparent 42%), var(--bg-card)',
-          boxShadow: '0 24px 70px rgba(0,0,0,0.45)',
-        }}
-      >
-        <div
-          style={{
-            width: 58,
-            height: 58,
-            borderRadius: 18,
-            display: 'grid',
-            placeItems: 'center',
-            background: 'rgba(124,58,237,0.14)',
-            margin: '0 auto 16px',
-          }}
-        >
-          <Icon size={26} color="#818cf8" />
+    <div className="flex flex-1 flex-col items-center justify-center px-5 py-16">
+      <div className="w-full max-w-[440px] rounded-2xl border border-line bg-surface p-7 text-center shadow-soft">
+        <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-subtle text-fg">
+          <Icon size={22} />
         </div>
-        <h1 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontSize: 26, fontWeight: 900, color: 'var(--text-primary)', margin: '0 0 8px' }}>{title}</h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.7, margin: '0 0 20px' }}>{message}</p>
-        {children}
+        <h1 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h1>
+        <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-fg-muted">{message}</p>
+        {children && <div className="mt-6">{children}</div>}
       </div>
+      {/* Seen by everyone who scans a dynamic code: the product's referral loop. */}
+      <Link
+        to="/?ref=scan"
+        className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-fg-subtle transition-colors hover:text-fg"
+      >
+        <ShieldCheck size={13} />
+        Secured by QR Gen · <span className="font-medium text-fg-muted">Create your own free QR code</span>
+        <ArrowRight size={12} />
+      </Link>
     </div>
   );
 }

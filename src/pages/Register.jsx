@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Lock, User, QrCode, ArrowRight } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Seo from '../components/Seo';
+import { LogoMark } from '../components/ui';
+import OAuthButtons from '../components/OAuthButtons';
 
 function Register() {
   const [name, setName] = useState('');
@@ -54,40 +56,42 @@ function Register() {
         robots="noindex,nofollow"
       />
 
-      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center px-4 py-16">
-        <div className="w-full max-w-md animate-fadeInUp">
+      <div className="flex-1 flex items-center justify-center px-5 py-16 sm:py-24">
+        <div className="w-full max-w-[400px] animate-fadeInUp">
           <div className="text-center mb-8">
-            <div className="w-12 h-12 rounded-[14px] bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B] flex items-center justify-center mx-auto mb-4">
-              <QrCode size={24} />
-            </div>
-            <h1 className="font-display font-bold text-3xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            <LogoMark size={40} className="mx-auto mb-6 text-fg" />
+            <h1 className="text-display-md">
               Create your account
             </h1>
-            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1.5">
+            <p className="text-sm text-fg-muted mt-1.5">
               Start creating dynamic QR codes and tracking scans
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-8 shadow-card">
+          <div className="bg-surface border border-line rounded-2xl p-6 sm:p-8 shadow-soft">
             {error && (
-              <div className="mb-5 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-400">
+              <div className="mb-5 px-4 py-3 rounded-xl bg-danger/5 border border-danger/20 text-[13px] text-danger">
                 {error}
               </div>
             )}
 
             {successMessage && (
-              <div className="mb-5 px-4 py-3 rounded-xl bg-[#10B981]/10 border border-[#10B981]/25 text-xs text-[#34D399]">
+              <div className="mb-5 px-4 py-3 rounded-xl bg-success-soft border border-success/20 text-[13px] text-success">
                 {successMessage}
               </div>
             )}
 
+            <OAuthButtons onError={setError} />
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="form-label">Full Name</label>
+                <label htmlFor="name" className="form-label">Full name</label>
                 <div className="relative">
-                  <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                  <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
                   <input
                     type="text"
+                    id="name"
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="dark-input pl-10 h-11"
@@ -98,11 +102,13 @@ function Register() {
               </div>
 
               <div>
-                <label className="form-label">Email Address</label>
+                <label htmlFor="email" className="form-label">Email</label>
                 <div className="relative">
-                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
                   <input
                     type="email"
+                    id="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="dark-input pl-10 h-11"
@@ -113,11 +119,13 @@ function Register() {
               </div>
 
               <div>
-                <label className="form-label">Password</label>
+                <label htmlFor="password" className="form-label">Password</label>
                 <div className="relative">
-                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
                   <input
                     type="password"
+                    id="password"
+                    autoComplete="new-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="dark-input pl-10 h-11"
@@ -128,11 +136,13 @@ function Register() {
               </div>
 
               <div>
-                <label className="form-label">Confirm Password</label>
+                <label htmlFor="confirm-password" className="form-label">Confirm password</label>
                 <div className="relative">
-                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
                   <input
                     type="password"
+                    id="confirm-password"
+                    autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className="dark-input pl-10 h-11"
@@ -147,22 +157,22 @@ function Register() {
                 disabled={loading}
                 className="btn-primary w-full h-11 text-sm mt-2"
               >
-                <span>{loading ? 'Creating account...' : 'Create Account'}</span>
+                <span>{loading ? 'Creating account...' : 'Create account'}</span>
                 {!loading && <ArrowRight size={16} />}
               </button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-[#E4E4E7] dark:border-white/[0.08] text-center text-sm text-[#52525B] dark:text-[#A1A1AA]">
+            <div className="mt-6 pt-6 border-t border-line text-center text-sm text-fg-muted ">
               Already have an account?{' '}
-              <Link to="/login" className="text-[#09090B] dark:text-[#FAFAFA] hover:underline font-medium transition-colors">
+              <Link to="/login" className="text-fg hover:underline font-medium transition-colors">
                 Sign in
               </Link>
             </div>
           </div>
 
-          <p className="mt-6 text-center text-xs text-[#71717A]">
+          <p className="mt-6 text-center text-xs text-fg-subtle">
             By creating an account, you agree to our{' '}
-            <Link to="/privacy-policy" className="text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] underline">
+            <Link to="/privacy-policy" className="text-fg-muted hover:text-fg underline">
               Privacy Policy
             </Link>
             .

@@ -5,7 +5,7 @@ const SITE_URL = 'https://qr-generator.cloud';
 const DEFAULT_TITLE = 'QR Gen — Free Custom QR Code Generator, Scanner & Dynamic Links';
 const DEFAULT_DESCRIPTION =
   'Create custom QR codes with logos, brand colors, dot patterns, SVG/PNG/PDF exports, print sizing tools, and live scan analytics. Free and instant.';
-const DEFAULT_IMAGE = `${SITE_URL}/web-app-manifest-512x512.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 function upsertMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
@@ -55,6 +55,46 @@ export function getCanonicalUrl(path = '/') {
   }
 
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+/**
+ * Pure version of the head logic, shared with the pre-render script so the
+ * static HTML and the client agree on title, canonical and structured data.
+ */
+export function resolveSeo({
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  path,
+  image = DEFAULT_IMAGE,
+  robots = 'index,follow',
+  type = 'website',
+  jsonLd,
+} = {}, fallbackPath = '/') {
+  const currentPath = path ?? fallbackPath;
+  const canonicalUrl = getCanonicalUrl(currentPath);
+  const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const provided = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  const hasBreadcrumb = provided.some((entry) => entry && entry['@type'] === 'BreadcrumbList');
+  const breadcrumb =
+    currentPath && currentPath !== '/' && !hasBreadcrumb
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: title.split(' | ')[0] || title, item: canonicalUrl },
+          ],
+        }
+      : null;
+  return {
+    fullTitle,
+    description,
+    canonicalUrl,
+    image,
+    robots,
+    type,
+    jsonLd: [breadcrumb, ...provided].filter(Boolean),
+  };
 }
 
 export function useSeo({

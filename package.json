@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:spa": "vite build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.75.0",
@@ -16,6 +17,7 @@
     "formik": "^2.4.6",
     "html-to-image": "^1.11.13",
     "ics": "^3.8.1",
+    "jsbarcode": "^3.12.3",
     "jszip": "^3.10.1",
     "lucide-react": "^0.511.0",
     "qr-code-styling": "^1.9.2",
@@ -24,7 +26,8 @@
     "react-dom": "^19.1.0",
     "react-qr-code": "^2.0.18",
     "react-router-dom": "^6.22.0",
-    "tailwind-merge": "^3.3.1"
+    "tailwind-merge": "^3.3.1",
+    "yup": "^1.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.27.0",

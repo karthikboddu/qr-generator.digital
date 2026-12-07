@@ -1,99 +1,90 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { QrCode } from 'lucide-react';
+import { Container, Logo } from './ui';
 
-const footerColumns = [
+const COLUMNS = [
   {
     title: 'Product',
     links: [
-      { to: '/#generator', label: 'Generate QR' },
-      { to: '/qr-scanner', label: 'QR Scanner' },
-      { to: '/generator/dynamic-qr-generator', label: 'Dynamic QR' },
-      { to: '/features', label: 'Features' },
+      { to: '/#generator', label: 'QR code generator' },
+      { to: '/generator/dynamic-qr-generator', label: 'Dynamic QR codes' },
+      { to: '/qr-scanner', label: 'QR scanner' },
+      { to: '/barcode-generator', label: 'Barcode generator' },
+      { to: '/utm-builder', label: 'UTM link builder' },
+      { to: '/bulk', label: 'Bulk generator' },
+      { to: '/templates', label: 'Templates' },
       { to: '/pricing', label: 'Pricing' },
-      { to: '/bulk', label: 'Bulk CSV' },
+    ],
+  },
+  {
+    title: 'Generators',
+    links: [
+      { to: '/generator/wifi-qr-code-generator', label: 'Wi-Fi QR code' },
+      { to: '/generator/restaurant-menu-qr-code', label: 'Menu QR code' },
+      { to: '/generator/digital-business-card-qr', label: 'vCard QR code' },
+      { to: '/generator/upi-qr-generator', label: 'UPI QR code' },
+      { to: '/generator/whatsapp-qr-code-generator', label: 'WhatsApp QR code' },
+      { to: '/generator/google-review-qr-code-generator', label: 'Google review QR' },
+      { to: '/wedding-rsvp-qr-code-generator', label: 'Wedding RSVP QR' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { to: '/templates', label: 'Templates' },
-      { to: '/wedding-rsvp-qr-code-generator', label: 'Wedding RSVP' },
-      { to: '/developers', label: 'Developers' },
       { to: '/blog', label: 'Blog' },
+      { to: '/developers', label: 'Developers' },
+      { to: '/inspiration', label: 'Inspiration' },
+      { to: '/features', label: 'Features' },
       { to: '/faq', label: 'FAQ' },
     ],
   },
   {
-    title: 'Privacy',
+    title: 'Company',
     links: [
-      { to: '/privacy-policy', label: 'Privacy Policy' },
       { to: '/about', label: 'About' },
-    ],
-  },
-  {
-    title: 'Contact',
-    links: [
-      { to: '/contact', label: 'Contact Support' },
-      { to: '/login', label: 'Sign In' },
+      { to: '/contact', label: 'Contact' },
+      { to: '/privacy-policy', label: 'Privacy policy' },
+      { to: '/terms', label: 'Terms of service' },
     ],
   },
 ];
 
 function Footer() {
   return (
-    <footer className="border-t border-[#E4E4E7] dark:border-white/[0.08] bg-white dark:bg-[#09090B] mt-20 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-10">
-          {/* Brand */}
-          <div className="col-span-2">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-[9px] bg-[#09090B] dark:bg-[#FAFAFA] flex items-center justify-center text-white dark:text-[#09090B]">
-                <QrCode size={17} strokeWidth={2.2} />
-              </div>
-              <span className="font-display font-bold text-[16px] tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
-                QR Gen
-              </span>
-            </Link>
-            <p className="mt-4 text-sm text-[#52525B] dark:text-[#A1A1AA] max-w-xs leading-relaxed">
-              Modern QR code infrastructure for creators, teams, and growing businesses.
+    <footer className="border-t border-line">
+      <Container className="py-14 sm:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12">
+          <div className="col-span-2 md:col-span-4">
+            <Logo />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-fg-muted">
+              Free QR code generator with logos, brand colours, dynamic links and print-ready exports.
             </p>
           </div>
 
-          {/* 4 Columns: Product, Resources, Privacy, Contact */}
-          {footerColumns.map((col) => (
-            <div key={col.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#09090B] dark:text-[#FAFAFA] mb-4">
-                {col.title}
-              </h3>
-              <ul className="space-y-2.5">
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title} className="md:col-span-2">
+              <h2 className="text-[13px] font-medium text-fg">{col.title}</h2>
+              <ul className="mt-4 space-y-2.5">
                 {col.links.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      to={item.to}
-                      className="text-sm text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors duration-150"
-                    >
+                  <li key={item.to}>
+                    <Link to={item.to} className="text-sm text-fg-muted transition-colors duration-150 hover:text-fg">
                       {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[#E4E4E7] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-[#71717A]">
-            © {new Date().getFullYear()} QR Gen. All rights reserved.
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} QR Gen. All rights reserved.</p>
+          <p className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+            Static codes are generated in your browser.
           </p>
-          <div className="flex items-center gap-4 text-xs text-[#71717A]">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#059669] dark:bg-[#10B981]" />
-              Client-side generation &amp; privacy first
-            </span>
-          </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

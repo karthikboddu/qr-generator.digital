@@ -202,31 +202,31 @@ function QrScannerPage() {
         jsonLd={jsonLd}
       />
 
-      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div className="bg-canvas py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto space-y-12 animate-fadeInUp">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto">
-            <p className="text-xs font-medium uppercase tracking-widest text-[#71717A] mb-3">
+            <p className="text-xs font-medium uppercase tracking-widest text-fg-subtle mb-3">
               Online QR Reader
             </p>
-            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-fg tracking-tight">
               Scan &amp; Verify QR Codes Online
             </h1>
-            <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+            <p className="mt-4 text-base text-fg-muted leading-relaxed">
               Decode any QR code from an image screenshot or live camera feed directly in your browser before printing.
             </p>
           </div>
 
           {/* Scanner Card */}
-          <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 sm:p-8 shadow-card">
-            <div className="grid grid-cols-2 gap-2 p-1 bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl max-w-md mx-auto mb-6">
+          <div className="bg-surface border border-line rounded-[20px] p-6 sm:p-8 shadow-card">
+            <div className="grid grid-cols-2 gap-2 p-1 bg-subtle border border-line rounded-xl max-w-md mx-auto mb-6">
               <button
                 type="button"
                 onClick={() => setMode('upload')}
                 className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium transition-all ${
                   mode === 'upload'
-                    ? 'bg-white dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] shadow-sm border border-[#E4E4E7] dark:border-white/[0.08]'
-                    : 'text-[#52525B] dark:text-[#A1A1AA]'
+                    ? 'bg-surface text-fg shadow-sm border border-line '
+                    : 'text-fg-muted '
                 }`}
               >
                 <ImageIcon size={14} />
@@ -237,8 +237,8 @@ function QrScannerPage() {
                 onClick={() => setMode('camera')}
                 className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium transition-all ${
                   mode === 'camera'
-                    ? 'bg-white dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] shadow-sm border border-[#E4E4E7] dark:border-white/[0.08]'
-                    : 'text-[#52525B] dark:text-[#A1A1AA]'
+                    ? 'bg-surface text-fg shadow-sm border border-line '
+                    : 'text-fg-muted '
                 }`}
               >
                 <Camera size={14} />
@@ -255,22 +255,22 @@ function QrScannerPage() {
                       <img
                         src={previewUrl}
                         alt="Uploaded QR code"
-                        className="w-36 h-36 object-contain rounded-xl bg-white p-2 border border-[#E4E4E7]"
+                        className="w-36 h-36 object-contain rounded-xl bg-white p-2 border border-line"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-xl bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#52525B] dark:text-[#A1A1AA]">
+                      <div className="w-12 h-12 rounded-xl bg-subtle border border-line flex items-center justify-center text-fg-muted ">
                         <Upload size={22} />
                       </div>
                     )}
                     <div className="text-center">
-                      <p className="text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">
+                      <p className="text-sm font-medium text-fg ">
                         {previewUrl ? 'Choose a different QR image' : 'Upload a QR image or screenshot'}
                       </p>
-                      <p className="text-xs text-[#71717A] mt-1">PNG, JPG, SVG, or WebP</p>
+                      <p className="text-xs text-fg-subtle mt-1">PNG, JPG, SVG, or WebP</p>
                     </div>
                   </label>
                 ) : (
-                  <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl overflow-hidden min-h-[260px] flex items-center justify-center">
+                  <div className="bg-canvas border border-line rounded-xl overflow-hidden min-h-[260px] flex items-center justify-center">
                     <video
                       ref={videoRef}
                       className={`w-full h-full max-h-[300px] object-cover ${cameraActive ? 'block' : 'hidden'}`}
@@ -279,8 +279,8 @@ function QrScannerPage() {
                     />
                     {!cameraActive && (
                       <div className="text-center p-6 space-y-3">
-                        <Camera size={24} className="mx-auto text-[#71717A]" />
-                        <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">
+                        <Camera size={24} className="mx-auto text-fg-subtle" />
+                        <p className="text-sm text-fg-muted ">
                           Enable your camera to decode QR codes in real time.
                         </p>
                         <button type="button" onClick={startCamera} className="btn-primary text-xs px-5 py-2.5">
@@ -293,13 +293,13 @@ function QrScannerPage() {
               </div>
 
               {/* Result Inspector */}
-              <div className="md:col-span-5 bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between">
+              <div className="md:col-span-5 bg-canvas border border-line rounded-2xl p-5 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E4E4E7] dark:border-white/[0.08]">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-line ">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
                       Decoded Output
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#059669] dark:text-[#10B981]">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-success ">
                       <ShieldCheck size={13} />
                       Local Decode
                     </span>
@@ -319,13 +319,13 @@ function QrScannerPage() {
                         <button
                           type="button"
                           onClick={handleCopy}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA]"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-fg-muted hover:text-fg "
                         >
-                          {copied ? <Check size={13} className="text-[#059669]" /> : <Copy size={13} />}
+                          {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
                           {copied ? 'Copied' : 'Copy'}
                         </button>
                       </div>
-                      <p className="text-xs font-mono break-all text-[#09090B] dark:text-[#FAFAFA] bg-white dark:bg-[#111113] p-3.5 rounded-xl border border-[#E4E4E7] dark:border-white/[0.08]">
+                      <p className="text-xs font-mono break-all text-fg bg-surface p-3.5 rounded-xl border border-line ">
                         {result}
                       </p>
                       {isUrl && (
@@ -342,7 +342,7 @@ function QrScannerPage() {
                     </div>
                   ) : (
                     !error && (
-                      <p className="text-sm text-[#71717A] py-8 text-center">
+                      <p className="text-sm text-fg-subtle py-8 text-center">
                         Upload an image or scan with your camera to inspect the QR payload.
                       </p>
                     )
@@ -351,7 +351,7 @@ function QrScannerPage() {
 
                 <Link
                   to="/#generator"
-                  className="mt-6 pt-4 border-t border-[#E4E4E7] dark:border-white/[0.08] inline-flex items-center justify-between text-xs font-medium text-[#09090B] dark:text-[#FAFAFA] hover:text-[#2563EB] dark:hover:text-[#A1A1AA]"
+                  className="mt-6 pt-4 border-t border-line inline-flex items-center justify-between text-xs font-medium text-fg hover:text-brand "
                 >
                   <span>Need to create a new QR code?</span>
                   <ArrowRight size={14} />
@@ -365,7 +365,7 @@ function QrScannerPage() {
 
           {/* FAQ */}
           <div className="max-w-3xl mx-auto space-y-4">
-            <h2 className="font-display font-bold text-2xl text-[#09090B] dark:text-[#FAFAFA] text-center mb-6">
+            <h2 className="font-display font-bold text-2xl text-fg text-center mb-6">
               QR Scanner FAQ
             </h2>
             {scannerFaqs.map((faq) => (
