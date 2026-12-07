@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'QR Gen';
-const SITE_URL = 'https://qr-generator.digital';
+const SITE_URL = 'https://qr-generator.cloud';
 const DEFAULT_TITLE = 'QR Gen — Free Custom QR Code Generator, Scanner & Dynamic Links';
 const DEFAULT_DESCRIPTION =
   'Create custom QR codes with logos, brand colors, dot patterns, SVG/PNG/PDF exports, print sizing tools, and live scan analytics. Free and instant.';

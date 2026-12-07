@@ -185,7 +185,7 @@ function SharedQR() {
           </div>
 
           <Link to="/" className="block text-center mt-6 text-xs text-[#71717A] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">
-            Create your own at <span className="text-[#09090B] dark:text-[#FAFAFA] font-medium">qr-generator.digital</span>
+            Create your own at <span className="text-[#09090B] dark:text-[#FAFAFA] font-medium">qr-generator.cloud</span>
           </Link>
         </div>
       </div>

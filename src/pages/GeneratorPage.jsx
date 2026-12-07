@@ -41,17 +41,17 @@ function GeneratorPage() {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://qr-generator.digital/"
+                "item": "https://qr-generator.cloud/"
               },{
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Generator",
-                "item": "https://qr-generator.digital/templates"
+                "item": "https://qr-generator.cloud/templates"
               },{
                 "@type": "ListItem",
                 "position": 3,
                 "name": currentTemplate.title,
-                "item": `https://qr-generator.digital/generator/${currentTemplate.slug}`
+                "item": `https://qr-generator.cloud/generator/${currentTemplate.slug}`
               }]
             }
           ]}
@@ -92,17 +92,17 @@ function GeneratorPage() {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://qr-generator.digital/"
+                "item": "https://qr-generator.cloud/"
               },{
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Generator",
-                "item": "https://qr-generator.digital/templates"
+                "item": "https://qr-generator.cloud/templates"
               },{
                 "@type": "ListItem",
                 "position": 3,
                 "name": currentContentType.label,
-                "item": `https://qr-generator.digital/generator/${currentContentType.id}`
+                "item": `https://qr-generator.cloud/generator/${currentContentType.id}`
               }]
             }
           ]}

@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 
 function DevelopersPage() {
-  const [url, setUrl] = useState('https://qr-generator.digital');
+  const [url, setUrl] = useState('https://qr-generator.cloud');
   const [fgColor, setFgColor] = useState('#09090B');
   const [size, setSize] = useState(256);
   const [lang, setLang] = useState('react');
@@ -163,7 +163,7 @@ console.log(svg);`,
               <div className="p-6 rounded-2xl bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center">
                 <div className="bg-white p-4 rounded-xl border border-[#E4E4E7]">
                   <QRCode
-                    value={url || 'https://qr-generator.digital'}
+                    value={url || 'https://qr-generator.cloud'}
                     size={172}
                     fgColor={fgColor}
                     bgColor="#FFFFFF"

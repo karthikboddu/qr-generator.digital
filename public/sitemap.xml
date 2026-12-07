@@ -2,85 +2,85 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Pages -->
   <url>
-    <loc>https://qr-generator.digital/</loc>
+    <loc>https://qr-generator.cloud/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/qr-scanner</loc>
+    <loc>https://qr-generator.cloud/qr-scanner</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/developers</loc>
+    <loc>https://qr-generator.cloud/developers</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/bulk</loc>
+    <loc>https://qr-generator.cloud/bulk</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/templates</loc>
+    <loc>https://qr-generator.cloud/templates</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/inspiration</loc>
+    <loc>https://qr-generator.cloud/inspiration</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/about</loc>
+    <loc>https://qr-generator.cloud/about</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/faq</loc>
+    <loc>https://qr-generator.cloud/faq</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/features</loc>
+    <loc>https://qr-generator.cloud/features</loc>
     <lastmod>2026-04-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/pricing</loc>
+    <loc>https://qr-generator.cloud/pricing</loc>
     <lastmod>2026-04-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/wedding-rsvp-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/wedding-rsvp-qr-code-generator</loc>
     <lastmod>2026-05-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/contact</loc>
+    <loc>https://qr-generator.cloud/contact</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/privacy-policy</loc>
+    <loc>https://qr-generator.cloud/privacy-policy</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog</loc>
+    <loc>https://qr-generator.cloud/blog</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -88,73 +88,73 @@
 
   <!-- Blog Posts -->
   <url>
-    <loc>https://qr-generator.digital/blog/introducing-ai-qr-codes-brand-templates</loc>
+    <loc>https://qr-generator.cloud/blog/introducing-ai-qr-codes-brand-templates</loc>
     <lastmod>2026-04-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/how-to-use-qr-codes-for-your-business</loc>
+    <loc>https://qr-generator.cloud/blog/how-to-use-qr-codes-for-your-business</loc>
     <lastmod>2025-07-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/top-5-free-qr-code-generators</loc>
+    <loc>https://qr-generator.cloud/blog/top-5-free-qr-code-generators</loc>
     <lastmod>2025-07-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/how-to-create-a-upi-qr-code-for-your-shop</loc>
+    <loc>https://qr-generator.cloud/blog/how-to-create-a-upi-qr-code-for-your-shop</loc>
     <lastmod>2025-07-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/how-restaurants-use-qr-menus</loc>
+    <loc>https://qr-generator.cloud/blog/how-restaurants-use-qr-menus</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/best-qr-code-colors-for-scanning</loc>
+    <loc>https://qr-generator.cloud/blog/best-qr-code-colors-for-scanning</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/qr-codes-for-wedding-invitations</loc>
+    <loc>https://qr-generator.cloud/blog/qr-codes-for-wedding-invitations</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/how-to-track-qr-scans</loc>
+    <loc>https://qr-generator.cloud/blog/how-to-track-qr-scans</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/how-to-create-wedding-rsvp-qr-codes</loc>
+    <loc>https://qr-generator.cloud/blog/how-to-create-wedding-rsvp-qr-codes</loc>
     <lastmod>2026-05-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/best-wedding-qr-styles</loc>
+    <loc>https://qr-generator.cloud/blog/best-wedding-qr-styles</loc>
     <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/digital-rsvp-wedding-guide</loc>
+    <loc>https://qr-generator.cloud/blog/digital-rsvp-wedding-guide</loc>
     <lastmod>2026-05-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/blog/elegant-wedding-qr-examples</loc>
+    <loc>https://qr-generator.cloud/blog/elegant-wedding-qr-examples</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
@@ -162,61 +162,61 @@
 
   <!-- Specialized Generator Landing Pages (SEO Templates) -->
   <url>
-    <loc>https://qr-generator.digital/generator/restaurant-menu-qr-code</loc>
+    <loc>https://qr-generator.cloud/generator/restaurant-menu-qr-code</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/wedding-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/wedding-qr-code-generator</loc>
     <lastmod>2026-05-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/instagram-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/instagram-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/digital-business-card-qr</loc>
+    <loc>https://qr-generator.cloud/generator/digital-business-card-qr</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/whatsapp-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/whatsapp-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/wifi-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/wifi-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/payment-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/payment-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/resume-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/resume-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/event-ticket-qr-code</loc>
+    <loc>https://qr-generator.cloud/generator/event-ticket-qr-code</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/social-media-hub-qr</loc>
+    <loc>https://qr-generator.cloud/generator/social-media-hub-qr</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -224,133 +224,133 @@
 
   <!-- Content Type Specific Generators -->
   <url>
-    <loc>https://qr-generator.digital/generator/url-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/url-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/text-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/text-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/email-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/email-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/phone-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/phone-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/sms-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/sms-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/vcard-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/vcard-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/map-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/map-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/bank-account-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/bank-account-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/upi-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/upi-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/event-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/event-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/crypto-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/crypto-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/facebook-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/facebook-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/twitter-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/twitter-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/youtube-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/youtube-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/file-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/file-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/dynamic-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/dynamic-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/social-hub-qr-generator</loc>
+    <loc>https://qr-generator.cloud/generator/social-hub-qr-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/menu-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/menu-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/google-review-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/google-review-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/amazon-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/amazon-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/shopify-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/shopify-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://qr-generator.digital/generator/buy-now-qr-code-generator</loc>
+    <loc>https://qr-generator.cloud/generator/buy-now-qr-code-generator</loc>
     <lastmod>2026-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>

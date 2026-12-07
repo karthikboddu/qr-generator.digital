@@ -9,11 +9,11 @@ function Blog() {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'QR Gen Blog',
-    url: 'https://qr-generator.digital/blog',
+    url: 'https://qr-generator.cloud/blog',
     blogPost: blogPosts.map((post) => ({
       '@type': 'BlogPosting',
       headline: post.title,
-      url: `https://qr-generator.digital/blog/${post.slug}`,
+      url: `https://qr-generator.cloud/blog/${post.slug}`,
       datePublished: post.dateIso,
       author: {
         '@type': 'Person',

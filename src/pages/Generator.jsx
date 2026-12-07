@@ -413,7 +413,7 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
       name: generatorTitle,
       applicationCategory: 'UtilityApplication',
       operatingSystem: 'Web',
-      url: `https://qr-generator.digital${generatorPath === '/' ? '' : generatorPath}`,
+      url: `https://qr-generator.cloud${generatorPath === '/' ? '' : generatorPath}`,
       description: generatorDescription,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     };

@@ -28,10 +28,10 @@ function BlogPost() {
       name: 'QR Gen',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://qr-generator.digital/web-app-manifest-512x512.png',
+        url: 'https://qr-generator.cloud/web-app-manifest-512x512.png',
       },
     },
-    mainEntityOfPage: `https://qr-generator.digital/blog/${post.slug}`,
+    mainEntityOfPage: `https://qr-generator.cloud/blog/${post.slug}`,
   };
 
   return (

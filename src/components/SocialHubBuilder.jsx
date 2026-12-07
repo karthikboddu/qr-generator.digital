@@ -17,7 +17,7 @@ function SocialHubBuilder({ onQrValueChange }) {
   const [bio, setBio] = useState('All our important links in one scan.');
   const [theme, setTheme] = useState('dark');
   const [links, setLinks] = useState([
-    { label: 'Website', url: 'https://qr-generator.digital', type: 'website' },
+    { label: 'Website', url: 'https://qr-generator.cloud', type: 'website' },
     { label: 'Instagram', url: 'https://instagram.com/', type: 'instagram' },
     { label: 'YouTube', url: 'https://youtube.com/', type: 'youtube' },
   ]);

@@ -329,7 +329,7 @@ function PrintableCardModal({ isOpen, onClose, value, customization }) {
                   </div>
 
                   <div className="inline-flex p-3 rounded-xl border border-[#E4E4E7] relative" style={{ background: customization.background }}>
-                    <DynamicStyledQr value={value || 'https://qr-generator.digital'} size={152} customization={customization} />
+                    <DynamicStyledQr value={value || 'https://qr-generator.cloud'} size={152} customization={customization} />
                     {customization.logoDataURL && (
                       <div
                         style={{
@@ -408,7 +408,7 @@ function PrintableCardModal({ isOpen, onClose, value, customization }) {
                       style={{ background: customization.background }}
                     >
                       <QRCode
-                        value={value || 'https://qr-generator.digital'}
+                        value={value || 'https://qr-generator.cloud'}
                         size={sheetCount === 24 ? 54 : sheetCount === 12 ? 72 : 96}
                         fgColor={customization.foreground}
                         bgColor="transparent"

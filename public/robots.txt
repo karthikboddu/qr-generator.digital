@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://qr-generator.digital/sitemap.xml
+Sitemap: https://qr-generator.cloud/sitemap.xml
 
 # Disallow admin/dashboard areas
 Disallow: /dashboard

@@ -178,7 +178,7 @@ function QrScannerPage() {
       name: 'Online QR Code Scanner',
       applicationCategory: 'UtilityApplication',
       operatingSystem: 'Web',
-      url: 'https://qr-generator.digital/qr-scanner',
+      url: 'https://qr-generator.cloud/qr-scanner',
       description: 'Scan and decode QR codes online from an uploaded image or webcam directly in your browser.',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },

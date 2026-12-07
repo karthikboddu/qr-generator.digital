@@ -111,7 +111,7 @@ const weddingFaqs = [
 
 function WeddingRSVPPage() {
   const [selectedPresetId, setSelectedPresetId] = useState(weddingPresets[0].id);
-  const [liveQrValue, setLiveQrValue] = useState('https://qr-generator.digital/wedding-rsvp-qr-code-generator');
+  const [liveQrValue, setLiveQrValue] = useState('https://qr-generator.cloud/wedding-rsvp-qr-code-generator');
 
   const selectedPreset = weddingPresets.find((preset) => preset.id === selectedPresetId) || weddingPresets[0];
   const customization = useMemo(() => ({
@@ -142,7 +142,7 @@ function WeddingRSVPPage() {
             '@context': 'https://schema.org',
             '@type': 'WebPage',
             name: 'Wedding RSVP QR Code Generator',
-            url: 'https://qr-generator.digital/wedding-rsvp-qr-code-generator',
+            url: 'https://qr-generator.cloud/wedding-rsvp-qr-code-generator',
             description: 'Create elegant wedding RSVP QR codes with guest response collection and invitation-ready templates.',
           },
           {
@@ -161,8 +161,8 @@ function WeddingRSVPPage() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://qr-generator.digital/' },
-              { '@type': 'ListItem', position: 2, name: 'Wedding RSVP QR Code Generator', item: 'https://qr-generator.digital/wedding-rsvp-qr-code-generator' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://qr-generator.cloud/' },
+              { '@type': 'ListItem', position: 2, name: 'Wedding RSVP QR Code Generator', item: 'https://qr-generator.cloud/wedding-rsvp-qr-code-generator' },
             ],
           },
         ]}

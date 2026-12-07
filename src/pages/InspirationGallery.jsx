@@ -82,12 +82,12 @@ function InspirationGallery() {
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://qr-generator.digital/"
+              "item": "https://qr-generator.cloud/"
             },{
               "@type": "ListItem",
               "position": 2,
               "name": "Inspiration Gallery",
-              "item": "https://qr-generator.digital/inspiration"
+              "item": "https://qr-generator.cloud/inspiration"
             }]
           },
           {
@@ -97,7 +97,7 @@ function InspirationGallery() {
               "@type": "ListItem",
               "position": index + 1,
               "name": t.title,
-              "url": "https://qr-generator.digital/inspiration"
+              "url": "https://qr-generator.cloud/inspiration"
             }))
           }
         ]}
