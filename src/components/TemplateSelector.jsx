@@ -1,6 +1,32 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronRight, ChevronLeft, Layout, Facebook, Instagram, Twitter, Youtube, MessageCircle, Linkedin, Music, Ghost, Pin, Send, MessageSquare, Twitch, Github, Dribbble, Figma, Slack, Bitcoin, Apple, Chrome, Trello, Gitlab, X } from 'lucide-react';
+import {
+  ChevronRight,
+  ChevronLeft,
+  Layout,
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube,
+  MessageCircle,
+  Linkedin,
+  Music,
+  Ghost,
+  Pin,
+  Send,
+  MessageSquare,
+  Twitch,
+  Github,
+  Dribbble,
+  Figma,
+  Slack,
+  Bitcoin,
+  Apple,
+  Chrome,
+  Trello,
+  Gitlab,
+  X,
+} from 'lucide-react';
 
 const createBrandIconSvg = (color, paths) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
@@ -34,41 +60,47 @@ const templates = [
 
 function TemplateModal({ isOpen, onClose, currentSettings, onSelect }) {
   if (!isOpen) return null;
-  
+
   return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity">
-      <div 
-        className="w-full max-w-4xl bg-[#0f172a] border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-200"
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-4xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] shadow-card flex flex-col max-h-[85vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-5 border-b border-white/10 flex items-center justify-between sticky top-0 bg-[#0f172a] z-10 rounded-t-2xl">
+        <div className="px-6 py-4 border-b border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <Layout className="text-indigo-400" size={20} />
-              All Brand QR Code Templates
+            <h2 className="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA] flex items-center gap-2">
+              <Layout className="text-[#52525B] dark:text-[#A1A1AA]" size={18} />
+              Brand QR Presets
             </h2>
-            <p className="text-sm text-gray-400 mt-1">Select a popular brand to instantly generate a custom social media QR code with its official colors and logo.</p>
+            <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
+              Apply a brand color scheme and embedded center icon in one click.
+            </p>
           </div>
-          <button 
-            onClick={onClose} 
-            className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.06] transition-colors"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
-        
-        <div className="p-6 overflow-y-auto no-scrollbar" style={{ maxHeight: 'calc(85vh - 85px)' }}>
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4">
+
+        <div className="p-6 overflow-y-auto">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3.5">
             {templates.map((t) => {
-              const isSelected = currentSettings.foreground === t.foreground && 
-                                currentSettings.background === t.background &&
-                                currentSettings.cornerStyle === t.cornerStyle;
-              
+              const isSelected =
+                currentSettings.foreground === t.foreground &&
+                currentSettings.background === t.background &&
+                currentSettings.cornerStyle === t.cornerStyle;
+
               return (
                 <button
                   key={t.id}
-                  title={`Generate ${t.label} QR Code`}
-                  aria-label={`Create a custom ${t.label} QR code template`}
+                  type="button"
                   onClick={() => {
                     let logoDataURL = null;
                     if (t.paths) {
@@ -78,28 +110,27 @@ function TemplateModal({ isOpen, onClose, currentSettings, onSelect }) {
                     onSelect({ ...t, logoDataURL });
                     onClose();
                   }}
-                  className={`flex flex-col items-center gap-2 p-3 rounded-xl border transition-all hover:scale-105 ${
-                    isSelected 
-                      ? 'bg-indigo-500/10 border-indigo-500/50 shadow-[0_0_15px_rgba(99,102,241,0.2)]' 
-                      : 'bg-white/5 border-white/10 hover:bg-white/10'
+                  className={`flex flex-col items-center gap-2 p-3 rounded-xl border transition-all ${
+                    isSelected
+                      ? 'bg-[#F4F4F5] border-[#09090B] dark:bg-white/[0.08] dark:border-white/40'
+                      : 'bg-[#FAFAFA] border-[#E4E4E7] hover:border-[#D4D4D8] dark:bg-[#09090B] dark:border-white/[0.08] dark:hover:border-white/[0.2]'
                   }`}
                 >
-                  <div className="w-full aspect-square rounded-lg border border-black/10 relative overflow-hidden flex items-center justify-center shadow-inner" style={{ background: t.background }}>
-                    <div 
-                      className="w-[60%] h-[60%] opacity-80 flex items-center justify-center"
-                      style={{ 
-                        background: t.foreground, 
-                        borderRadius: t.cornerStyle === 'rounded' ? '6px' : '0px' 
+                  <div
+                    className="w-full aspect-square rounded-lg border border-black/10 flex items-center justify-center"
+                    style={{ background: t.background }}
+                  >
+                    <div
+                      className="w-[56%] h-[56%] flex items-center justify-center"
+                      style={{
+                        background: t.foreground,
+                        borderRadius: t.cornerStyle === 'rounded' ? '6px' : '2px',
                       }}
                     >
-                      {t.Icon && <t.Icon size={24} color={t.background !== '#ffffff' ? '#ffffff' : '#ffffff'} />}
+                      {t.Icon && <t.Icon size={20} color="#ffffff" />}
                     </div>
-                    {/* Simulated dots */}
-                    <div className="absolute top-[10%] left-[10%] w-1 h-1" style={{ background: t.foreground, borderRadius: t.cornerStyle === 'rounded' ? '2px' : '0' }} />
-                    <div className="absolute top-[10%] right-[10%] w-1 h-1" style={{ background: t.foreground, borderRadius: t.cornerStyle === 'rounded' ? '2px' : '0' }} />
-                    <div className="absolute bottom-[10%] left-[10%] w-1 h-1" style={{ background: t.foreground, borderRadius: t.cornerStyle === 'rounded' ? '2px' : '0' }} />
                   </div>
-                  <span className={`text-xs font-medium w-full text-center truncate ${isSelected ? 'text-indigo-400' : 'text-gray-300'}`}>
+                  <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] truncate w-full text-center">
                     {t.label}
                   </span>
                 </button>
@@ -119,7 +150,7 @@ function TemplateSelector({ currentSettings, onSelect }) {
 
   const scroll = (direction) => {
     if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
+      const { scrollLeft } = scrollRef.current;
       const scrollTo = direction === 'left' ? scrollLeft - 200 : scrollLeft + 200;
       scrollRef.current.scrollTo({ left: scrollTo, behavior: 'smooth' });
     }
@@ -127,34 +158,36 @@ function TemplateSelector({ currentSettings, onSelect }) {
 
   return (
     <>
-      <div style={{ position: 'relative', marginTop: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Layout size={15} color="var(--accent-primary)" />
-            <h2 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>Popular Brand Templates</h2>
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[14px] p-4">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <Layout size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />
+            <h3 className="text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA] uppercase tracking-wider">
+              Brand Presets
+            </h3>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <button 
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
               onClick={() => setIsModalOpen(true)}
-              aria-label="View all popular brand QR code templates"
-              className="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors bg-indigo-500/10 hover:bg-indigo-500/20 px-2 py-1 rounded-md border border-indigo-500/20"
+              className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA] hover:text-[#52525B] dark:hover:text-[#A1A1AA] transition-colors px-2.5 py-1 rounded-md bg-white dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08]"
             >
               View All ({templates.length})
             </button>
-            <div style={{ display: 'flex', gap: '4px' }}>
-              <button 
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
                 onClick={() => scroll('left')}
                 aria-label="Scroll left"
-                className="btn-ghost" 
-                style={{ padding: '4px', borderRadius: '6px' }}
+                className="p-1 rounded-md text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7]/50 dark:hover:bg-white/[0.06]"
               >
                 <ChevronLeft size={14} />
               </button>
-              <button 
+              <button
+                type="button"
                 onClick={() => scroll('right')}
                 aria-label="Scroll right"
-                className="btn-ghost" 
-                style={{ padding: '4px', borderRadius: '6px' }}
+                className="p-1 rounded-md text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#E4E4E7]/50 dark:hover:bg-white/[0.06]"
               >
                 <ChevronRight size={14} />
               </button>
@@ -162,28 +195,20 @@ function TemplateSelector({ currentSettings, onSelect }) {
           </div>
         </div>
 
-        <div 
+        <div
           ref={scrollRef}
-          style={{ 
-            display: 'flex', 
-            gap: '10px', 
-            overflowX: 'auto', 
-            paddingBottom: '8px',
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-          }}
-          className="no-scrollbar"
+          className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"
         >
           {templates.map((t) => {
-            const isSelected = currentSettings.foreground === t.foreground && 
-                              currentSettings.background === t.background &&
-                              currentSettings.cornerStyle === t.cornerStyle;
-            
+            const isSelected =
+              currentSettings.foreground === t.foreground &&
+              currentSettings.background === t.background &&
+              currentSettings.cornerStyle === t.cornerStyle;
+
             return (
               <button
                 key={t.id}
-                title={`Generate ${t.label} QR Code`}
-                aria-label={`Create ${t.label} QR code`}
+                type="button"
                 onClick={() => {
                   let logoDataURL = null;
                   if (t.paths) {
@@ -192,59 +217,27 @@ function TemplateSelector({ currentSettings, onSelect }) {
                   }
                   onSelect({ ...t, logoDataURL });
                 }}
-                style={{
-                  flexShrink: 0,
-                  width: '80px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                  padding: '8px',
-                  borderRadius: '12px',
-                  background: isSelected ? 'rgba(99, 102, 241, 0.1)' : 'rgba(255, 255, 255, 0.03)',
-                  border: isSelected ? '1px solid rgba(99, 102, 241, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s',
-                  textAlign: 'center'
-                }}
+                className={`shrink-0 w-[72px] flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-all ${
+                  isSelected
+                    ? 'bg-white border-[#09090B] dark:bg-white/[0.08] dark:border-white/40'
+                    : 'bg-white border-[#E4E4E7] hover:border-[#D4D4D8] dark:bg-[#111113] dark:border-white/[0.06] dark:hover:border-white/[0.16]'
+                }`}
               >
-                <div style={{ 
-                  width: '100%', 
-                  aspectRatio: '1', 
-                  borderRadius: '8px',
-                  background: t.background,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  border: '1px solid rgba(0,0,0,0.1)',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}>
-                  <div style={{ 
-                    width: '60%', 
-                    height: '60%', 
-                    background: t.foreground,
-                    borderRadius: t.cornerStyle === 'rounded' ? '4px' : '0px',
-                    opacity: 0.8,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}>
-                    {t.Icon && <t.Icon size={18} color={t.background !== '#ffffff' ? '#ffffff' : '#ffffff'} />}
+                <div
+                  className="w-full aspect-square rounded-lg border border-black/5 flex items-center justify-center"
+                  style={{ background: t.background }}
+                >
+                  <div
+                    className="w-[58%] h-[58%] flex items-center justify-center"
+                    style={{
+                      background: t.foreground,
+                      borderRadius: t.cornerStyle === 'rounded' ? '4px' : '2px',
+                    }}
+                  >
+                    {t.Icon && <t.Icon size={16} color="#ffffff" />}
                   </div>
-                  {/* Simulated dots */}
-                  <div style={{ position: 'absolute', top: '10%', left: '10%', width: '4px', height: '4px', background: t.foreground, borderRadius: t.cornerStyle === 'rounded' ? '1px' : '0' }} />
-                  <div style={{ position: 'absolute', top: '10%', right: '10%', width: '4px', height: '4px', background: t.foreground, borderRadius: t.cornerStyle === 'rounded' ? '1px' : '0' }} />
-                  <div style={{ position: 'absolute', bottom: '10%', left: '10%', width: '4px', height: '4px', background: t.foreground, borderRadius: t.cornerStyle === 'rounded' ? '1px' : '0' }} />
                 </div>
-                <span style={{ 
-                  fontSize: '10px', 
-                  color: isSelected ? 'var(--accent-primary)' : 'var(--text-muted)',
-                  fontWeight: isSelected ? 600 : 400,
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  width: '100%'
-                }}>
+                <span className="text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA] truncate w-full text-center">
                   {t.label}
                 </span>
               </button>
@@ -253,11 +246,11 @@ function TemplateSelector({ currentSettings, onSelect }) {
         </div>
       </div>
 
-      <TemplateModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        currentSettings={currentSettings} 
-        onSelect={onSelect} 
+      <TemplateModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        currentSettings={currentSettings}
+        onSelect={onSelect}
       />
     </>
   );

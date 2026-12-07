@@ -103,11 +103,11 @@ function SharedQR() {
 
   if (loading) {
     return (
-      <div className="grid-bg" style={{ minHeight: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
+      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center py-24">
         <Seo title="Loading..." robots="noindex,nofollow" />
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin mx-auto mb-4" />
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Loading QR details...</p>
+          <div className="w-10 h-10 border-2 border-[#A1A1AA] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">Loading QR details...</p>
         </div>
       </div>
     );
@@ -115,115 +115,77 @@ function SharedQR() {
 
   if (!qrData) {
     return (
-      <div className="grid-bg" style={{ minHeight: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', flex: 1 }}>
+      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center px-4 py-24">
         <Seo title="Not Found" robots="noindex,nofollow" />
-        <div className="dark-card" style={{ maxWidth: '400px', width: '100%', textAlign: 'center', padding: '40px 24px' }}>
-          <div style={{ width: '64px', height: '64px', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
-            <QrCodeIcon size={32} color="#ef4444" />
+        <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] max-w-md w-full text-center p-9 shadow-card">
+          <div className="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-5 text-red-400">
+            <QrCodeIcon size={24} />
           </div>
-          <h1 style={{ fontFamily: 'Outfit', fontSize: '24px', fontWeight: 800, color: '#f8fafc', marginBottom: '12px' }}>QR Code Not Found</h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, marginBottom: '24px' }}>The QR code you are looking for might have been deleted or the link is incorrect.</p>
-          <Link to="/" className="btn-primary" style={{ textDecoration: 'none', display: 'inline-flex' }}>Go to Home</Link>
+          <h1 className="font-display text-2xl font-bold text-[#09090B] dark:text-[#FAFAFA] mb-2">QR Code Not Found</h1>
+          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-6">
+            The QR code you are looking for might have been deleted or the link is incorrect.
+          </p>
+          <Link to="/" className="btn-primary inline-flex">Go to Home</Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="grid-bg" style={{ minHeight: '100%', padding: '80px 20px 40px', flex: 1 }}>
+    <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] py-16 px-4">
       {seoElement}
-      <div style={{ maxWidth: '500px', margin: '0 auto' }} className="animate-fadeInUp">
-        <div className="dark-card" style={{ padding: '40px 32px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <h1 style={{ 
-              fontFamily: 'Outfit, sans-serif', fontWeight: 900, fontSize: '32px', 
-              color: 'var(--text-primary)', margin: '0 0 8px', letterSpacing: '-0.03em' 
-            }}>
-              Shared <span className="gradient-text">QR Code</span>
+      <div className="max-w-md mx-auto animate-fadeInUp">
+        <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-8 shadow-card">
+          <div className="text-center mb-6">
+            <h1 className="font-display font-bold text-2xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+              Shared QR Code
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Scan or download this QR code</p>
+            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1">Scan or download this QR code</p>
           </div>
 
-          <div style={{ 
-            background: 'rgba(255,255,255,0.03)', 
-            borderRadius: '24px', 
-            padding: '24px', 
-            border: '1px solid rgba(255,255,255,0.05)',
-            display: 'flex',
-            justifyContent: 'center',
-            marginBottom: '32px'
-          }}>
-            <div style={{ 
-              background: '#fff', 
-              padding: '16px', 
-              borderRadius: '16px',
-              boxShadow: '0 20px 50px rgba(0,0,0,0.3)'
-            }}>
+          <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-2xl p-6 flex justify-center mb-6">
+            <div className="bg-white p-4 rounded-xl">
               <img
                 src={qrData.qrImage}
                 alt="QR Code"
-                style={{ width: '220px', height: '220px', display: 'block' }}
+                className="w-52 h-52 block"
               />
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
-            <div style={{ 
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '14px 18px', background: 'rgba(255,255,255,0.02)', borderRadius: '14px',
-              border: '1px solid rgba(255,255,255,0.04)'
-            }}>
-              <span style={{ color: 'var(--text-muted)', fontSize: '13px', fontWeight: 500 }}>Type</span>
-              <span className="badge badge-purple" style={{ textTransform: 'capitalize' }}>{qrData.type}</span>
+          <div className="space-y-2.5 mb-6">
+            <div className="flex justify-between items-center px-4 py-3 bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl">
+              <span className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-medium">Type</span>
+              <span className="badge badge-purple capitalize">{qrData.type}</span>
             </div>
 
-            <div style={{ 
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '14px 18px', background: 'rgba(255,255,255,0.02)', borderRadius: '14px',
-              border: '1px solid rgba(255,255,255,0.04)'
-            }}>
-              <span style={{ color: 'var(--text-muted)', fontSize: '13px', fontWeight: 500 }}>Total Scans</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#f8fafc', fontWeight: 700 }}>
-                <Eye size={14} color="var(--accent-primary)" />
+            <div className="flex justify-between items-center px-4 py-3 bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl">
+              <span className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-medium">Total Scans</span>
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+                <Eye size={14} className="text-[#71717A]" />
                 {qrData.scans}
               </div>
             </div>
 
-            <div style={{ 
-              padding: '16px 18px', background: 'rgba(255,255,255,0.02)', borderRadius: '14px',
-              border: '1px solid rgba(255,255,255,0.04)'
-            }}>
-              <p style={{ color: 'var(--text-muted)', fontSize: '12px', fontWeight: 500, marginBottom: '6px' }}>Content</p>
-              <p style={{ color: '#f8fafc', fontSize: '14px', fontWeight: 600, wordBreak: 'break-all', margin: 0 }}>
-                {qrData.content}
-              </p>
+            <div className="px-4 py-3 bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl">
+              <p className="text-xs text-[#71717A] mb-1">Content</p>
+              <p className="text-xs text-[#09090B] dark:text-[#FAFAFA] font-mono break-all">{qrData.content}</p>
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-            <button 
-              onClick={() => handleDownload('png')} 
-              className="btn-primary"
-              style={{ width: '100%', height: '48px', fontSize: '14px', fontWeight: 700, borderRadius: '12px' }}
-            >
-              <Download size={16} />
+          <div className="grid grid-cols-2 gap-3">
+            <button onClick={() => handleDownload('png')} className="btn-primary py-3 text-sm">
+              <Download size={15} />
               PNG
             </button>
-            <button 
-              onClick={() => handleDownload('svg')} 
-              className="btn-secondary"
-              style={{ width: '100%', height: '48px', fontSize: '14px', fontWeight: 700, borderRadius: '12px' }}
-            >
-              <Download size={16} />
+            <button onClick={() => handleDownload('svg')} className="btn-secondary py-3 text-sm">
+              <Download size={15} />
               SVG
             </button>
           </div>
 
-          <Link to="/" style={{ 
-            display: 'block', textAlign: 'center', marginTop: '24px', 
-            color: 'var(--text-muted)', fontSize: '12px', textDecoration: 'none' 
-          }}>
-            Create your own at <span style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>qr-generator.digital</span>
+          <Link to="/" className="block text-center mt-6 text-xs text-[#71717A] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">
+            Create your own at <span className="text-[#09090B] dark:text-[#FAFAFA] font-medium">qr-generator.digital</span>
           </Link>
         </div>
       </div>

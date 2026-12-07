@@ -261,29 +261,29 @@ function ThemeModal({ isOpen, onClose, presets, onSelect }) {
   if (!isOpen) return null;
   
   return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm" onClick={onClose}>
       <div 
-        className="w-full max-w-5xl bg-[#0f172a] border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-200"
+        className="w-full max-w-5xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] shadow-card flex flex-col max-h-[85vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-5 border-b border-white/10 flex items-center justify-between sticky top-0 bg-[#0f172a] z-10 rounded-t-2xl">
+        <div className="px-6 py-4 border-b border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-bold text-white flex items-center gap-2">
-              <Sparkles className="text-indigo-400" size={20} />
-              AI Theme Gallery
+            <h3 className="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA] flex items-center gap-2">
+              <Sparkles className="text-[#52525B] dark:text-[#A1A1AA]" size={18} />
+              Styled QR Presets
             </h3>
-            <p className="text-sm text-gray-400 mt-1">Select a beautifully pre-designed AI aesthetic for your QR code.</p>
+            <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">Select a curated visual style for your QR code.</p>
           </div>
           <button 
             onClick={onClose} 
-            className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
+            className="p-2 hover:bg-[#F4F4F5] dark:hover:bg-white/[0.06] rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
         
-        <div className="p-6 overflow-y-auto no-scrollbar" style={{ maxHeight: 'calc(85vh - 85px)' }}>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="p-6 overflow-y-auto no-scrollbar" style={{ maxHeight: 'calc(85vh - 80px)' }}>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
             {presets.map((preset, idx) => (
               <MiniQRPreview
                 key={idx}
@@ -338,15 +338,16 @@ const MiniQRPreview = ({ themeName, presetName, onClick }) => {
 
   return (
     <button
+      type="button"
       onClick={onClick}
-      title={`Generate ${presetName} AI QR Code`}
-      aria-label={`Apply ${presetName} AI Style Template`}
-      className="flex flex-col items-center justify-between gap-2 p-3 bg-[rgba(255,255,255,0.02)] hover:bg-[rgba(255,255,255,0.06)] hover:border-indigo-500/50 border border-[rgba(255,255,255,0.05)] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-indigo-500/10"
+      title={`Generate ${presetName} QR Code`}
+      aria-label={`Apply ${presetName} Style Template`}
+      className="flex flex-col items-center justify-between gap-2 p-3 bg-[#FAFAFA] dark:bg-[#09090B] hover:border-[#D4D4D8] dark:hover:border-white/[0.2] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl transition-all duration-150"
     >
-      <div className="bg-white/5 p-1.5 rounded-lg shadow-inner">
+      <div className="bg-black/5 dark:bg-white/5 p-1.5 rounded-lg">
         <div ref={ref} className="rounded-md overflow-hidden pointer-events-none" />
       </div>
-      <span className="text-[11px] font-semibold text-gray-300 text-center w-full truncate tracking-wide">{presetName}</span>
+      <span className="text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA] text-center w-full truncate">{presetName}</span>
     </button>
   );
 };
@@ -502,44 +503,43 @@ export default function AIPromptBox({ qrValue = "https://example.com" }) {
   };
 
   const previewContent = (
-    <div className="w-full flex flex-col items-center justify-center p-6 bg-[var(--bg-card)] rounded-xl border border-[rgba(255,255,255,0.08)] relative overflow-hidden group shadow-xl">
-      {/* Glow effect behind QR */}
-      <div
-        className="absolute inset-0 opacity-20 blur-3xl transition-colors duration-500"
-        style={{ background: aiThemes[currentTheme]?.cornerColor || '#6366f1' }}
-      />
-
-      <div className="flex items-center gap-2 mb-4 z-10">
-        <div className="w-6 h-6 rounded-md bg-indigo-500/15 flex items-center justify-center">
-          <span className="font-extrabold text-[10px] text-indigo-400">AI</span>
+    <div className="w-full flex flex-col items-center justify-center p-5 bg-white dark:bg-[#111113] rounded-[20px] border border-[#E4E4E7] dark:border-white/[0.08] shadow-card">
+      <div className="w-full flex items-center justify-between pb-4 mb-4 border-b border-[#E4E4E7] dark:border-white/[0.08]">
+        <div>
+          <h4 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Styled Preview</h4>
+          <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">Vector dot geometry</p>
         </div>
-        <h4 className="text-sm font-medium text-gray-200">AI QR Preview</h4>
+        <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#18181B] text-[#52525B] dark:text-[#A1A1AA] border border-[#E4E4E7] dark:border-white/[0.08]">
+          Preset Theme
+        </span>
       </div>
 
-      <div
-        ref={qrRef}
-        className="bg-transparent rounded-xl shadow-2xl relative z-10 transition-transform hover:scale-105 duration-300"
-      />
+      <div className="w-full py-5 rounded-2xl bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center">
+        <div
+          ref={qrRef}
+          className="rounded-xl overflow-hidden"
+        />
+      </div>
 
-      <div className="mt-6 flex flex-col w-full gap-3 z-10">
+      <div className="mt-5 flex flex-col w-full gap-2.5">
         <button
+          type="button"
           onClick={handleDownload}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-bold transition-all shadow-lg"
+          className="btn-primary w-full py-3 text-sm"
         >
-          <Download size={18} />
-          Download QR Code
+          <Download size={16} />
+          Download PNG
         </button>
         <button
+          type="button"
           onClick={handleSave}
           disabled={isSaving || isSaved}
-          className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold transition-all border disabled:opacity-50 ${
-            isSaved 
-              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
-              : 'bg-white/5 hover:bg-white/10 text-gray-300 border-white/10'
+          className={`btn-secondary w-full py-2.5 text-xs ${
+            isSaved ? 'text-[#10B981] border-[#10B981]/30' : ''
           }`}
         >
-          {isSaving ? <Loader2 size={16} className="animate-spin" /> : (isSaved ? <Check size={16} /> : <Save size={16} />)}
-          {isSaving ? 'Saving...' : (isSaved ? 'Saved!' : 'Save to Dashboard')}
+          {isSaving ? <Loader2 size={14} className="animate-spin" /> : (isSaved ? <Check size={14} /> : <Save size={14} />)}
+          {isSaving ? 'Saving...' : (isSaved ? 'Saved to Dashboard' : 'Save to Dashboard')}
         </button>
       </div>
     </div>
@@ -548,73 +548,70 @@ export default function AIPromptBox({ qrValue = "https://example.com" }) {
   const portalTarget = document.getElementById('ai-preview-portal-target');
 
   return (
-    <div className="flex flex-col gap-6 p-6 bg-[var(--bg-card)] rounded-2xl border border-[rgba(255,255,255,0.08)] shadow-xl">
-      {/* LEFT PANEL: Controls */}
-      <div className="w-full space-y-6">
-        <div>
-          <h2 className="text-xl font-bold flex items-center gap-2 mb-2 text-white">
-            <Sparkles className="text-indigo-400" size={24} />
-            AI QR Code Generator
-          </h2>
-          <p className="text-sm text-gray-400">
-            Generate custom AI QR codes from text prompts. Describe the aesthetic you want, and our AI will instantly create a beautiful, scannable QR code design.
-          </p>
-        </div>
+    <div className="space-y-5 bg-white dark:bg-[#09090B] rounded-[16px] border border-[#E4E4E7] dark:border-white/[0.08] p-5">
+      <div>
+        <h3 className="text-sm font-semibold flex items-center gap-2 text-[#09090B] dark:text-[#FAFAFA]">
+          <Sparkles className="text-[#52525B] dark:text-[#A1A1AA]" size={16} />
+          Prompt-Based Styling
+        </h3>
+        <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1">
+          Describe a mood or industry theme to style the dot geometry and palette.
+        </p>
+      </div>
 
-        <div className="space-y-3">
-          <textarea
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            placeholder="e.g. Neon gaming style with bright green and magenta..."
-            className="w-full min-h-[100px] p-4 bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all resize-none"
-          />
-          <button
-            onClick={handleGenerate}
-            disabled={isGenerating || !prompt}
-            className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-indigo-500/25"
+      <div className="space-y-3">
+        <textarea
+          value={prompt}
+          onChange={(e) => setPrompt(e.target.value)}
+          placeholder="e.g. Minimal dark coffee shop with warm amber tones..."
+          className="dark-textarea min-h-[88px]"
+        />
+        <button
+          type="button"
+          onClick={handleGenerate}
+          disabled={isGenerating || !prompt}
+          className="btn-primary w-full py-2.5 text-sm"
+        >
+          {isGenerating ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              Applying style...
+            </>
+          ) : (
+            <>
+              <Wand2 size={16} />
+              Apply Prompt Style
+            </>
+          )}
+        </button>
+      </div>
+
+      <div>
+        <div className="flex items-center justify-between mb-3">
+          <h4 className="text-xs font-semibold text-[#71717A] uppercase tracking-wider">
+            Preset Themes
+          </h4>
+          <button 
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            aria-label="View all AI QR Code templates"
+            className="text-xs font-medium text-[#09090B] dark:text-[#FAFAFA] hover:text-[#52525B] dark:hover:text-[#A1A1AA] transition-colors px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-white/[0.08]"
           >
-            {isGenerating ? (
-              <>
-                <Loader2 size={18} className="animate-spin" />
-                Generating...
-              </>
-            ) : (
-              <>
-                <Wand2 size={18} />
-                Generate Style
-              </>
-            )}
+            View All ({PRESETS.length})
           </button>
         </div>
-
-        <div>
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider flex items-center gap-2">
-              <Sparkles size={16} className="text-indigo-400" />
-              AI Theme Gallery
-            </h3>
-            <button 
-              onClick={() => setIsModalOpen(true)}
-              aria-label="View all AI QR Code templates"
-              className="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors bg-indigo-500/10 hover:bg-indigo-500/20 px-3 py-1.5 rounded-md border border-indigo-500/20"
-            >
-              View All ({PRESETS.length})
-            </button>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {PRESETS.slice(0, 8).map((preset, idx) => (
-              <MiniQRPreview
-                key={idx}
-                themeName={preset.theme}
-                presetName={preset.name}
-                onClick={() => handlePresetClick(preset)}
-              />
-            ))}
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {PRESETS.slice(0, 8).map((preset, idx) => (
+            <MiniQRPreview
+              key={idx}
+              themeName={preset.theme}
+              presetName={preset.name}
+              onClick={() => handlePresetClick(preset)}
+            />
+          ))}
         </div>
       </div>
 
-      {/* RIGHT PANEL: Preview via Portal */}
       {portalTarget ? createPortal(previewContent, portalTarget) : previewContent}
       
       <ThemeModal 

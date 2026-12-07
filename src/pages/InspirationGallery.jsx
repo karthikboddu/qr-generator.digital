@@ -29,7 +29,7 @@ const inspirationItems = [
     image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=60', 
     likes: 56,
     type: 'vcard',
-    customization: { foreground: '#0f172a', background: '#f8fafc', cornerStyle: 'square' }
+    customization: { foreground: '#0f172a', background: '#FAFAFA', cornerStyle: 'square' }
   },
   { 
     id: 4, 
@@ -103,91 +103,60 @@ function InspirationGallery() {
         ]}
       />
       
-      <div className="grid-bg relative overflow-hidden" style={{ minHeight: '100%', padding: '60px 20px' }}>
-        <div className="animate-fadeInUp relative z-10 max-w-7xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-            <div className="badge badge-purple" style={{ marginBottom: '16px' }}>
-              <Sparkles size={10} />
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="animate-fadeInUp max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#71717A] mb-3">
               Inspiration Hub
-            </div>
-            <h1 style={{ 
-              fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 6vw, 64px)', 
-              color: 'var(--text-primary)', margin: '0 0 20px', letterSpacing: '-0.04em'
-            }}>
-              QR <span className="gradient-text">Design Gallery</span>
+            </p>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+              QR Design Gallery
             </h1>
-            <p style={{ 
-              color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '700px', margin: '0 auto',
-              lineHeight: 1.6
-            }}>
-              Discover premium QR code designs from our community. From minimalist vCards to vibrant social hubs and luxury menus.
+            <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A1AA]">
+              Explore curated QR presets from minimalist vCards to hospitality menus and event badges.
             </p>
           </div>
 
-          {/* Pinterest-style Grid */}
-          <div style={{ 
-            columns: '3 300px', 
-            columnGap: '24px',
-          }}>
-            {inspirationItems.map((item, i) => (
-              <div 
-                key={item.id} 
-                className="dark-card animate-fadeInUp group"
-                style={{ 
-                  breakInside: 'avoid',
-                  marginBottom: '24px',
-                  padding: '12px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  animationDelay: `${i * 0.1}s`,
-                  position: 'relative',
-                  overflow: 'hidden',
-                  cursor: 'default'
-                }}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {inspirationItems.map((item) => (
+              <div
+                key={item.id}
+                className="group bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.16] rounded-[20px] p-3.5 transition-all"
               >
-                <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '16px', position: 'relative' }}>
-                  <img 
-                    src={item.image} 
-                    alt={item.title} 
-                    style={{ width: '100%', height: 'auto', display: 'block', transition: 'transform 0.5s ease' }}
-                    className="group-hover:scale-105"
+                <div className="relative rounded-xl overflow-hidden mb-4 aspect-[4/3] bg-[#FAFAFA] dark:bg-[#09090B]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <button 
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <button
+                      type="button"
                       onClick={() => handleUseTemplate(item)}
-                      className="btn-primary" 
-                      style={{ padding: '10px 20px', fontSize: '14px' }}
+                      className="btn-primary text-xs px-4 py-2.5"
                     >
                       <Zap size={14} />
-                      Use Template
+                      Use Preset
                     </button>
                   </div>
                 </div>
-                
-                <div style={{ padding: '0 8px 8px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent-primary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+
+                <div className="px-2 pb-2">
+                  <div className="flex justify-between items-center mb-1.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">
                       {item.category}
                     </span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-muted)', fontSize: '12px' }}>
+                    <div className="flex items-center gap-1 text-xs text-[#71717A]">
                       <Heart size={12} />
                       {item.likes}
                     </div>
                   </div>
-                  <h3 style={{ fontFamily: 'Outfit', fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+                  <h3 className="font-display text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
                     {item.title}
                   </h3>
                 </div>
               </div>
             ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '64px' }}>
-            <button className="btn-secondary">
-              Load More Inspiration
-            </button>
           </div>
         </div>
       </div>

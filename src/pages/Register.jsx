@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, User, QrCode, ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Mail, Lock, User, QrCode, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Seo from '../components/Seo';
 
@@ -13,7 +13,6 @@ function Register() {
   const [successMessage, setSuccessMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
-  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,7 +33,7 @@ function Register() {
 
     try {
       await register(name, email, password);
-      setSuccessMessage('Registration successful! Please check your email inbox to verify your account before logging in.');
+      setSuccessMessage('Registration successful. Please check your email inbox to verify your account.');
       setName('');
       setEmail('');
       setPassword('');
@@ -49,141 +48,94 @@ function Register() {
   return (
     <>
       <Seo
-        title="Register"
-        description="Create a QR Gen account to save QR codes, track scans, and manage shared links."
+        title="Create Account | QR Gen"
+        description="Create a QR Gen account to save QR codes, manage dynamic links, and track scan analytics."
         path="/register"
         robots="noindex,nofollow"
       />
-      
-      <div className="grid-bg relative overflow-hidden" style={{ minHeight: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px 20px' }}>
-        {/* Glow blobs */}
-        <div style={{
-          position: 'absolute', top: '10%', left: '50%', transform: 'translateX(-50%)',
-          width: '700px', height: '400px',
-          background: 'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
-        <div style={{
-          position: 'absolute', bottom: '0', right: '10%',
-          width: '300px', height: '300px',
-          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
 
-        <div className="animate-fadeInUp relative z-10 w-full" style={{ maxWidth: '460px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <div className="badge badge-purple" style={{ marginBottom: '16px' }}>
-              <Sparkles size={10} />
-              Join the ecosystem
+      <div className="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center px-4 py-16">
+        <div className="w-full max-w-md animate-fadeInUp">
+          <div className="text-center mb-8">
+            <div className="w-12 h-12 rounded-[14px] bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B] flex items-center justify-center mx-auto mb-4">
+              <QrCode size={24} />
             </div>
-            
-            <div style={{ 
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', 
-              width: '64px', height: '64px', 
-              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-              borderRadius: '20px', marginBottom: '20px',
-              boxShadow: 'var(--shadow-glow)'
-            }}>
-              <QrCode size={32} color="#fff" />
-            </div>
-            
-            <h1 style={{ 
-              fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: '32px', 
-              color: 'var(--text-primary)', margin: '0 0 8px', letterSpacing: '-0.02em' 
-            }}>
-              Create Account
+            <h1 className="font-display font-bold text-3xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+              Create your account
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '15px' }}>
-              Start generating and tracking QR codes today
+            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1.5">
+              Start creating dynamic QR codes and tracking scans
             </p>
           </div>
 
-          <div className="dark-card" style={{ padding: '40px', background: 'rgba(22, 22, 31, 0.8)', backdropFilter: 'blur(10px)' }}>
+          <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-8 shadow-card">
             {error && (
-              <div style={{ 
-                marginBottom: '24px', padding: '14px 18px', 
-                background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.2)',
-                color: '#f87171', borderRadius: '12px', fontSize: '13px',
-                display: 'flex', alignItems: 'center', gap: '10px'
-              }}>
-                <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#f87171' }} />
+              <div className="mb-5 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-400">
                 {error}
               </div>
             )}
-            
+
             {successMessage && (
-              <div style={{ 
-                marginBottom: '24px', padding: '14px 18px', 
-                background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.2)',
-                color: '#34d399', borderRadius: '12px', fontSize: '13px',
-                display: 'flex', alignItems: 'center', gap: '10px'
-              }}>
-                <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#34d399', flexShrink: 0 }} />
+              <div className="mb-5 px-4 py-3 rounded-xl bg-[#10B981]/10 border border-[#10B981]/25 text-xs text-[#34D399]">
                 {successMessage}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
                 <label className="form-label">Full Name</label>
-                <div style={{ position: 'relative' }}>
-                  <User size={16} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                <div className="relative">
+                  <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="dark-input"
-                    style={{ paddingLeft: '48px', height: '50px' }}
-                    placeholder="John Doe"
+                    className="dark-input pl-10 h-11"
+                    placeholder="Alex Rivera"
                     required
                   />
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div>
                 <label className="form-label">Email Address</label>
-                <div style={{ position: 'relative' }}>
-                  <Mail size={16} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                <div className="relative">
+                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="dark-input"
-                    style={{ paddingLeft: '48px', height: '50px' }}
-                    placeholder="you@example.com"
+                    className="dark-input pl-10 h-11"
+                    placeholder="you@company.com"
                     required
                   />
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div>
                 <label className="form-label">Password</label>
-                <div style={{ position: 'relative' }}>
-                  <Lock size={16} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                <div className="relative">
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
                   <input
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="dark-input"
-                    style={{ paddingLeft: '48px', height: '50px' }}
-                    placeholder="••••••••"
+                    className="dark-input pl-10 h-11"
+                    placeholder="At least 6 characters"
                     required
                   />
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div>
                 <label className="form-label">Confirm Password</label>
-                <div style={{ position: 'relative' }}>
-                  <Lock size={16} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                <div className="relative">
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
                   <input
                     type="password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="dark-input"
-                    style={{ paddingLeft: '48px', height: '50px' }}
+                    className="dark-input pl-10 h-11"
                     placeholder="••••••••"
                     required
                   />
@@ -193,25 +145,27 @@ function Register() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary"
-                style={{ width: '100%', height: '52px', fontSize: '15px', marginTop: '8px' }}
+                className="btn-primary w-full h-11 text-sm mt-2"
               >
                 <span>{loading ? 'Creating account...' : 'Create Account'}</span>
-                {!loading && <ArrowRight size={18} />}
+                {!loading && <ArrowRight size={16} />}
               </button>
             </form>
 
-            <div style={{ marginTop: '32px', textAlign: 'center', fontSize: '14px', color: 'var(--text-secondary)' }}>
+            <div className="mt-6 pt-6 border-t border-[#E4E4E7] dark:border-white/[0.08] text-center text-sm text-[#52525B] dark:text-[#A1A1AA]">
               Already have an account?{' '}
-              <Link to="/login" style={{ color: 'var(--accent-primary)', fontWeight: 600, textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={e => e.target.style.color = 'var(--accent-secondary)'} onMouseLeave={e => e.target.style.color = 'var(--accent-primary)'}>
+              <Link to="/login" className="text-[#09090B] dark:text-[#FAFAFA] hover:underline font-medium transition-colors">
                 Sign in
               </Link>
             </div>
           </div>
-          
-          <p style={{ marginTop: '32px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.8 }}>
-            By creating an account, you agree to our <br />
-            <Link to="/privacy-policy" style={{ color: 'var(--text-secondary)', textDecoration: 'underline' }}>Terms of Service</Link> and <Link to="/privacy-policy" style={{ color: 'var(--text-secondary)', textDecoration: 'underline' }}>Privacy Policy</Link>
+
+          <p className="mt-6 text-center text-xs text-[#71717A]">
+            By creating an account, you agree to our{' '}
+            <Link to="/privacy-policy" className="text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] underline">
+              Privacy Policy
+            </Link>
+            .
           </p>
         </div>
       </div>

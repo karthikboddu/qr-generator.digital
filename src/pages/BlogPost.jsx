@@ -44,25 +44,22 @@ function BlogPost() {
         image={post.image}
         jsonLd={articleJsonLd}
       />
-      <div className="grid-bg relative overflow-hidden" style={{ minHeight: '100%', padding: '40px 20px' }}>
-        <div className="animate-fadeInUp relative z-10 max-w-4xl mx-auto">
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="animate-fadeInUp max-w-4xl mx-auto">
           <div className="mb-8">
-            <Link to="/blog" className="inline-flex items-center text-indigo-400 font-medium hover:text-indigo-300 transition-colors">
+            <Link to="/blog" className="inline-flex items-center text-[#52525B] dark:text-[#A1A1AA] text-sm font-medium hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Blog
             </Link>
           </div>
 
-          <article className="dark-card overflow-hidden" style={{ background: 'var(--bg-card)', padding: 0 }}>
+          <article className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] overflow-hidden shadow-card">
             <img src={post.image} alt={post.title} className="w-full h-64 md:h-96 object-cover" />
             <div className="p-6 md:p-10">
-              <h1 style={{ 
-                fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(28px, 5vw, 42px)', 
-                color: 'var(--text-primary)', margin: '0 0 16px', letterSpacing: '-0.02em', lineHeight: 1.2
-              }}>
+              <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight mb-4">
                 {post.title}
               </h1>
-              <div className="flex items-center space-x-4 text-sm text-gray-400 mb-8 pb-8 border-b border-white/10">
+              <div className="flex items-center space-x-4 text-sm text-[#52525B] dark:text-[#A1A1AA] mb-8 pb-8 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                 <div className="flex items-center">
                   <User className="w-4 h-4 mr-1.5" />
                   <span>{post.author}</span>
@@ -73,7 +70,7 @@ function BlogPost() {
                 </div>
               </div>
               <div
-                className="prose prose-lg max-w-none prose-invert prose-p:text-gray-300 prose-h2:text-gray-100 prose-h2:font-bold prose-h2:text-2xl prose-h2:mb-4 prose-h2:mt-8 prose-li:text-gray-300 prose-a:text-indigo-400 hover:prose-a:text-indigo-300 prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2 prose-strong:text-white"
+                className="prose prose-lg max-w-none dark:prose-invert prose-p:text-[#52525B] dark:prose-p:text-[#A1A1AA] prose-h2:text-[#09090B] dark:prose-h2:text-[#FAFAFA] prose-h2:font-bold prose-h2:text-2xl prose-h2:mb-4 prose-h2:mt-8 prose-li:text-[#52525B] dark:prose-li:text-[#A1A1AA] prose-a:text-[#2563EB] dark:prose-a:text-[#FAFAFA] prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2 prose-strong:text-[#09090B] dark:prose-strong:text-[#FAFAFA]"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
             </div>

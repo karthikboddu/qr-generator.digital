@@ -1,115 +1,93 @@
 import React from 'react';
 import Seo from '../components/Seo';
-import { Target, Zap, ShieldCheck, Sparkles, Award, Users, Rocket } from 'lucide-react';
+import { Target, Zap, ShieldCheck, Award, Users, Rocket } from 'lucide-react';
 
 function AboutPage() {
   return (
     <>
       <Seo
-        title="About QR Gen"
-        description="Learn about QR Gen, our privacy-first QR code generator, and how we help people create custom QR codes online for free."
+        title="About | QR Gen"
+        description="Learn about QR Gen, our privacy-first QR code generator, and how we help creators and businesses bridge physical and digital."
         path="/about"
       />
-      
-      <div className="grid-bg relative overflow-hidden" style={{ minHeight: '100%', padding: '60px 20px' }}>
-        {/* Glow blobs */}
-        <div style={{
-          position: 'absolute', top: '15%', left: '50%', transform: 'translateX(-50%)',
-          width: '800px', height: '400px',
-          background: 'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.12) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
 
-        <div className="animate-fadeInUp relative z-10 max-w-5xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-            <div className="badge badge-purple" style={{ marginBottom: '16px' }}>
-              <Sparkles size={10} />
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto animate-fadeInUp">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#71717A] mb-3">
               Our Mission
-            </div>
-            <h1 style={{ 
-              fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 6vw, 56px)', 
-              color: 'var(--text-primary)', margin: '0 0 20px', letterSpacing: '-0.04em', lineHeight: 1.1
-            }}>
-              The bridge between <br />
-              <span className="gradient-text">Physical & Digital</span>
+            </p>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+              The clean bridge between physical and digital
             </h1>
-            <p style={{ 
-              color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '700px', margin: '0 auto',
-              lineHeight: 1.6
-            }}>
-              We provide the simplest, most powerful, and privacy-respecting QR code tool on the web, helping you connect with your audience anywhere.
+            <p className="mt-4 text-base sm:text-lg text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+              We build fast, privacy-respecting QR infrastructure that helps teams and creators connect print touchpoints to measurable digital experiences.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '80px' }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
             {[
-              { 
-                icon: Target, 
-                title: "Powerful & Free", 
-                desc: "Create high-quality, custom QR codes for any purpose, completely free of charge.",
-                color: "var(--accent-primary)"
+              {
+                icon: Target,
+                title: 'Powerful & Free',
+                desc: 'Create high-resolution static QR codes for any purpose with zero watermarks.',
+                color: 'text-[#09090B] dark:text-[#FAFAFA]',
               },
-              { 
-                icon: Zap, 
-                title: "Blazing Fast", 
-                desc: "Generated instantly in your browser. No server-side processing means zero waiting time.",
-                color: "#f59e0b"
+              {
+                icon: Zap,
+                title: 'Instant Rendering',
+                desc: 'Generated directly in your browser in milliseconds with immediate PNG and SVG downloads.',
+                color: 'text-[#71717A]',
               },
-              { 
-                icon: ShieldCheck, 
-                title: "Privacy First", 
-                desc: "Your data never leaves your device. We don't track, store, or see your content.",
-                color: "#10b981"
-              }
-            ].map((feature, i) => (
-              <div key={i} className="dark-card" style={{ padding: '32px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                <div style={{ 
-                  width: 56, height: 56, borderRadius: '16px', 
-                  background: 'rgba(255,255,255,0.03)', 
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  marginBottom: '20px', color: feature.color, border: '1px solid rgba(255,255,255,0.06)'
-                }}>
-                  <feature.icon size={28} />
+              {
+                icon: ShieldCheck,
+                title: 'Privacy First',
+                desc: 'Static QR payloads and uploaded logos stay local on your device—never stored without consent.',
+                color: 'text-[#10B981]',
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 text-center"
+              >
+                <div className={`w-12 h-12 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center mx-auto mb-5 ${item.color}`}>
+                  <item.icon size={22} />
                 </div>
-                <h3 style={{ fontFamily: 'Outfit', fontSize: '20px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '12px' }}>
-                  {feature.title}
-                </h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  {feature.desc}
-                </p>
+                <h2 className="font-display font-semibold text-lg text-[#09090B] dark:text-[#FAFAFA] mb-2">{item.title}</h2>
+                <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '48px', alignItems: 'center' }}>
-            <div className="dark-card" style={{ padding: '40px', background: 'rgba(22, 22, 31, 0.6)', backdropFilter: 'blur(10px)' }}>
-              <h2 style={{ fontFamily: 'Outfit', fontSize: '28px', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
-                Why QR Gen?
-              </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
-                  In a digital-first world, QR codes are the essential link. We saw a need for a tool that was powerful, respected privacy, and was incredibly easy to use. 
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-8">
+              <h2 className="font-display font-bold text-2xl text-[#09090B] dark:text-[#FAFAFA] mb-4">Why QR Gen</h2>
+              <div className="space-y-4 text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                <p>
+                  Most QR generators either clutter the screen with ads or lock basic exports behind surprise paywalls. We built QR Gen to deliver a modern, trustworthy tool that feels like real developer-grade SaaS.
                 </p>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
-                  Whether you're a small business owner, a marketer, or just sharing contact info, our tool is designed for you. With support for URLs, WiFi, vCards, and more, you have everything you need.
+                <p>
+                  Whether you are printing a restaurant menu, sharing Wi-Fi credentials, collecting wedding RSVPs, or managing dynamic marketing campaigns, every workflow stays fast and reliable.
                 </p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div className="lg:col-span-5 flex flex-col gap-4">
               {[
-                { icon: Award, title: "Industry Standard", desc: "Using high error correction for maximum scannability." },
-                { icon: Users, title: "User Centric", desc: "Built based on feedback from thousands of daily users." },
-                { icon: Rocket, title: "Constant Growth", desc: "Regularly adding new features and customization options." }
-              ].map((item, i) => (
-                <div key={i} className="dark-card" style={{ padding: '24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
-                  <div style={{ color: 'var(--accent-primary)', flexShrink: 0 }}>
-                    <item.icon size={24} />
+                { icon: Award, title: 'Level-H Reliability', desc: 'Maximum 30% error correction keeps codes scannable with embedded logos.' },
+                { icon: Users, title: 'Built for Teams & Creators', desc: 'Clean templates, bulk CSV generation, and dynamic links.' },
+                { icon: Rocket, title: 'Continuous Improvement', desc: 'Regularly refined for speed, accessibility, and print fidelity.' },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[16px] p-5 flex items-start gap-4"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#09090B] dark:text-[#FAFAFA] shrink-0">
+                    <item.icon size={18} />
                   </div>
                   <div>
-                    <h4 style={{ color: 'var(--text-primary)', fontSize: '15px', fontWeight: 700, margin: '0 0 4px' }}>{item.title}</h4>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '13px', margin: 0 }}>{item.desc}</p>
+                    <h3 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">{item.title}</h3>
+                    <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Upload, FileText, Check, Loader } from 'lucide-react';
+import { Upload, Check, Loader, Tag, ChevronDown, Download } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../context/AuthContext';
 
@@ -7,7 +7,7 @@ const inputStyle = {
   width: '100%',
   padding: '12px 16px',
   background: 'rgba(255, 255, 255, 0.04)',
-  border: '1px solid rgba(255, 255, 255, 0.08)',
+  border: '1px solid var(--border-subtle)',
   borderRadius: '10px',
   color: '#f0f0f8',
   fontFamily: 'Inter, sans-serif',
@@ -17,9 +17,9 @@ const inputStyle = {
 };
 
 const inputFocus = {
-  borderColor: '#6366f1',
-  background: 'rgba(99, 102, 241, 0.05)',
-  boxShadow: '0 0 0 3px rgba(99, 102, 241, 0.1)',
+  borderColor: '#FAFAFA',
+  background: 'rgba(255,255,255, 0.05)',
+  boxShadow: '0 0 0 3px rgba(255,255,255, 0.12)',
 };
 
 const SimpleInput = ({ value, onChange, placeholder, type = 'text' }) => (
@@ -42,6 +42,93 @@ const TextAreaInput = ({ value, onChange, placeholder }) => (
     rows={4}
   />
 );
+
+const UrlWithUtmInput = ({ value, onChange, placeholder }) => {
+  const [showUtm, setShowUtm] = useState(false);
+
+  const parsedUtm = React.useMemo(() => {
+    try {
+      const normalized = /^https?:\/\//i.test(value) ? value : value ? `https://${value}` : '';
+      if (!normalized) return { source: '', medium: '', campaign: '' };
+      const u = new URL(normalized);
+      return {
+        source: u.searchParams.get('utm_source') || '',
+        medium: u.searchParams.get('utm_medium') || '',
+        campaign: u.searchParams.get('utm_campaign') || '',
+      };
+    } catch {
+      return { source: '', medium: '', campaign: '' };
+    }
+  }, [value]);
+
+  const updateUtmParam = (key, paramVal) => {
+    const base = (value || 'https://example.com').trim();
+    const normalized = /^https?:\/\//i.test(base) ? base : `https://${base}`;
+    try {
+      const u = new URL(normalized);
+      if (paramVal.trim()) {
+        u.searchParams.set(key, paramVal.trim());
+      } else {
+        u.searchParams.delete(key);
+      }
+      onChange(u.toString());
+    } catch {
+      // Ignore invalid partial URLs
+    }
+  };
+
+  return (
+    <div className="space-y-3">
+      <SimpleInput value={value} onChange={onChange} placeholder={placeholder} type="url" />
+      <div>
+        <button
+          type="button"
+          onClick={() => setShowUtm((prev) => !prev)}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
+        >
+          <Tag size={13} />
+          <span>UTM Campaign Parameters (Optional)</span>
+          <ChevronDown size={13} className={`transition-transform ${showUtm ? 'rotate-180' : ''}`} />
+        </button>
+
+        {showUtm && (
+          <div className="mt-3 p-3.5 rounded-xl bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="form-label">utm_source</label>
+              <input
+                type="text"
+                placeholder="flyer, table_tent"
+                value={parsedUtm.source}
+                onChange={(e) => updateUtmParam('utm_source', e.target.value)}
+                className="dark-input text-xs py-2"
+              />
+            </div>
+            <div>
+              <label className="form-label">utm_medium</label>
+              <input
+                type="text"
+                placeholder="qr_code, print"
+                value={parsedUtm.medium}
+                onChange={(e) => updateUtmParam('utm_medium', e.target.value)}
+                className="dark-input text-xs py-2"
+              />
+            </div>
+            <div>
+              <label className="form-label">utm_campaign</label>
+              <input
+                type="text"
+                placeholder="spring_launch"
+                value={parsedUtm.campaign}
+                onChange={(e) => updateUtmParam('utm_campaign', e.target.value)}
+                className="dark-input text-xs py-2"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const LabeledInput = ({ label, children }) => (
   <div>
@@ -68,19 +155,43 @@ const WifiInput = ({ ssid, setSsid, password, setPassword, encryption, setEncryp
   </div>
 );
 
-const VCardInput = ({ name, setName, phone, setPhone, email, setEmail }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-    <LabeledInput label="Full Name">
-      <SimpleInput value={name} onChange={setName} placeholder="John Doe" />
-    </LabeledInput>
-    <LabeledInput label="Phone Number">
-      <SimpleInput type="tel" value={phone} onChange={setPhone} placeholder="+1 234 567 8900" />
-    </LabeledInput>
-    <LabeledInput label="Email Address">
-      <SimpleInput type="email" value={email} onChange={setEmail} placeholder="john@example.com" />
-    </LabeledInput>
-  </div>
-);
+const VCardInput = ({ name, setName, phone, setPhone, email, setEmail }) => {
+  const downloadVcf = () => {
+    if (!name && !phone && !email) return;
+    const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nTEL:${phone}\nEMAIL:${email}\nEND:VCARD`;
+    const blob = new Blob([vcf], { type: 'text/vcard' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${(name || 'contact').toLowerCase().replace(/\s+/g, '-')}.vcf`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <LabeledInput label="Full Name">
+        <SimpleInput value={name} onChange={setName} placeholder="John Doe" />
+      </LabeledInput>
+      <LabeledInput label="Phone Number">
+        <SimpleInput type="tel" value={phone} onChange={setPhone} placeholder="+1 234 567 8900" />
+      </LabeledInput>
+      <LabeledInput label="Email Address">
+        <SimpleInput type="email" value={email} onChange={setEmail} placeholder="john@example.com" />
+      </LabeledInput>
+      {(name || phone || email) && (
+        <button
+          type="button"
+          onClick={downloadVcf}
+          className="btn-secondary text-xs py-2 px-3 w-fit"
+        >
+          <Download size={13} />
+          Download .vcf Contact Card
+        </button>
+      )}
+    </div>
+  );
+};
 
 const SmsInput = ({ to, setTo, body, setBody }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -105,7 +216,7 @@ const WhatsappInput = ({ to, setTo, body, setBody }) => (
 );
 
 const MapInput = ({ lat, setLat, lon, setLon }) => (
-  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
     <LabeledInput label="Latitude">
       <SimpleInput value={lat} onChange={setLat} placeholder="40.7128" />
     </LabeledInput>
@@ -134,7 +245,7 @@ const EventInput = ({ title, setTitle, start, setStart, end, setEnd, location, s
     <LabeledInput label="Event Title">
       <SimpleInput value={title} onChange={setTitle} placeholder="My Event" />
     </LabeledInput>
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <LabeledInput label="Start Time">
         <input type="datetime-local" value={start} onChange={e => setStart(e.target.value)} className="dark-input" />
       </LabeledInput>
@@ -178,7 +289,7 @@ const BankAccountInput = ({ beneficiaryName, setBeneficiaryName, accountNumber, 
     <LabeledInput label="Account Number">
       <SimpleInput value={accountNumber} onChange={setAccountNumber} placeholder="00001234567890" />
     </LabeledInput>
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <LabeledInput label="IFSC Code">
         <SimpleInput value={ifsc} onChange={setIfsc} placeholder="HDFC0000001" />
       </LabeledInput>
@@ -235,22 +346,22 @@ const FileHostingInput = ({ value, onChange, label = 'Upload PDF / File' }) => {
         <div 
           onClick={() => document.getElementById('file-upload').click()}
           style={{
-            border: '2px dashed rgba(255, 255, 255, 0.1)',
+            border: '1.5px dashed var(--border-subtle)',
             borderRadius: '12px',
             padding: '32px 20px',
             textAlign: 'center',
             cursor: 'pointer',
             transition: 'all 0.2s',
-            background: 'rgba(255, 255, 255, 0.02)',
+            background: 'var(--bg-primary)',
           }}
-          onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(99, 102, 241, 0.4)'}
-          onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)'}
+          onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--text-muted)'}
+          onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
         >
           <input id="file-upload" type="file" onChange={handleUpload} style={{ display: 'none' }} />
           
           {uploading ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-              <Loader size={24} color="#6366f1" className="animate-spin" />
+              <Loader size={24} color="var(--text-primary)" className="animate-spin" />
               <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Uploading file...</p>
             </div>
           ) : value ? (
@@ -334,7 +445,10 @@ function ContentInput({
       case 'menu':
         return <FileHostingInput value={text} onChange={setText} label={activeTab === 'menu' ? 'Upload Restaurant Menu (PDF)' : 'Upload File to Link'} />;
       default:
-        return <SimpleInput value={text} onChange={setText} placeholder={placeholder} type={activeTab === 'url' ? 'url' : 'text'} />;
+        if (activeTab === 'url') {
+          return <UrlWithUtmInput value={text} onChange={setText} placeholder={placeholder} />;
+        }
+        return <SimpleInput value={text} onChange={setText} placeholder={placeholder} type="text" />;
     }
   };
 

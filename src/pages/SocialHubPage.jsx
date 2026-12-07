@@ -49,10 +49,10 @@ function SocialHubPage() {
   const isSunset = hub?.theme === 'sunset';
 
   const background = isLight
-    ? 'linear-gradient(160deg, #f8fafc, #dbeafe 48%, #ecfeff)'
+    ? 'linear-gradient(160deg, #FAFAFA, #dbeafe 48%, #ecfeff)'
     : isSunset
       ? 'radial-gradient(circle at top left, rgba(251,146,60,0.42), transparent 32%), linear-gradient(160deg, #190b1f, #4c1d95 50%, #7c2d12)'
-      : 'radial-gradient(circle at top, rgba(99,102,241,0.36), transparent 38%), linear-gradient(160deg, #050511, #111827 58%, #083344)';
+      : 'radial-gradient(circle at top, rgba(124,58,237,0.36), transparent 38%), linear-gradient(160deg, #050511, #111113 58%, #083344)';
 
   if (loading) {
     return (
@@ -67,9 +67,9 @@ function SocialHubPage() {
       <>
         <Seo title="Social Hub Not Found" description="This QR social hub is unavailable." path={`/hub/${shortId}`} robots="noindex,nofollow" />
         <div style={{ minHeight: '100%', display: 'grid', placeItems: 'center', padding: 24, background: 'var(--bg-primary)', flex: 1 }}>
-          <div style={{ maxWidth: 420, textAlign: 'center', background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20, padding: 28 }}>
+          <div style={{ maxWidth: 420, textAlign: 'center', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 20, padding: 28 }}>
             <Globe size={40} color="#818cf8" style={{ margin: '0 auto 14px', display: 'block' }} />
-            <h1 style={{ color: '#f8fafc', fontFamily: 'Outfit, sans-serif', fontWeight: 900, margin: '0 0 8px' }}>Hub unavailable</h1>
+            <h1 style={{ color: 'var(--text-primary)', fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 900, margin: '0 0 8px' }}>Hub unavailable</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.7 }}>This social hub may have been paused or removed.</p>
             <Link to="/" className="btn-primary" style={{ textDecoration: 'none', marginTop: 10 }}>
               Create a QR hub
@@ -131,19 +131,20 @@ function SocialHubPage() {
               width: 88,
               height: 88,
               borderRadius: 28,
-              background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+              background: 'var(--bg-inset)',
+              border: '1px solid rgba(255,255,255,0.12)',
               display: 'grid',
               placeItems: 'center',
               margin: '8px auto 18px',
-              boxShadow: '0 20px 45px rgba(99,102,241,0.35)',
+              boxShadow: '0 20px 45px rgba(124,58,237,0.35)',
             }}
           >
-            <span style={{ color: '#fff', fontSize: 32, fontFamily: 'Outfit, sans-serif', fontWeight: 900 }}>
+            <span style={{ color: '#fff', fontSize: 32, fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 900 }}>
               {hub.title?.charAt(0) || 'Q'}
             </span>
           </div>
 
-          <h1 style={{ color: isLight ? '#0f172a' : '#f8fafc', fontFamily: 'Outfit, sans-serif', fontSize: 30, fontWeight: 900, textAlign: 'center', margin: 0 }}>
+          <h1 style={{ color: isLight ? '#0f172a' : '#FAFAFA', fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontSize: 30, fontWeight: 900, textAlign: 'center', margin: 0 }}>
             {hub.title}
           </h1>
           {hub.bio && (
@@ -189,7 +190,7 @@ function SocialHubPage() {
             style={{
               display: 'block',
               textAlign: 'center',
-              color: isLight ? '#64748b' : 'rgba(248,250,252,0.46)',
+              color: isLight ? '#71717A' : 'rgba(248,250,252,0.46)',
               textDecoration: 'none',
               fontSize: 12,
               marginTop: 24,

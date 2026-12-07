@@ -7,10 +7,11 @@ import {
   QrCode, Eye, TrendingUp, Activity, BarChart2, Smartphone, Monitor, Globe,
   Pause, Play, Edit2, Check, X, ExternalLink, Share2, Copy, Plus, Trash2,
   Calendar, Zap, ChevronRight, AlertCircle, Wifi, User, Link, MessageCircle,
+  Search, Download,
 } from 'lucide-react';
 
 /* ======= Mini bar chart ======= */
-function MiniBarChart({ data, color = '#6366f1', height = 48 }) {
+function MiniBarChart({ data, color = '#A1A1AA', height = 48 }) {
   const max = Math.max(...data.map(d => d.count), 1);
   return (
     <div style={{ display: 'flex', alignItems: 'flex-end', gap: '2px', height }}>
@@ -36,7 +37,7 @@ function StatCard({ icon: Icon, label, value, color, trend }) {
   return (
     <div style={{
       background: 'var(--bg-card)',
-      border: '1px solid rgba(255,255,255,0.07)',
+      border: '1px solid var(--border-subtle)',
       borderRadius: '14px',
       padding: '20px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -45,7 +46,7 @@ function StatCard({ icon: Icon, label, value, color, trend }) {
         <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0 0 6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           {label}
         </p>
-        <p style={{ fontSize: '28px', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: '#f0f0f8', margin: 0 }}>
+        <p style={{ fontSize: '28px', fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
           {value}
         </p>
         {trend !== undefined && (
@@ -72,12 +73,12 @@ function BreakdownBar({ label, value, total, color }) {
     <div style={{ marginBottom: '10px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
         <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>{label}</span>
-        <span style={{ fontSize: '13px', fontWeight: 600, color: '#f0f0f8' }}>{pct}%</span>
+        <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>{pct}%</span>
       </div>
       <div style={{ height: 6, background: 'rgba(255,255,255,0.07)', borderRadius: 99, overflow: 'hidden' }}>
         <div style={{
           height: '100%', width: `${pct}%`,
-          background: color || 'linear-gradient(90deg, #6366f1, #8b5cf6)',
+          background: color || '#FAFAFA',
           borderRadius: 99,
           transition: 'width 0.5s ease',
         }} />
@@ -156,11 +157,33 @@ function AnalyticsModal({ qr, onClose }) {
     load();
   }, [qr.id]);
 
+  const exportAnalyticsCsv = () => {
+    if (!analytics) return;
+    const rows = [
+      ['Date', 'Scans'],
+      ...analytics.timeline.map((d) => [d.date, String(d.count)]),
+      [],
+      ['Device', 'Count'],
+      ...Object.entries(analytics.deviceBreakdown).map(([k, v]) => [k, String(v)]),
+      [],
+      ['Browser', 'Count'],
+      ...Object.entries(analytics.browserBreakdown).map(([k, v]) => [k, String(v)]),
+    ];
+    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `qr-analytics-${qr.short_id || qr.id}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div
       style={{
         position: 'fixed', inset: 0, zIndex: 999,
-        background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)',
+        background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(6px)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '24px',
       }}
@@ -169,34 +192,42 @@ function AnalyticsModal({ qr, onClose }) {
       <div
         style={{
           background: 'var(--bg-card)',
-          border: '1px solid rgba(255,255,255,0.1)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: '20px',
           padding: '32px',
           maxWidth: '680px',
           width: '100%',
           maxHeight: '85vh',
           overflowY: 'auto',
-          boxShadow: '0 24px 80px rgba(0,0,0,0.6)',
+          boxShadow: 'var(--shadow-card)',
         }}
         onClick={e => e.stopPropagation()}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', gap: '12px' }}>
           <div>
-            <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '18px', color: '#f0f0f8', margin: 0 }}>
+            <h3 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 700, fontSize: '18px', color: 'var(--text-primary)', margin: 0 }}>
               {qr.title} — Analytics
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: '4px 0 0' }}>
               Scan performance overview
             </p>
           </div>
-          <button onClick={onClose} className="btn-ghost" style={{ padding: '8px 12px' }}>
-            <X size={16} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {!loading && analytics && (
+              <button onClick={exportAnalyticsCsv} className="btn-secondary" style={{ padding: '7px 12px', fontSize: '12px' }}>
+                <Download size={13} />
+                Export CSV
+              </button>
+            )}
+            <button onClick={onClose} className="btn-ghost" style={{ padding: '8px 12px' }}>
+              <X size={16} />
+            </button>
+          </div>
         </div>
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '40px' }}>
-            <div style={{ width: 32, height: 32, border: '3px solid rgba(99,102,241,0.3)', borderTopColor: '#6366f1', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
+            <div style={{ width: 32, height: 32, border: '3px solid var(--border-subtle)', borderTopColor: 'var(--text-primary)', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -204,12 +235,12 @@ function AnalyticsModal({ qr, onClose }) {
             <div style={{
               display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px,1fr))', gap: '12px',
             }}>
-              <div style={{ background: 'rgba(99,102,241,0.08)', borderRadius: '12px', padding: '16px', textAlign: 'center', border: '1px solid rgba(99,102,241,0.2)' }}>
-                <p style={{ fontSize: '32px', fontFamily: 'Outfit', fontWeight: 800, color: '#6366f1', margin: 0 }}>{analytics.total}</p>
+              <div style={{ background: 'var(--bg-primary)', borderRadius: '12px', padding: '16px', textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
+                <p style={{ fontSize: '32px', fontFamily: 'Plus Jakarta Sans', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>{analytics.total}</p>
                 <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '4px 0 0' }}>Total Scans</p>
               </div>
-              <div style={{ background: 'rgba(16,185,129,0.08)', borderRadius: '12px', padding: '16px', textAlign: 'center', border: '1px solid rgba(16,185,129,0.2)' }}>
-                <p style={{ fontSize: '32px', fontFamily: 'Outfit', fontWeight: 800, color: '#10b981', margin: 0 }}>
+              <div style={{ background: 'var(--bg-primary)', borderRadius: '12px', padding: '16px', textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
+                <p style={{ fontSize: '32px', fontFamily: 'Plus Jakarta Sans', fontWeight: 800, color: '#10b981', margin: 0 }}>
                   {analytics.timeline.filter(d => {
                     const today = new Date();
                     const dDate = new Date(d.date);
@@ -219,8 +250,8 @@ function AnalyticsModal({ qr, onClose }) {
                 </p>
                 <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '4px 0 0' }}>Last 7 Days</p>
               </div>
-              <div style={{ background: 'rgba(139,92,246,0.08)', borderRadius: '12px', padding: '16px', textAlign: 'center', border: '1px solid rgba(139,92,246,0.2)' }}>
-                <p style={{ fontSize: '32px', fontFamily: 'Outfit', fontWeight: 800, color: '#8b5cf6', margin: 0 }}>
+              <div style={{ background: 'var(--bg-primary)', borderRadius: '12px', padding: '16px', textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
+                <p style={{ fontSize: '32px', fontFamily: 'Plus Jakarta Sans', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                   {analytics.timeline[analytics.timeline.length - 1]?.count || 0}
                 </p>
                 <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '4px 0 0' }}>Today</p>
@@ -228,9 +259,9 @@ function AnalyticsModal({ qr, onClose }) {
             </div>
 
             {/* Timeline chart */}
-            <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '12px', padding: '20px', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <p style={{ fontSize: '13px', fontWeight: 600, color: '#f0f0f8', margin: '0 0 16px' }}>Scans — Last 30 Days</p>
-              <MiniBarChart data={analytics.timeline} color="#6366f1" height={80} />
+            <div style={{ background: 'var(--bg-card)', borderRadius: '12px', padding: '20px', border: '1px solid var(--border-subtle)' }}>
+              <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 16px' }}>Scans — Last 30 Days</p>
+              <MiniBarChart data={analytics.timeline} color="#A1A1AA" height={80} />
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '6px' }}>
                 <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>30 days ago</span>
                 <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Today</span>
@@ -240,13 +271,13 @@ function AnalyticsModal({ qr, onClose }) {
             {/* Breakdowns */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px,1fr))', gap: '16px' }}>
               {/* Device */}
-              <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '12px', padding: '16px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: 'var(--bg-card)', borderRadius: '12px', padding: '16px', border: '1px solid var(--border-subtle)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '14px' }}>
-                  <Smartphone size={14} color="#6366f1" />
-                  <p style={{ fontSize: '13px', fontWeight: 600, color: '#f0f0f8', margin: 0 }}>Device</p>
+                  <Smartphone size={14} color="#A1A1AA" />
+                  <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>Device</p>
                 </div>
                 {Object.entries(analytics.deviceBreakdown).map(([k, v]) => (
-                  <BreakdownBar key={k} label={k} value={v} total={analytics.total} color="#6366f1" />
+                  <BreakdownBar key={k} label={k} value={v} total={analytics.total} color="#A1A1AA" />
                 ))}
                 {Object.keys(analytics.deviceBreakdown).length === 0 && (
                   <p style={{ color: 'var(--text-muted)', fontSize: '13px' }}>No data yet</p>
@@ -254,13 +285,13 @@ function AnalyticsModal({ qr, onClose }) {
               </div>
 
               {/* Browser */}
-              <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '12px', padding: '16px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: 'var(--bg-card)', borderRadius: '12px', padding: '16px', border: '1px solid var(--border-subtle)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '14px' }}>
-                  <Globe size={14} color="#8b5cf6" />
-                  <p style={{ fontSize: '13px', fontWeight: 600, color: '#f0f0f8', margin: 0 }}>Browser</p>
+                  <Globe size={14} color="#A1A1AA" />
+                  <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>Browser</p>
                 </div>
                 {Object.entries(analytics.browserBreakdown).map(([k, v]) => (
-                  <BreakdownBar key={k} label={k} value={v} total={analytics.total} color="#8b5cf6" />
+                  <BreakdownBar key={k} label={k} value={v} total={analytics.total} color="#A1A1AA" />
                 ))}
                 {Object.keys(analytics.browserBreakdown).length === 0 && (
                   <p style={{ color: 'var(--text-muted)', fontSize: '13px' }}>No data yet</p>
@@ -269,8 +300,8 @@ function AnalyticsModal({ qr, onClose }) {
             </div>
 
             {analytics.total === 0 && (
-              <div style={{ textAlign: 'center', padding: '16px', background: 'rgba(99,102,241,0.05)', borderRadius: '12px', border: '1px solid rgba(99,102,241,0.1)' }}>
-                <Activity size={24} color="#6366f1" style={{ margin: '0 auto 8px', display: 'block' }} />
+              <div style={{ textAlign: 'center', padding: '16px', background: 'rgba(124,58,237,0.05)', borderRadius: '12px', border: '1px solid rgba(124,58,237,0.1)' }}>
+                <Activity size={24} color="#A1A1AA" style={{ margin: '0 auto 8px', display: 'block' }} />
                 <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>
                   No scans recorded yet. Share your QR code to start tracking!
                 </p>
@@ -355,7 +386,7 @@ function LeadSubmissionsModal({ qr, onClose }) {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: '24px', flexWrap: 'wrap' }}>
           <div>
-            <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '18px', color: '#f0f0f8', margin: 0 }}>
+            <h3 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 700, fontSize: '18px', color: 'var(--text-primary)', margin: 0 }}>
               {qr.title} — Responses
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: '4px 0 0' }}>
@@ -374,10 +405,10 @@ function LeadSubmissionsModal({ qr, onClose }) {
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '40px' }}>
-            <div style={{ width: 32, height: 32, border: '3px solid rgba(99,102,241,0.3)', borderTopColor: '#6366f1', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
+            <div style={{ width: 32, height: 32, border: '3px solid rgba(124,58,237,0.3)', borderTopColor: '#A1A1AA', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
           </div>
         ) : submissions.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '20px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16 }}>
+          <div style={{ textAlign: 'center', padding: '20px', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 16 }}>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14, margin: 0 }}>
               No submissions yet. Share the QR code to start collecting RSVPs or leads.
             </p>
@@ -385,7 +416,7 @@ function LeadSubmissionsModal({ qr, onClose }) {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {submissions.map((entry) => (
-              <div key={entry.id} style={{ padding: 16, borderRadius: 14, border: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.03)' }}>
+              <div key={entry.id} style={{ padding: 16, borderRadius: 14, border: '1px solid var(--border-subtle)', background: 'var(--bg-card)' }}>
                 <p style={{ color: 'var(--text-muted)', fontSize: 11, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '.08em' }}>
                   Submitted {new Date(entry.created_at).toLocaleString('en-IN')}
                 </p>
@@ -419,6 +450,7 @@ function Dashboard() {
   const [stats, setStats] = useState({ totalQRs: 0, totalScans: 0, dynamicQRs: 0, thisMonth: 0 });
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('dynamic'); // 'dynamic' | 'static' | 'hubs'
+  const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState(null);
   const [analyticsModal, setAnalyticsModal] = useState(null); // dynamic QR for analytics
   const [leadModal, setLeadModal] = useState(null);
@@ -500,6 +532,23 @@ function Dashboard() {
 
   const formatDate = (d) => new Date(d).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredDynamicQRs = normalizedQuery
+    ? dynamicQRs.filter((qr) =>
+        [qr.title, qr.destination_url, qr.short_id].some((v) => String(v || '').toLowerCase().includes(normalizedQuery))
+      )
+    : dynamicQRs;
+  const filteredStaticQRs = normalizedQuery
+    ? staticQRs.filter((qr) =>
+        [qr.content_type, qr.content_data].some((v) => String(v || '').toLowerCase().includes(normalizedQuery))
+      )
+    : staticQRs;
+  const filteredSocialHubs = normalizedQuery
+    ? socialHubs.filter((hub) =>
+        [hub.title, hub.bio, hub.short_id].some((v) => String(v || '').toLowerCase().includes(normalizedQuery))
+      )
+    : socialHubs;
+
   const TABS = [
     { id: 'dynamic', label: 'Dynamic QRs', count: dynamicQRs.length, icon: Zap },
     { id: 'static', label: 'Static QRs', count: staticQRs.length, icon: QrCode },
@@ -510,7 +559,7 @@ function Dashboard() {
     return (
       <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ width: 40, height: 40, border: '3px solid rgba(99,102,241,0.2)', borderTopColor: '#6366f1', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
+          <div style={{ width: 40, height: 40, border: '3px solid rgba(124,58,237,0.2)', borderTopColor: '#A1A1AA', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Loading dashboard...</p>
         </div>
       </div>
@@ -531,7 +580,7 @@ function Dashboard() {
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 24px 80px' }}>
         {/* Page header */}
         <div style={{ marginBottom: '32px' }}>
-          <h1 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 4vw, 36px)', color: '#f0f0f8', margin: '0 0 8px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 4vw, 36px)', color: 'var(--text-primary)', margin: '0 0 8px', letterSpacing: '-0.02em' }}>
             Dashboard
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0 }}>
@@ -541,50 +590,66 @@ function Dashboard() {
 
         {/* Stats row */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px,1fr))', gap: '16px', marginBottom: '32px' }}>
-          <StatCard icon={QrCode} label="Total QR Codes" value={stats.totalQRs} color="#6366f1" />
-          <StatCard icon={Eye} label="Total Scans" value={stats.totalScans} color="#06b6d4" />
-          <StatCard icon={Zap} label="Dynamic QRs" value={stats.dynamicQRs} color="#8b5cf6" />
+          <StatCard icon={QrCode} label="Total QR Codes" value={stats.totalQRs} color="#A1A1AA" />
+          <StatCard icon={Eye} label="Total Scans" value={stats.totalScans} color="#A1A1AA" />
+          <StatCard icon={Zap} label="Dynamic QRs" value={stats.dynamicQRs} color="#A1A1AA" />
           <StatCard icon={TrendingUp} label="Created This Month" value={stats.thisMonth} color="#10b981" />
         </div>
 
-        {/* Tabs */}
+        {/* Tabs & Search */}
         <div style={{
-          display: 'flex', gap: '4px',
-          borderBottom: '1px solid rgba(255,255,255,0.07)',
-          marginBottom: '24px',
+          display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
+          borderBottom: '1px solid var(--border-subtle)',
+          marginBottom: '24px', paddingBottom: '8px',
         }}>
-          {TABS.map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '7px',
-                padding: '10px 16px',
-                border: 'none',
-                borderBottom: activeTab === tab.id ? '2px solid #6366f1' : '2px solid transparent',
-                background: 'transparent',
-                color: activeTab === tab.id ? '#6366f1' : 'var(--text-secondary)',
-                fontSize: '14px', fontWeight: activeTab === tab.id ? 600 : 400,
-                cursor: 'pointer', transition: 'all 0.15s',
-                borderRadius: '0',
-                fontFamily: 'Inter, sans-serif',
-              }}
-            >
-              <tab.icon size={14} />
-              {tab.label}
-              <span style={{
-                fontSize: '11px', padding: '1px 7px', borderRadius: '99px',
-                background: activeTab === tab.id ? 'rgba(99,102,241,0.15)' : 'rgba(255,255,255,0.07)',
-                color: activeTab === tab.id ? '#6366f1' : 'var(--text-muted)',
-              }}>{tab.count}</span>
-            </button>
-          ))}
+          <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', maxWidth: '100%' }}>
+            {TABS.map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: '7px',
+                  padding: '10px 16px',
+                  border: 'none',
+                  borderBottom: activeTab === tab.id ? '2px solid var(--text-primary)' : '2px solid transparent',
+                  background: 'transparent',
+                  color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  fontSize: '14px', fontWeight: activeTab === tab.id ? 600 : 400,
+                  cursor: 'pointer', transition: 'all 0.15s',
+                  borderRadius: '0',
+                  fontFamily: 'Inter, sans-serif',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                }}
+              >
+                <tab.icon size={14} />
+                {tab.label}
+                <span style={{
+                  fontSize: '11px', padding: '1px 7px', borderRadius: '99px',
+                  background: 'var(--bg-inset)',
+                  color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-muted)',
+                }}>{tab.count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div style={{ position: 'relative', minWidth: '220px', maxWidth: '300px', width: '100%' }}>
+            <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search QR codes..."
+              className="dark-input"
+              style={{ paddingLeft: '36px', height: '38px', fontSize: '13px' }}
+            />
+          </div>
         </div>
 
         {/* === DYNAMIC QRs TAB === */}
         {activeTab === 'dynamic' && (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
               <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>
                 Dynamic QRs can be edited, paused, and tracked after printing.
               </p>
@@ -593,13 +658,13 @@ function Dashboard() {
               </a>
             </div>
 
-            {dynamicQRs.length === 0 ? (
+            {filteredDynamicQRs.length === 0 ? (
               <div style={{
-                background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.07)',
+                background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
                 borderRadius: '16px', padding: '48px', textAlign: 'center',
               }}>
-                <Zap size={40} color="#6366f1" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.5 }} />
-                <h3 style={{ fontFamily: 'Outfit', fontWeight: 700, color: '#f0f0f8', marginBottom: '8px' }}>No Dynamic QRs Yet</h3>
+                <Zap size={40} color="#A1A1AA" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.5 }} />
+                <h3 style={{ fontFamily: 'Plus Jakarta Sans', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>No Dynamic QRs Yet</h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '24px' }}>
                   Create a Dynamic QR to track scans and edit the destination after printing.
                 </p>
@@ -609,7 +674,7 @@ function Dashboard() {
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {dynamicQRs.map(qr => {
+                {filteredDynamicQRs.map(qr => {
                   const redirectUrl = `${window.location.origin}/r/${qr.short_id}`;
                   return (
                     <div
@@ -623,7 +688,7 @@ function Dashboard() {
                         opacity: qr.is_active ? 1 : 0.7,
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
                         {/* Status dot */}
                         <div style={{
                           width: 10, height: 10, borderRadius: '50%',
@@ -634,7 +699,7 @@ function Dashboard() {
 
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', flexWrap: 'wrap' }}>
-                            <h3 style={{ fontFamily: 'Outfit', fontWeight: 600, fontSize: '15px', color: '#f0f0f8', margin: 0 }}>
+                            <h3 style={{ fontFamily: 'Plus Jakarta Sans', fontWeight: 600, fontSize: '15px', color: 'var(--text-primary)', margin: 0 }}>
                               {qr.title}
                             </h3>
                             <span className="badge badge-purple" style={{ fontSize: '10px' }}>{qr.qr_type}</span>
@@ -657,8 +722,8 @@ function Dashboard() {
                           </div>
 
                           {/* Redirect URL */}
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+                            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontFamily: 'monospace', wordBreak: 'break-all' }}>
                               QR → {redirectUrl}
                             </span>
                             <button
@@ -683,7 +748,7 @@ function Dashboard() {
                         </div>
 
                         {/* Actions */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
+                        <div className="flex flex-row sm:flex-col gap-2 flex-shrink-0 flex-wrap w-full sm:w-auto">
                           <button
                             onClick={() => setAnalyticsModal(qr)}
                             className="btn-secondary"
@@ -723,20 +788,20 @@ function Dashboard() {
         {/* === STATIC QRs TAB === */}
         {activeTab === 'static' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {staticQRs.length === 0 ? (
-              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '16px', padding: '48px', textAlign: 'center' }}>
-                <QrCode size={40} color="#6366f1" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.5 }} />
+            {filteredStaticQRs.length === 0 ? (
+              <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: '16px', padding: '48px', textAlign: 'center' }}>
+                <QrCode size={40} color="#A1A1AA" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.5 }} />
                 <p style={{ color: 'var(--text-secondary)' }}>No QR codes saved yet.</p>
                 <a href="/" className="btn-primary" style={{ textDecoration: 'none', display: 'inline-flex', marginTop: '16px' }}>
                   Create QR Code →
                 </a>
               </div>
             ) : (
-              staticQRs.map(qr => (
+              filteredStaticQRs.map(qr => (
                 <div key={qr.id} style={{
-                  background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.07)',
+                  background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
                   borderRadius: '14px', padding: '16px 20px',
-                  display: 'flex', alignItems: 'center', gap: '16px',
+                  display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap',
                 }}>
                   {qr.image_url && (
                     <img src={qr.image_url} alt="" style={{ width: 48, height: 48, borderRadius: '8px', objectFit: 'cover', background: '#fff', flexShrink: 0 }} />
@@ -766,7 +831,7 @@ function Dashboard() {
         {/* === SOCIAL HUBS TAB === */}
         {activeTab === 'hubs' && (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
               <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>
                 Share all your links in one QR code — like a personal Linktree.
               </p>
@@ -775,34 +840,35 @@ function Dashboard() {
               </a>
             </div>
 
-            {socialHubs.length === 0 ? (
-              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '16px', padding: '48px', textAlign: 'center' }}>
-                <Globe size={40} color="#6366f1" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.5 }} />
-                <h3 style={{ fontFamily: 'Outfit', fontWeight: 700, color: '#f0f0f8', marginBottom: '8px' }}>No Social Hubs Yet</h3>
+            {filteredSocialHubs.length === 0 ? (
+              <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: '16px', padding: '48px', textAlign: 'center' }}>
+                <Globe size={40} color="#A1A1AA" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.5 }} />
+                <h3 style={{ fontFamily: 'Plus Jakarta Sans', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>No Social Hubs Yet</h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '24px' }}>
                   Create a social hub to share all your links with one QR code.
                 </p>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {socialHubs.map(hub => {
+                {filteredSocialHubs.map(hub => {
                   const hubUrl = `${window.location.origin}/hub/${hub.short_id}`;
                   const links = Array.isArray(hub.links) ? hub.links : [];
                   return (
                     <div key={hub.id} style={{
-                      background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)',
+                      background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
                       borderRadius: '14px', padding: '20px',
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
                         <div style={{
                           width: 40, height: 40, borderRadius: '10px',
-                          background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                          background: 'var(--bg-inset)',
+                          border: '1px solid var(--border-subtle)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                         }}>
-                          <span style={{ fontWeight: 800, color: '#fff', fontSize: '16px' }}>{hub.title.charAt(0)}</span>
+                          <span style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '15px' }}>{hub.title.charAt(0)}</span>
                         </div>
                         <div style={{ flex: 1 }}>
-                          <h3 style={{ fontFamily: 'Outfit', fontWeight: 600, fontSize: '15px', color: '#f0f0f8', margin: 0 }}>{hub.title}</h3>
+                          <h3 style={{ fontFamily: 'Plus Jakarta Sans', fontWeight: 600, fontSize: '15px', color: 'var(--text-primary)', margin: 0 }}>{hub.title}</h3>
                           <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '2px 0 0' }}>{links.length} links • {hub.scan_count || 0} scans</p>
                         </div>
                         <div style={{ display: 'flex', gap: '8px' }}>

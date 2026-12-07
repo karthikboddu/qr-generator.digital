@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Edit, Palette, Download, Share2, ChevronDown, Zap, Shield, Globe } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ChevronDown, CheckCircle2 } from 'lucide-react';
 
 const guideContent = {
   url: {
     title: 'When to Use a URL QR Code',
-    intro: 'URL QR codes are best for sending visitors straight from print to web. They work well on posters, product packaging, menus, flyers, and business cards where typing a link would be slow or error-prone.',
+    intro: 'URL QR codes send visitors straight from print to web. They work best on posters, product packaging, menus, flyers, and business cards.',
     useCases: [
       'Send customers to a landing page, store, menu, or campaign URL.',
       'Share onboarding docs, event registration links, or product manuals.',
@@ -19,7 +18,7 @@ const guideContent = {
   },
   wifi: {
     title: 'How Wi-Fi QR Codes Help',
-    intro: 'A Wi-Fi QR code lets guests join your network without manually typing a password. Especially useful for cafes, offices, clinics, salons, events, and home guest networks.',
+    intro: 'A Wi-Fi QR code lets guests join your network without manually typing a password. Ideal for cafes, offices, clinics, and guest rooms.',
     useCases: [
       'Display guest Wi-Fi access at reception desks and tables.',
       'Reduce support questions from visitors who struggle with passwords.',
@@ -33,7 +32,7 @@ const guideContent = {
   },
   upi: {
     title: 'Why UPI QR Codes Matter',
-    intro: 'UPI QR codes are useful for small businesses, freelancers, market stalls, and service professionals who want fast, low-friction digital payments.',
+    intro: 'UPI QR codes give small businesses, freelancers, and market stalls fast, low-friction digital payments.',
     useCases: [
       'Accept payments at a shop counter, pop-up stall, or delivery desk.',
       'Share a reusable payment code in invoices and printed bills.',
@@ -47,7 +46,7 @@ const guideContent = {
   },
   vcard: {
     title: 'Why Use a vCard QR Code',
-    intro: 'vCard QR codes act like digital business cards. They help people save your contact details instantly without spelling mistakes.',
+    intro: 'vCard QR codes act like digital business cards, helping people save your contact details instantly without spelling mistakes.',
     useCases: [
       'Add your contact card to conference badges or brochures.',
       'Share staff details on store counters, packaging, or welcome kits.',
@@ -61,7 +60,7 @@ const guideContent = {
   },
   event: {
     title: 'Event QR Codes for Better Attendance',
-    intro: 'Event QR codes are useful when you want attendees to save dates quickly without typing. They work well for workshops, webinars, conferences, community events, and classes.',
+    intro: 'Event QR codes help attendees save dates directly to their calendar without manual entry.',
     useCases: [
       'Add event details to posters, invites, and booth signage.',
       'Help guests save the schedule directly to their calendar.',
@@ -75,28 +74,15 @@ const guideContent = {
   },
 };
 
-const steps = [
-  { icon: Edit, label: 'Choose & Enter', desc: 'Select your content type and fill in the required information.', color: '#6366f1' },
-  { icon: Palette, label: 'Customize', desc: 'Add logo, colors, and style to make it uniquely yours.', color: '#8b5cf6' },
-  { icon: Download, label: 'Download', desc: 'Export a high-resolution PNG or SVG, ready for print or digital use.', color: '#06b6d4' },
-];
-
-const features = [
-  { icon: Globe, title: 'Multiple Content Types', desc: 'Create QR codes for URLs, WiFi, vCards, UPI payments, social links, and more.', color: '#6366f1' },
-  { icon: Palette, title: 'Full Colour Customisation', desc: 'Match your brand by customising foreground, background colors, and corner styles.', color: '#8b5cf6' },
-  { icon: Shield, title: 'Embed Your Logo', desc: 'Add your logo to the center of your QR code. High error correction keeps it scannable.', color: '#06b6d4' },
-  { icon: Download, title: 'High-Resolution Download', desc: 'Export as PNG, SVG, or a ZIP of all sizes — perfect for digital and print use.', color: '#10b981' },
-];
-
 function InfoSection({ activeTab = 'url', currentQrTypeName = 'QR code' }) {
   const [openFaq, setOpenFaq] = useState(null);
   const activeGuide = guideContent[activeTab] || {
     title: `Best Uses for ${currentQrTypeName} QR Codes`,
-    intro: `${currentQrTypeName} QR codes work best when you want to reduce friction between discovery and action. The clearer the destination, the better the result.`,
+    intro: `${currentQrTypeName} QR codes reduce friction between offline discovery and digital action.`,
     useCases: [
       `Use ${currentQrTypeName} QR codes on print materials, packaging, signage, or support docs.`,
       `Help customers move from an offline touchpoint to the exact action you want them to take.`,
-      `Create a more convenient sharing experience than asking people to type manually.`,
+      `Create a cleaner sharing experience than asking people to type manually.`,
     ],
     tips: [
       'Use strong visual contrast and enough quiet zone around the code.',
@@ -108,232 +94,94 @@ function InfoSection({ activeTab = 'url', currentQrTypeName = 'QR code' }) {
   const faqs = [
     {
       question: 'Are the QR codes generated here free to use?',
-      answer: 'Yes, all QR codes generated on this platform are completely free to use for personal and commercial purposes.',
+      answer: 'Yes, static QR codes generated on this platform are completely free for personal and commercial use.',
     },
     {
-      question: 'Can I use my own logo in the QR code?',
-      answer: 'Absolutely! You can upload your own logo and it will be embedded in the center of the QR code while maintaining scannability.',
+      question: 'Can I embed my own logo in the QR code?',
+      answer: 'Yes. Upload your logo inside the customization panel and it is embedded using Level-H error correction so the code stays scannable.',
     },
     {
-      question: 'Is my data safe?',
-      answer: 'Yes, your data is processed securely. All QR code content is processed in your browser and is never stored without your consent.',
+      question: 'Is my data private?',
+      answer: 'Static QR code generation runs locally inside your browser. Content is never sent to our servers unless you explicitly save a dynamic QR.',
     },
     {
-      question: 'Do the QR codes expire?',
-      answer: 'No, the QR codes themselves never expire. However, if the content they point to (like a URL) becomes unavailable, the QR code won\'t work.',
+      question: 'Do static QR codes expire?',
+      answer: 'No. Static QR codes encode the data directly and never expire as long as the destination URL remains active.',
     },
   ];
 
-  const cardBg = 'rgba(22, 22, 31, 0.8)';
-  const cardBorder = 'rgba(255, 255, 255, 0.07)';
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
-
-      {/* Guide Section */}
-      <section style={{
-        background: cardBg,
-        border: `1px solid ${cardBorder}`,
-        borderRadius: '20px',
-        padding: '48px 40px',
-      }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <h2 style={{
-            fontFamily: 'Outfit, sans-serif',
-            fontWeight: 800,
-            fontSize: 'clamp(24px, 4vw, 36px)',
-            color: '#f0f0f8',
-            textAlign: 'center',
-            marginBottom: '16px',
-            letterSpacing: '-0.02em',
-          }}>
+    <div className="space-y-12">
+      <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-10 shadow-card">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#09090B] dark:text-[#FAFAFA] text-center">
             {activeGuide.title}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', textAlign: 'center', lineHeight: 1.7, marginBottom: '40px', fontSize: '15px' }}>
+          <p className="mt-3 text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] text-center leading-relaxed">
             {activeGuide.intro}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '32px' }}>
-            <div>
-              <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '16px', color: '#f0f0f8', marginBottom: '16px' }}>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[16px] p-6">
+              <h3 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA] uppercase tracking-wider mb-4">
                 Common Use Cases
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <ul className="space-y-3">
                 {activeGuide.useCases.map((item) => (
-                  <li key={item} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                    <span style={{
-                      marginTop: '7px', flexShrink: 0,
-                      width: 6, height: 6, borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                    }} />
-                    <span style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6 }}>{item}</span>
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">
+                    <CheckCircle2 size={15} className="text-[#09090B] dark:text-[#FAFAFA] shrink-0 mt-0.5" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div>
-              <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '16px', color: '#f0f0f8', marginBottom: '16px' }}>
-                Best Practice Tips
+
+            <div className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[16px] p-6">
+              <h3 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA] uppercase tracking-wider mb-4">
+                Best Practices
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <ul className="space-y-3">
                 {activeGuide.tips.map((item) => (
-                  <li key={item} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                    <span style={{
-                      marginTop: '7px', flexShrink: 0,
-                      width: 6, height: 6, borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-                    }} />
-                    <span style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6 }}>{item}</span>
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">
+                    <CheckCircle2 size={15} className="text-[#059669] dark:text-[#10B981] shrink-0 mt-0.5" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* How it works */}
-      <section style={{ textAlign: 'center' }}>
-        <h2 style={{
-          fontFamily: 'Outfit, sans-serif',
-          fontWeight: 800,
-          fontSize: 'clamp(22px, 3.5vw, 32px)',
-          color: '#f0f0f8',
-          marginBottom: '12px',
-          letterSpacing: '-0.02em',
-        }}>
-          Get Your QR Code in 3 Simple Steps
-        </h2>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '40px', fontSize: '15px' }}>
-          From idea to scannable code in under a minute.
-        </p>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
-          {steps.map(({ icon: Icon, label, desc, color }, i) => (
-            <div key={label} style={{
-              background: cardBg,
-              border: `1px solid ${cardBorder}`,
-              borderRadius: '16px',
-              padding: '28px 24px',
-              textAlign: 'center',
-              transition: 'all 0.2s',
-            }}>
-              <div style={{
-                width: 56, height: 56,
-                background: `${color}18`,
-                borderRadius: '14px',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                margin: '0 auto 16px',
-              }}>
-                <Icon size={24} color={color} />
-              </div>
-              <div style={{
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                width: 20, height: 20, borderRadius: '50%',
-                background: color, fontSize: '11px', fontWeight: 800, color: '#fff',
-                marginBottom: '10px',
-              }}>
-                {i + 1}
-              </div>
-              <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '15px', color: '#f0f0f8', marginBottom: '8px' }}>
-                {label}
-              </h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0 }}>{desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Features */}
-      <section>
-        <h2 style={{
-          fontFamily: 'Outfit, sans-serif',
-          fontWeight: 800,
-          fontSize: 'clamp(22px, 3.5vw, 32px)',
-          color: '#f0f0f8',
-          textAlign: 'center',
-          marginBottom: '12px',
-          letterSpacing: '-0.02em',
-        }}>
-          Powerful Features, Simple Interface
-        </h2>
-        <p style={{ color: 'var(--text-secondary)', textAlign: 'center', marginBottom: '40px', fontSize: '15px' }}>
-          Everything you need to create professional QR codes without the complexity.
-        </p>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
-          {features.map(({ icon: Icon, title, desc, color }) => (
-            <div key={title} style={{
-              background: cardBg,
-              border: `1px solid ${cardBorder}`,
-              borderRadius: '14px',
-              padding: '24px',
-              display: 'flex', gap: '16px', alignItems: 'flex-start',
-              transition: 'all 0.2s',
-            }}>
-              <div style={{
-                width: 44, height: 44, borderRadius: '11px',
-                background: `${color}18`,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                flexShrink: 0,
-              }}>
-                <Icon size={20} color={color} />
-              </div>
-              <div>
-                <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '14px', color: '#f0f0f8', marginBottom: '6px' }}>
-                  {title}
-                </h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0 }}>{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section>
-        <h2 style={{
-          fontFamily: 'Outfit, sans-serif',
-          fontWeight: 800,
-          fontSize: 'clamp(22px, 3.5vw, 32px)',
-          color: '#f0f0f8',
-          textAlign: 'center',
-          marginBottom: '12px',
-          letterSpacing: '-0.02em',
-        }}>
-          Common Questions
-        </h2>
-        <p style={{ color: 'var(--text-secondary)', textAlign: 'center', marginBottom: '32px', fontSize: '15px' }}>
-          Here are some of the most frequently asked questions.
-        </p>
-
-        <div style={{ maxWidth: '680px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div className="max-w-3xl mx-auto">
+        <h3 className="font-display font-bold text-xl sm:text-2xl text-[#09090B] dark:text-[#FAFAFA] text-center mb-6">
+          Frequently Asked Questions
+        </h3>
+        <div className="space-y-2.5">
           {faqs.map((faq, index) => (
-            <div key={index} className="accordion-item">
+            <div key={index} className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[14px] overflow-hidden">
               <button
-                className="accordion-header"
+                type="button"
                 onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                className="w-full flex items-center justify-between px-5 py-4 text-left text-sm font-medium text-[#09090B] dark:text-[#FAFAFA] hover:bg-[#F4F4F5]/60 dark:hover:bg-white/[0.02]"
               >
-                <span style={{ fontWeight: 500, fontSize: '14px' }}>{faq.question}</span>
+                <span>{faq.question}</span>
                 <ChevronDown
                   size={16}
-                  style={{
-                    color: 'var(--text-muted)',
-                    transition: 'transform 0.2s',
-                    transform: openFaq === index ? 'rotate(180deg)' : 'none',
-                  }}
+                  className={`text-[#71717A] dark:text-[#A1A1AA] transition-transform duration-150 ${
+                    openFaq === index ? 'rotate-180' : ''
+                  }`}
                 />
               </button>
               {openFaq === index && (
-                <div className="accordion-content" style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.7, animation: 'fadeInUp 0.2s ease-out' }}>
+                <div className="px-5 pb-4 pt-1 border-t border-[#E4E4E7] dark:border-white/[0.06] text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
                   {faq.answer}
                 </div>
               )}
             </div>
           ))}
         </div>
-      </section>
-
+      </div>
     </div>
   );
 }

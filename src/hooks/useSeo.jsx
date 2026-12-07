@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 
 const SITE_NAME = 'QR Gen';
 const SITE_URL = 'https://qr-generator.digital';
-const DEFAULT_TITLE = 'AI-Powered QR Marketing Platform | Create Custom QR Codes';
+const DEFAULT_TITLE = 'QR Gen — Free Custom QR Code Generator, Scanner & Dynamic Links';
 const DEFAULT_DESCRIPTION =
-  'Create stunning AI-designed QR codes for creators and businesses. Generate beautiful, branded dynamic QR codes with real-time analytics and custom aesthetic templates.';
+  'Create custom QR codes with logos, brand colors, dot patterns, SVG/PNG/PDF exports, print sizing tools, and live scan analytics. Free and instant.';
 const DEFAULT_IMAGE = `${SITE_URL}/web-app-manifest-512x512.png`;
 
 function upsertMeta(selector, attributes) {
@@ -105,6 +105,10 @@ export function useSeo({
       identity: { property: 'og:site_name' },
       values: { content: SITE_NAME },
     });
+    upsertMeta('meta[property="og:locale"]', {
+      identity: { property: 'og:locale' },
+      values: { content: 'en_US' },
+    });
     upsertMeta('meta[name="twitter:card"]', {
       identity: { name: 'twitter:card' },
       values: { content: 'summary_large_image' },
@@ -123,35 +127,36 @@ export function useSeo({
     });
     upsertLink('canonical', canonicalUrl);
 
-    const breadcrumbJsonLd = currentPath && currentPath !== '/' ? {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      'itemListElement': [
-        {
-          '@type': 'ListItem',
-          'position': 1,
-          'name': 'Home',
-          'item': SITE_URL
-        },
-        {
-          '@type': 'ListItem',
-          'position': 2,
-          'name': title.split(' | ')[0] || title,
-          'item': canonicalUrl
-        }
-      ]
-    } : null;
+    const providedEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+    const hasCustomBreadcrumb = providedEntries.some(
+      (entry) => entry && entry['@type'] === 'BreadcrumbList'
+    );
+
+    const breadcrumbJsonLd =
+      currentPath && currentPath !== '/' && !hasCustomBreadcrumb
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: SITE_URL,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: title.split(' | ')[0] || title,
+                item: canonicalUrl,
+              },
+            ],
+          }
+        : null;
 
     const allJsonLd = [];
     if (breadcrumbJsonLd) allJsonLd.push(breadcrumbJsonLd);
-    
-    if (jsonLd) {
-      if (Array.isArray(jsonLd)) {
-        allJsonLd.push(...jsonLd);
-      } else {
-        allJsonLd.push(jsonLd);
-      }
-    }
+    if (providedEntries.length > 0) allJsonLd.push(...providedEntries);
 
     if (allJsonLd.length > 0) {
       upsertJsonLd(allJsonLd);

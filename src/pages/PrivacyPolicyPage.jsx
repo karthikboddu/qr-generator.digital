@@ -1,115 +1,74 @@
 import React from 'react';
 import Seo from '../components/Seo';
-import { ShieldCheck, Lock, FileText, Sparkles } from 'lucide-react';
+import { ShieldCheck, Lock, FileText, BarChart3 } from 'lucide-react';
 
 function PrivacyPolicyPage() {
   return (
     <>
       <Seo
-        title="Privacy Policy"
-        description="Read the QR Gen privacy policy to understand how QR code data, uploaded logos, analytics, and local browser storage are handled."
+        title="Privacy Policy | QR Gen"
+        description="Read the QR Gen privacy policy to understand how QR code data, uploaded logos, analytics, and local storage are handled."
         path="/privacy-policy"
       />
-      
-      <div className="grid-bg relative overflow-hidden" style={{ minHeight: '100%', padding: '60px 20px' }}>
-        {/* Glow blobs */}
-        <div style={{
-          position: 'absolute', top: '10%', left: '50%', transform: 'translateX(-50%)',
-          width: '800px', height: '400px',
-          background: 'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.08) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
 
-        <div className="animate-fadeInUp relative z-10 max-w-4xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <div className="badge badge-purple" style={{ marginBottom: '16px' }}>
-              <ShieldCheck size={10} />
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto animate-fadeInUp">
+          <div className="text-center mb-12">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981] mb-3">
               Privacy First
-            </div>
-            <h1 style={{ 
-              fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 48px)', 
-              color: 'var(--text-primary)', margin: '0 0 16px', letterSpacing: '-0.03em' 
-            }}>
+            </p>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
               Privacy Policy
             </h1>
-            <p style={{ 
-              color: 'var(--text-secondary)', fontSize: '15px', margin: '0 auto'
-            }}>
-              Last updated: April 23, 2026
-            </p>
+            <p className="mt-3 text-sm text-[#71717A]">Last updated: April 23, 2026</p>
           </div>
 
-          <div className="dark-card" style={{ padding: '48px', background: 'rgba(22, 22, 31, 0.7)', backdropFilter: 'blur(12px)' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-              <section>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                  <Lock size={20} color="var(--accent-primary)" />
-                  <h2 style={{ fontFamily: 'Outfit', fontSize: '22px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                    1. Our Commitment
-                  </h2>
-                </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
-                  Welcome to QR Gen. We are committed to protecting your privacy. This Privacy Policy explains our stance on data collection and usage. Our core principle is simple: **your data is your own**.
-                </p>
-              </section>
+          <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-10 space-y-8 shadow-card">
+            <section className="space-y-3">
+              <div className="flex items-center gap-2.5">
+                <Lock size={18} className="text-[#09090B] dark:text-[#FAFAFA]" />
+                <h2 className="font-display font-semibold text-xl text-[#09090B] dark:text-[#FAFAFA]">1. Our Commitment</h2>
+              </div>
+              <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                At QR Gen, we are committed to protecting your privacy. Our core principle is straightforward: <strong className="text-[#09090B] dark:text-[#FAFAFA]">your data belongs to you</strong>.
+              </p>
+            </section>
 
-              <section>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                  <ShieldCheck size={20} color="#10b981" />
-                  <h2 style={{ fontFamily: 'Outfit', fontSize: '22px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                    2. Data Collection and Usage
-                  </h2>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
-                    <strong style={{ color: 'var(--text-primary)' }}>We do not collect, store, or transmit any personal data you enter to create QR codes.</strong>
-                  </p>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
-                    All data processing required to generate the QR code happens entirely within your web browser on your device (client-side). The information you input into the fields (such as URLs, text, contact information, etc.) is never sent to our servers or any third party.
-                  </p>
-                </div>
-              </section>
-
-              <div style={{ padding: '24px', background: 'rgba(255,255,255,0.03)', borderRadius: '16px', border: '1px solid var(--border-subtle)' }}>
-                <h3 style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '12px' }}>
-                  2.1. Uploaded Logos
-                </h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  When you upload a logo to embed in your QR code, the image file is processed directly in your browser. It is not uploaded to our servers, and we do not store or see the images you use.
+            <section className="space-y-3">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck size={18} className="text-[#10B981]" />
+                <h2 className="font-display font-semibold text-xl text-[#09090B] dark:text-[#FAFAFA]">2. Data Collection &amp; Local Processing</h2>
+              </div>
+              <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                <strong className="text-[#09090B] dark:text-[#FAFAFA]">We do not collect, store, or transmit static QR payloads.</strong> All static QR rendering happens client-side inside your browser. Information you enter for URLs, Wi-Fi, contacts, or payments stays on your device unless you explicitly save a dynamic QR code to your account.
+              </p>
+              <div className="p-5 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08]">
+                <h3 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA] mb-1.5">2.1 Uploaded Logos</h3>
+                <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                  Logos uploaded for center embedding are processed directly in your browser using FileReader and Canvas APIs and are never uploaded to third-party servers.
                 </p>
               </div>
+            </section>
 
-              <section>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                  <Sparkles size={20} color="var(--accent-secondary)" />
-                  <h2 style={{ fontFamily: 'Outfit', fontSize: '22px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                    3. Website Analytics
-                  </h2>
-                </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
-                  We may use privacy-friendly analytics tools to collect anonymous usage data about our website. This data helps us understand how users interact with the site, which features are popular, and how we can improve our service. This data is always aggregated and does not contain any personally identifiable information.
-                </p>
-              </section>
-
-              <section>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                  <FileText size={20} color="var(--accent-primary)" />
-                  <h2 style={{ fontFamily: 'Outfit', fontSize: '22px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                    4. Cookies and Local Storage
-                  </h2>
-                </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
-                  Our website does not use cookies for tracking or advertising purposes. We may use your browser's local storage to save your preferences (like color choices) for a better user experience. This information is stored only on your device and is not accessible by us.
-                </p>
-              </section>
-
-              <div style={{ marginTop: '20px', paddingTop: '32px', borderTop: '1px solid var(--border-subtle)', textAlign: 'center' }}>
-                <p style={{ color: 'var(--text-muted)', fontSize: '13px', lineHeight: 1.6, margin: 0 }}>
-                  We may update this Privacy Policy from time to time. You are advised to review this page periodically for any changes.
-                </p>
+            <section className="space-y-3">
+              <div className="flex items-center gap-2.5">
+                <BarChart3 size={18} className="text-[#71717A]" />
+                <h2 className="font-display font-semibold text-xl text-[#09090B] dark:text-[#FAFAFA]">3. Website &amp; Dynamic Scan Analytics</h2>
               </div>
-            </div>
+              <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                We collect aggregated usage metrics to keep the platform reliable. When you create an authenticated Dynamic QR code, scan counts and anonymous device/browser metadata are stored solely to power your analytics dashboard.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <div className="flex items-center gap-2.5">
+                <FileText size={18} className="text-[#09090B] dark:text-[#FAFAFA]" />
+                <h2 className="font-display font-semibold text-xl text-[#09090B] dark:text-[#FAFAFA]">4. Cookies &amp; Local Storage</h2>
+              </div>
+              <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                We do not use advertising or third-party tracking cookies. Essential session storage is used only to keep signed-in users authenticated.
+              </p>
+            </section>
           </div>
         </div>
       </div>

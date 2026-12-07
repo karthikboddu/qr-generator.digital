@@ -175,8 +175,8 @@ function WeddingRSVPPage() {
               <Heart size={10} />
               Wedding QR Suite
             </div>
-            <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(38px, 6vw, 72px)', color: 'var(--text-primary)', margin: '0 0 18px', lineHeight: 0.98, letterSpacing: '-0.05em' }}>
-              Create Beautiful <span className="gradient-text">Wedding RSVP</span> QR Codes
+            <h1 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 5vw, 56px)', color: 'var(--text-primary)', margin: '0 0 18px', lineHeight: 1.05, letterSpacing: '-0.03em' }}>
+              Create Beautiful Wedding RSVP QR Codes
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: 18, lineHeight: 1.7, maxWidth: 780, margin: '0 auto 26px' }}>
               Build elegant invitation QR codes that send guests through a modern RSVP flow, collect attendance details, and redirect to your wedding website, schedule, venue, or hotel information.
@@ -189,7 +189,7 @@ function WeddingRSVPPage() {
             </div>
           </section>
 
-          <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.05fr) minmax(320px, 0.95fr)', gap: 22, alignItems: 'start', marginBottom: 74 }} className="wedding-suite-grid">
+          <section style={{ display: 'grid', gap: 22, alignItems: 'start', marginBottom: 74 }} className="wedding-suite-grid">
             <div className="dark-card" style={{ padding: 24 }}>
               <WeddingRSVPBuilder
                 customization={customization}
@@ -203,7 +203,7 @@ function WeddingRSVPPage() {
                 style={{
                   borderRadius: 28,
                   padding: 20,
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid var(--border-subtle)',
                   background: 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025))',
                 }}
               >
@@ -220,12 +220,12 @@ function WeddingRSVPPage() {
                     <p style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.15em', color: selectedPreset.foreground, opacity: 0.7, margin: '0 0 6px' }}>
                       {selectedPreset.name}
                     </p>
-                    <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: 26, fontWeight: 800, margin: 0, color: selectedPreset.foreground }}>
+                    <h2 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontSize: 26, fontWeight: 800, margin: 0, color: selectedPreset.foreground }}>
                       RSVP
                     </h2>
                     <p style={{ fontSize: 12, opacity: 0.72, margin: '6px 0 0' }}>Invitation preview</p>
                   </div>
-                  <div style={{ width: 220, margin: '0 auto', background: selectedPreset.background, padding: 14, borderRadius: 20, boxShadow: '0 18px 30px rgba(0,0,0,0.12)' }}>
+                  <div style={{ maxWidth: 220, width: '100%', margin: '0 auto', background: selectedPreset.background, padding: 14, borderRadius: 20, boxShadow: '0 18px 30px rgba(0,0,0,0.12)' }}>
                     <QRCode
                       value={liveQrValue}
                       size={192}
@@ -256,7 +256,7 @@ function WeddingRSVPPage() {
                     ['Reception cards', 'Use QR codes for menu details, tables, photos, and playlist requests.'],
                     ['Indian weddings', 'Perfect for multi-event pages across mehendi, sangeet, wedding, and reception.'],
                   ].map(([title, body]) => (
-                    <div key={title} style={{ padding: 12, borderRadius: 14, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)' }}>
+                    <div key={title} style={{ padding: 12, borderRadius: 14, border: '1px solid var(--border-subtle)', background: 'var(--bg-card)' }}>
                       <p style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 700, margin: '0 0 4px' }}>{title}</p>
                       <p style={{ color: 'var(--text-secondary)', fontSize: 12, lineHeight: 1.6, margin: 0 }}>{body}</p>
                     </div>
@@ -309,7 +309,7 @@ function WeddingRSVPPage() {
                   <p style={{ color: 'var(--text-secondary)', fontSize: 12, lineHeight: 1.6, margin: '0 0 14px' }}>{preset.description}</p>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                     {preset.tags.map((tag) => (
-                      <span key={tag} style={{ padding: '5px 7px', fontSize: 10, borderRadius: 999, background: 'rgba(255,255,255,0.05)', color: 'var(--text-muted)' }}>
+                      <span key={tag} style={{ padding: '5px 7px', fontSize: 10, borderRadius: 999, background: 'var(--bg-card)', color: 'var(--text-muted)' }}>
                         {tag}
                       </span>
                     ))}
@@ -394,7 +394,7 @@ function WeddingRSVPPage() {
               </h2>
               <div style={{ display: 'grid', gap: 14 }}>
                 {weddingFaqs.map((item) => (
-                  <div key={item.q} style={{ padding: 16, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)' }}>
+                  <div key={item.q} style={{ padding: 16, borderRadius: 16, border: '1px solid var(--border-subtle)', background: 'var(--bg-card)' }}>
                     <p style={{ color: 'var(--text-primary)', fontSize: 14, fontWeight: 800, margin: '0 0 6px' }}>{item.q}</p>
                     <p style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.75, margin: 0 }}>{item.a}</p>
                   </div>

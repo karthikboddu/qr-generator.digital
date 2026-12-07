@@ -1,17 +1,42 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { QrCode, LayoutDashboard, LogOut, User, LogIn, ChevronDown, Newspaper, Sparkles, Package, Zap, HelpCircle, Tag, Star } from 'lucide-react';
+import { QrCode, LayoutDashboard, LogOut, User, Menu, X, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = async () => {
     await logout();
+    setMobileOpen(false);
     navigate('/login');
+  };
+
+  const handleGenerateClick = (e) => {
+    setMobileOpen(false);
+    if (location.pathname === '/') {
+      e.preventDefault();
+      const el = document.getElementById('generator');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  const handleFeaturesClick = (e) => {
+    setMobileOpen(false);
+    if (location.pathname === '/') {
+      e.preventDefault();
+      const el = document.getElementById('features');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   };
 
   const isActive = (path) => {
@@ -19,214 +44,167 @@ function Header() {
     return location.pathname.startsWith(path);
   };
 
-  return (
-    <header
-      style={{
-        background: 'rgba(10, 10, 15, 0.85)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-        position: 'sticky',
-        top: 0,
-        zIndex: 100,
-      }}
-    >
-      <div className="header-container" style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '64px' }}>
+  const navLinks = [
+    { to: '/features', label: 'Features', onClick: handleFeaturesClick },
+    { to: '/#generator', label: 'Generate QR', onClick: handleGenerateClick, match: '/' },
+    { to: '/pricing', label: 'Pricing' },
+    { to: '/faq', label: 'FAQ' },
+  ];
 
+  return (
+    <header className="sticky top-0 z-50 w-full bg-[#FAFAFA]/85 dark:bg-[#09090B]/85 backdrop-blur-xl border-b border-[#E4E4E7] dark:border-white/[0.08] transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-            <div style={{
-              width: 38, height: 38,
-              background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-              borderRadius: '10px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 4px 15px rgba(99, 102, 241, 0.35)',
-            }}>
-              <QrCode size={20} color="#fff" />
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 rounded-[9px] bg-[#09090B] dark:bg-[#FAFAFA] flex items-center justify-center text-white dark:text-[#09090B] transition-transform duration-150 group-hover:scale-[1.03]">
+              <QrCode size={17} strokeWidth={2.2} />
             </div>
-            <span style={{
-              fontFamily: 'Outfit, sans-serif',
-              fontWeight: 800,
-              fontSize: '18px',
-              color: '#f0f0f8',
-              letterSpacing: '-0.02em',
-            }}>
+            <span className="font-display font-bold text-[16px] tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
               QR Gen
-              <span style={{ color: '#6366f1' }}>.digital</span>
             </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav style={{ alignItems: 'center', gap: '4px' }} className="hidden md:flex">
-            {[
-              { path: '/', label: 'Generator', icon: QrCode },
-              { path: '/generator/dynamic-qr-generator', label: 'Dynamic', icon: Zap },
-              { path: '/features', label: 'Features', icon: Star },
-              { path: '/pricing', label: 'Pricing', icon: Tag },
-              { path: '/templates', label: 'Templates', icon: LayoutDashboard },
-              { path: '/bulk', label: 'Bulk', icon: Package },
-              { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-              { path: '/blog', label: 'Blog', icon: Newspaper },
-              // { path: '/faq', label: 'FAQ', icon: HelpCircle },
-            ].map(({ path, label, icon: Icon }) => (
-              <Link
-                key={path}
-                to={path}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: '6px',
-                  padding: '7px 14px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  textDecoration: 'none',
-                  transition: 'all 0.2s',
-                  color: isActive(path) ? '#6366f1' : 'rgba(240, 240, 248, 0.6)',
-                  background: isActive(path) ? 'rgba(99, 102, 241, 0.12)' : 'transparent',
-                }}
-                onMouseEnter={e => {
-                  if (!isActive(path)) {
-                    e.currentTarget.style.color = '#f0f0f8';
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                  }
-                }}
-                onMouseLeave={e => {
-                  if (!isActive(path)) {
-                    e.currentTarget.style.color = 'rgba(240, 240, 248, 0.6)';
-                    e.currentTarget.style.background = 'transparent';
-                  }
-                }}
-              >
-                <Icon size={15} />
-                {label}
-              </Link>
-            ))}
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+            {navLinks.map(({ to, label, onClick, match }) => {
+              const active = match ? isActive(match) : isActive(to);
+              return (
+                <Link
+                  key={label}
+                  to={to}
+                  onClick={onClick}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                    active
+                      ? 'text-[#09090B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-white/[0.07]'
+                      : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5]/70 dark:hover:bg-white/[0.04]'
+                  }`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Auth Area */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5">
+            {/* Theme Switcher */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.06] transition-colors"
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+
             {user ? (
-              <>
-                <div className="hidden md:flex" style={{ alignItems: 'center', gap: '8px' }}>
-                  <div style={{
-                    display: 'flex', alignItems: 'center', gap: '6px',
-                    padding: '6px 12px',
-                    borderRadius: '8px',
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    fontSize: '13px',
-                    color: 'rgba(240, 240, 248, 0.7)',
-                  }}>
-                    <User size={13} />
-                    <span style={{ maxWidth: '120px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {user?.name || user?.email}
-                    </span>
-                  </div>
-                  <button
-                    onClick={handleLogout}
-                    className="btn-ghost"
-                    style={{ fontSize: '13px', padding: '7px 12px' }}
-                  >
-                    <LogOut size={14} />
-                    Logout
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className="hidden md:flex" style={{ alignItems: 'center', gap: '10px' }}>
-                <Link to="/login"
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: '6px',
-                    padding: '8px 16px', borderRadius: '8px',
-                    fontSize: '14px', fontWeight: 500,
-                    color: 'rgba(240, 240, 248, 0.7)',
-                    textDecoration: 'none',
-                    transition: 'all 0.2s',
-                    background: 'transparent',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.color = '#f0f0f8';
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.color = 'rgba(240, 240, 248, 0.7)';
-                    e.currentTarget.style.background = 'transparent';
-                  }}
+              <div className="hidden md:flex items-center gap-2">
+                <Link
+                  to="/dashboard"
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    isActive('/dashboard')
+                      ? 'text-[#09090B] dark:text-[#FAFAFA] bg-[#F4F4F5] dark:bg-white/[0.08]'
+                      : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.04]'
+                  }`}
                 >
-                  <LogIn size={15} />
-                  Log in
+                  <LayoutDashboard size={15} />
+                  Dashboard
                 </Link>
-                <Link to="/register" className="btn-primary" style={{ padding: '8px 18px', fontSize: '14px' }}>
-                  <Sparkles size={14} />
-                  Start free
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                  <User size={13} />
+                  <span className="max-w-[100px] truncate">{user?.name || user?.email}</span>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="p-2 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.05] transition-colors"
+                  title="Log out"
+                  aria-label="Log out"
+                >
+                  <LogOut size={15} />
+                </button>
+              </div>
+            ) : (
+              <div className="hidden md:flex items-center gap-1">
+                <Link
+                  to="/login"
+                  className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
+                >
+                  Log in
                 </Link>
               </div>
             )}
 
-            {/* Mobile hamburger */}
-            <button
-              className="md:hidden btn-ghost"
-              style={{ padding: '8px' }}
-              onClick={() => setMobileOpen(!mobileOpen)}
+            <Link
+              to="/#generator"
+              onClick={handleGenerateClick}
+              className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-[10px] bg-[#09090B] dark:bg-[#FAFAFA] hover:bg-[#27272A] dark:hover:bg-[#E4E4E7] text-white dark:text-[#09090B] text-sm font-semibold transition-all duration-150"
             >
-              <div style={{ width: 20, height: 14, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <div style={{ height: 2, background: '#f0f0f8', borderRadius: 2, transition: 'all 0.2s', transform: mobileOpen ? 'rotate(45deg) translateY(6px)' : 'none' }} />
-                <div style={{ height: 2, background: '#f0f0f8', borderRadius: 2, opacity: mobileOpen ? 0 : 1, transition: 'all 0.2s' }} />
-                <div style={{ height: 2, background: '#f0f0f8', borderRadius: 2, transition: 'all 0.2s', transform: mobileOpen ? 'rotate(-45deg) translateY(-6px)' : 'none' }} />
-              </div>
+              Generate QR
+            </Link>
+
+            {/* Mobile menu toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="md:hidden p-2 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.05] transition-colors"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div style={{
-          background: 'rgba(10, 10, 15, 0.98)',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          padding: '12px 24px 20px',
-          animation: 'fadeInUp 0.2s ease-out',
-        }}>
+        <div className="md:hidden border-t border-[#E4E4E7] dark:border-white/[0.08] bg-[#FAFAFA] dark:bg-[#09090B] px-4 py-4 space-y-1 animate-fadeInUp">
           {[
-            { path: '/', label: 'Generator', icon: QrCode },
-            { path: '/generator/dynamic-qr-generator', label: 'Dynamic', icon: Zap },
-            { path: '/features', label: 'Features', icon: Star },
-            { path: '/pricing', label: 'Pricing', icon: Tag },
-            { path: '/templates', label: 'Templates', icon: LayoutDashboard },
-            { path: '/bulk', label: 'Bulk', icon: Package },
-            { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-            { path: '/blog', label: 'Blog', icon: Newspaper },
-            { path: '/faq', label: 'FAQ', icon: HelpCircle },
-          ].map(({ path, label, icon: Icon }) => (
+            { to: '/features', label: 'Features', onClick: handleFeaturesClick },
+            { to: '/#generator', label: 'Generate QR', onClick: handleGenerateClick },
+            { to: '/qr-scanner', label: 'QR Scanner' },
+            { to: '/pricing', label: 'Pricing' },
+            { to: '/faq', label: 'FAQ' },
+            { to: '/templates', label: 'Templates' },
+            { to: '/bulk', label: 'Bulk CSV' },
+            { to: '/developers', label: 'Developers' },
+            ...(user ? [{ to: '/dashboard', label: 'Dashboard' }] : []),
+          ].map(({ to, label, onClick }) => (
             <Link
-              key={path}
-              to={path}
-              onClick={() => setMobileOpen(false)}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '10px',
-                padding: '12px 0',
-                borderBottom: '1px solid rgba(255,255,255,0.05)',
-                fontSize: '15px', fontWeight: 500,
-                color: isActive(path) ? '#6366f1' : 'rgba(240,240,248,0.7)',
-                textDecoration: 'none',
+              key={label}
+              to={to}
+              onClick={(e) => {
+                setMobileOpen(false);
+                onClick?.(e);
               }}
+              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.04] transition-colors"
             >
-              <Icon size={17} />
               {label}
             </Link>
           ))}
-          <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
+
+          <div className="pt-3 mt-3 border-t border-[#E4E4E7] dark:border-white/[0.08] flex items-center gap-2">
             {user ? (
-              <button onClick={handleLogout} className="btn-secondary" style={{ flex: 1 }}>
-                <LogOut size={14} /> Logout
+              <button onClick={handleLogout} className="btn-secondary w-full text-sm">
+                Log out
               </button>
             ) : (
               <>
-                <Link to="/login" className="btn-secondary" style={{ flex: 1, textDecoration: 'none' }} onClick={() => setMobileOpen(false)}>
+                <Link
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-secondary flex-1 text-sm"
+                >
                   Log in
                 </Link>
-                <Link to="/register" className="btn-primary" style={{ flex: 1, textDecoration: 'none' }} onClick={() => setMobileOpen(false)}>
-                  Sign up
+                <Link
+                  to="/#generator"
+                  onClick={handleGenerateClick}
+                  className="btn-primary flex-1 text-sm"
+                >
+                  Generate QR
                 </Link>
               </>
             )}

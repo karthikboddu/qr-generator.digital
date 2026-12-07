@@ -3,14 +3,14 @@ import Seo from '../components/Seo';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { cn } from '../lib/utils';
-import { Mail, Send, MessageSquare, Sparkles, CheckCircle2, ShieldCheck, LifeBuoy, AlertCircle } from 'lucide-react';
+import { Mail, Send, MessageSquare, CheckCircle2, ShieldCheck, LifeBuoy, AlertCircle } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../context/AuthContext';
 
 const ContactSchema = Yup.object().shape({
-  name: Yup.string().min(2, 'Too Short!').required('Required'),
+  name: Yup.string().min(2, 'Too short').required('Required'),
   email: Yup.string().email('Invalid email').required('Required'),
-  message: Yup.string().min(10, 'Message is too short!').required('Required'),
+  message: Yup.string().min(10, 'Message is too short').required('Required'),
 });
 
 function ContactPage() {
@@ -56,100 +56,50 @@ function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact QR Gen"
-        description="Contact QR Gen with questions, feedback, bug reports, or partnership inquiries about our QR code generator."
+        title="Contact | QR Gen"
+        description="Contact QR Gen with support questions, bug reports, feature requests, or partnership inquiries."
         path="/contact"
       />
 
-      <div className="grid-bg relative overflow-hidden" style={{ minHeight: '100%', padding: '60px 20px' }}>
-        {/* Glow blobs */}
-        <div style={{
-          position: 'absolute', top: '10%', right: '10%',
-          width: '600px', height: '600px',
-          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
-        <div style={{
-          position: 'absolute', bottom: '10%', left: '5%',
-          width: '400px', height: '400px',
-          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
-
-        <div className="animate-fadeInUp relative z-10 max-w-6xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <div className="badge badge-purple" style={{ marginBottom: '16px' }}>
-              <Sparkles size={10} />
-              Support & Partnerships
-            </div>
-            <h1 style={{
-              fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 48px)',
-              color: 'var(--text-primary)', margin: '0 0 16px', letterSpacing: '-0.03em'
-            }}>
-              Get in Touch
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto animate-fadeInUp">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#71717A] mb-3">
+              Contact &amp; Support
+            </p>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+              Get in touch
             </h1>
-            <p style={{
-              color: 'var(--text-secondary)', fontSize: '17px', maxWidth: '600px', margin: '0 auto',
-              lineHeight: 1.6
-            }}>
-              We’d love to hear from you. Use this page for support questions, bug reports, feature ideas, and partnership discussions.
+            <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+              Questions about dynamic campaigns, export formats, or partnerships? Send us a note and our team will respond.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px', alignItems: 'start' }}>
-            {/* Form Section */}
-            <div className="dark-card" style={{ padding: '40px', background: 'rgba(22, 22, 31, 0.8)', backdropFilter: 'blur(10px)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px' }}>
-                <div style={{
-                  width: 40, height: 40, borderRadius: '12px',
-                  background: 'rgba(99, 102, 241, 0.1)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: 'var(--accent-primary)'
-                }}>
-                  <Send size={20} />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-7 sm:p-9 shadow-card">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#09090B] dark:text-[#FAFAFA]">
+                  <Send size={18} />
                 </div>
-                <h2 style={{ fontFamily: 'Outfit', fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
-                  Send a Message
-                </h2>
+                <h2 className="font-display font-semibold text-xl text-[#09090B] dark:text-[#FAFAFA]">Send a Message</h2>
               </div>
 
-              <form onSubmit={formik.handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <form onSubmit={formik.handleSubmit} className="space-y-5">
                 {submitted && (
-                  <div style={{
-                    padding: '16px',
-                    background: 'rgba(16, 185, 129, 0.1)',
-                    border: '1px solid rgba(16, 185, 129, 0.2)',
-                    borderRadius: '12px',
-                    color: '#4ade80',
-                    fontSize: '14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px'
-                  }}>
-                    <CheckCircle2 size={18} />
-                    Thank you! Your message has been sent successfully.
+                  <div className="p-4 rounded-xl bg-[#10B981]/10 border border-[#10B981]/25 text-[#34D399] text-sm flex items-center gap-2.5">
+                    <CheckCircle2 size={17} />
+                    Thank you! Your message has been sent.
                   </div>
                 )}
 
                 {error && (
-                  <div style={{
-                    padding: '16px',
-                    background: 'rgba(239, 68, 68, 0.1)',
-                    border: '1px solid rgba(239, 68, 68, 0.2)',
-                    borderRadius: '12px',
-                    color: '#f87171',
-                    fontSize: '14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px'
-                  }}>
-                    <AlertCircle size={18} />
+                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-red-400 text-sm flex items-center gap-2.5">
+                    <AlertCircle size={17} />
                     {error}
                   </div>
                 )}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+
+                <div>
                   <label className="form-label">Full Name</label>
                   <input
                     id="name"
@@ -158,17 +108,15 @@ function ContactPage() {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.name}
-                    className={cn("dark-input", formik.touched.name && formik.errors.name && "border-red-500/50")}
+                    className={cn('dark-input', formik.touched.name && formik.errors.name && 'border-red-500/50')}
                     placeholder="Your name"
                   />
                   {formik.touched.name && formik.errors.name && (
-                    <div className="text-red-400 text-xs mt-1 flex items-center gap-1">
-                      <span className="w-1 h-1 bg-red-400 rounded-full" /> {formik.errors.name}
-                    </div>
+                    <p className="text-red-400 text-xs mt-1">{formik.errors.name}</p>
                   )}
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div>
                   <label className="form-label">Email Address</label>
                   <input
                     id="email"
@@ -177,95 +125,70 @@ function ContactPage() {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.email}
-                    className={cn("dark-input", formik.touched.email && formik.errors.email && "border-red-500/50")}
-                    placeholder="you@example.com"
+                    className={cn('dark-input', formik.touched.email && formik.errors.email && 'border-red-500/50')}
+                    placeholder="you@company.com"
                   />
                   {formik.touched.email && formik.errors.email && (
-                    <div className="text-red-400 text-xs mt-1 flex items-center gap-1">
-                      <span className="w-1 h-1 bg-red-400 rounded-full" /> {formik.errors.email}
-                    </div>
+                    <p className="text-red-400 text-xs mt-1">{formik.errors.email}</p>
                   )}
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div>
                   <label className="form-label">Message</label>
                   <textarea
                     id="message"
                     name="message"
-                    rows={6}
+                    rows={5}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.message}
-                    className={cn("dark-textarea", formik.touched.message && formik.errors.message && "border-red-500/50")}
+                    className={cn('dark-textarea', formik.touched.message && formik.errors.message && 'border-red-500/50')}
                     placeholder="How can we help?"
                   />
                   {formik.touched.message && formik.errors.message && (
-                    <div className="text-red-400 text-xs mt-1 flex items-center gap-1">
-                      <span className="w-1 h-1 bg-red-400 rounded-full" /> {formik.errors.message}
-                    </div>
+                    <p className="text-red-400 text-xs mt-1">{formik.errors.message}</p>
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={formik.isSubmitting}
-                  className="btn-primary"
-                  style={{ width: '100%', height: '52px', fontSize: '15px', marginTop: '8px' }}
-                >
+                <button type="submit" disabled={formik.isSubmitting} className="btn-primary w-full h-11 text-sm">
                   <span>{formik.isSubmitting ? 'Sending...' : 'Send Message'}</span>
-                  {!formik.isSubmitting && <Send size={18} />}
+                  {!formik.isSubmitting && <Send size={15} />}
                 </button>
               </form>
             </div>
 
-            {/* Info Section */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <div className="dark-card" style={{ padding: '32px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                  <LifeBuoy size={20} color="var(--accent-primary)" />
-                  <h3 style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
-                    What to Reach Out For
-                  </h3>
+            <div className="lg:col-span-5 space-y-5">
+              <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6">
+                <div className="flex items-center gap-2.5 mb-3">
+                  <LifeBuoy size={18} className="text-[#71717A]" />
+                  <h3 className="font-display font-semibold text-base text-[#09090B] dark:text-[#FAFAFA]">How we can help</h3>
                 </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, marginBottom: '20px' }}>
-                  Our team reviews every message to improve the platform. We're especially interested in:
-                </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  {[
-                    { icon: ShieldCheck, text: "Bug reports about downloads or scan issues." },
-                    { icon: Sparkles, text: "Feature requests for new QR types or styles." },
-                    { icon: MessageSquare, text: "Partnership or integration inquiries." }
-                  ].map((item, i) => (
-                    <li key={i} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                      <div style={{ marginTop: '3px', color: 'var(--accent-primary)' }}>
-                        <item.icon size={14} />
-                      </div>
-                      <span style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.5 }}>{item.text}</span>
-                    </li>
-                  ))}
+                <ul className="space-y-3 text-sm text-[#52525B] dark:text-[#A1A1AA]">
+                  <li className="flex items-start gap-2.5">
+                    <ShieldCheck size={15} className="text-[#10B981] shrink-0 mt-0.5" />
+                    <span>Technical support for exports or scan testing</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <MessageSquare size={15} className="text-[#09090B] dark:text-[#FAFAFA] shrink-0 mt-0.5" />
+                    <span>Custom volume plans &amp; partnership inquiries</span>
+                  </li>
                 </ul>
               </div>
 
-              <div className="dark-card" style={{ padding: '32px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                  <CheckCircle2 size={20} color="#4ade80" />
-                  <h3 style={{ fontFamily: 'Outfit', fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
-                    Response Time
-                  </h3>
+              <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6">
+                <div className="flex items-center gap-2.5 mb-2">
+                  <CheckCircle2 size={18} className="text-[#10B981]" />
+                  <h3 className="font-display font-semibold text-base text-[#09090B] dark:text-[#FAFAFA]">Response Time</h3>
                 </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  We typically respond within 24-48 hours. For faster resolution, please include the QR type, device, and browser you were using if reporting a technical issue.
+                <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed">
+                  We typically reply within 24–48 hours. Include your QR type and device when reporting a bug.
                 </p>
               </div>
 
-              <div className="dark-card" style={{ padding: '24px', textAlign: 'center', background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1))' }}>
-                <Mail size={24} style={{ margin: '0 auto 12px', display: 'block', color: 'var(--accent-primary)' }} />
-                <p style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: 600, margin: '0 0 4px' }}>
-                  Direct Email
-                </p>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '13px', margin: 0 }}>
-                  info@qr-generator.digital
-                </p>
+              <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 text-center">
+                <Mail size={20} className="mx-auto mb-2 text-[#09090B] dark:text-[#FAFAFA]" />
+                <p className="text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">Direct Email</p>
+                <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1">info@qr-generator.digital</p>
               </div>
             </div>
           </div>

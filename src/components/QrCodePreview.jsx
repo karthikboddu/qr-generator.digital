@@ -1,90 +1,437 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import QRCode from 'react-qr-code';
 import { toPng, toSvg } from 'html-to-image';
-import { Download, ScanLine, Check, Save, Share2, Package, Zap } from 'lucide-react';
-import { cn } from '../lib/utils';
+import {
+  Download,
+  ScanLine,
+  Check,
+  Save,
+  Share2,
+  Package,
+  ShieldCheck,
+  BarChart3,
+  Printer,
+  X,
+  Copy,
+  Code2,
+  Grid,
+} from 'lucide-react';
 import JSZip from 'jszip';
 import { useAuth } from '../context/AuthContext';
+import { openQrScanner } from './QrScannerModal';
 
 function hexToRgb(hex) {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return result ? {
-    r: parseInt(result[1], 16),
-    g: parseInt(result[2], 16),
-    b: parseInt(result[3], 16)
-  } : { r: 0, g: 0, b: 0 };
+  return result
+    ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16),
+      }
+    : { r: 0, g: 0, b: 0 };
 }
 
 function getContrast(c1, c2) {
   const rgb1 = hexToRgb(c1);
   const rgb2 = hexToRgb(c2);
   const diff = Math.abs(rgb1.r - rgb2.r) + Math.abs(rgb1.g - rgb2.g) + Math.abs(rgb1.b - rgb2.b);
-  return diff / (255 * 3); // 0 to 1
+  return diff / (255 * 3);
 }
 
-function ScannabilityBar({ value, customization }) {
-  const hasValue = value && value.length > 0;
-  
-  // Calculate score
-  let score = 95; // Start high
-  
+function ScannabilityIndicator({ value, customization }) {
+  const hasValue = Boolean(value && value.length > 0);
+  let score = 96;
+
   if (!hasValue) {
     score = 0;
   } else {
-    // 1. Contrast Check (Most Important)
     const contrast = getContrast(customization.foreground, customization.background);
     if (contrast < 0.2) score -= 70;
     else if (contrast < 0.4) score -= 40;
-    else if (contrast < 0.6) score -= 15;
+    else if (contrast < 0.6) score -= 12;
 
-    // 2. Complexity Check
-    if (value.length > 200) score -= 15;
-    else if (value.length > 100) score -= 8;
+    if (value.length > 200) score -= 12;
+    else if (value.length > 100) score -= 6;
 
-    // 3. Logo Check
-    if (customization.logoDataURL) score -= 5;
-
-    // 4. Dot Style Check
+    if (customization.logoDataURL) score -= 4;
     if (customization.cornerStyle === 'rounded') score -= 2;
+    score = Math.max(8, Math.min(99, score));
   }
 
-  score = Math.max(5, Math.min(98, score)); // Clamp between 5 and 98 for UI
-  
-  const label = !hasValue ? 'Enter content to check scannability' : score >= 80 ? 'High Scannability' : score >= 50 ? 'Good Scannability' : 'Low Scannability';
-  const labelColor = !hasValue ? 'var(--text-muted)' : score >= 80 ? '#4ade80' : score >= 50 ? '#f59e0b' : '#ef4444';
-  const indicatorPos = score;
+  const status = !hasValue
+    ? { label: 'Waiting for content', color: 'text-[#71717A]', barColor: 'bg-[#71717A]' }
+    : score >= 80
+    ? { label: `High Scannability (${score}%)`, color: 'text-[#059669] dark:text-[#10B981]', barColor: 'bg-[#059669] dark:bg-[#10B981]' }
+    : score >= 50
+    ? { label: `Moderate Contrast (${score}%)`, color: 'text-amber-600 dark:text-amber-400', barColor: 'bg-amber-500' }
+    : { label: `Low Contrast (${score}%)`, color: 'text-red-600 dark:text-red-400', barColor: 'bg-red-500' };
 
   return (
-    <div style={{ width: '100%' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-        <span style={{ fontSize: '11px', fontWeight: 600, color: labelColor }}>
-          {label}
-        </span>
+    <div className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-3">
+      <div className="flex items-center justify-between text-xs mb-2">
+        <span className="text-[#52525B] dark:text-[#A1A1AA] font-medium">Readability Check</span>
+        <span className={`font-semibold ${status.color}`}>{status.label}</span>
       </div>
-      <div style={{ 
-        position: 'relative', 
-        height: '8px', 
-        borderRadius: '4px', 
-        background: 'linear-gradient(to right, #ef4444 0%, #f59e0b 50%, #4ade80 100%)',
-        overflow: 'visible'
-      }}>
-        {/* Indicator */}
-        <div style={{ 
-          position: 'absolute',
-          top: '-4px',
-          left: `${indicatorPos}%`,
-          width: '4px',
-          height: '16px',
-          background: '#fff',
-          borderRadius: '2px',
-          boxShadow: '0 0 10px rgba(0,0,0,0.5)',
-          transform: 'translateX(-50%)',
-          transition: 'left 0.5s ease-out',
-          zIndex: 2
-        }} />
+      <div className="h-1.5 w-full rounded-full bg-[#E4E4E7] dark:bg-white/[0.06] overflow-hidden">
+        <div
+          className={`h-full rounded-full transition-all duration-300 ${status.barColor}`}
+          style={{ width: `${hasValue ? score : 0}%` }}
+        />
       </div>
     </div>
+  );
+}
+
+function DynamicStyledQr({ value, size, customization }) {
+  const containerRef = useRef(null);
+  const needsAdvanced =
+    (customization.dotStyle && customization.dotStyle !== 'square') ||
+    (customization.eyeStyle && customization.eyeStyle !== 'square') ||
+    Boolean(customization.useGradient);
+
+  useEffect(() => {
+    let active = true;
+    if (!needsAdvanced || !value || !containerRef.current) return undefined;
+
+    import('qr-code-styling').then(({ default: QRCodeStyling }) => {
+      if (!active || !containerRef.current) return;
+
+      const dotsOptions = {
+        type: customization.dotStyle || 'square',
+        ...(customization.useGradient
+          ? {
+              gradient: {
+                type: 'linear',
+                rotation: 0.78,
+                colorStops: [
+                  { offset: 0, color: customization.foreground },
+                  { offset: 1, color: customization.gradientColor || '#2563EB' },
+                ],
+              },
+            }
+          : { color: customization.foreground }),
+      };
+
+      const eyeStyle = customization.eyeStyle || 'square';
+      const instance = new QRCodeStyling({
+        width: size,
+        height: size,
+        type: 'svg',
+        data: value,
+        margin: 0,
+        qrOptions: { errorCorrectionLevel: 'H' },
+        dotsOptions,
+        backgroundOptions: { color: 'transparent' },
+        cornersSquareOptions: {
+          color: customization.foreground,
+          type: eyeStyle,
+        },
+        cornersDotOptions: {
+          color: customization.foreground,
+          type: eyeStyle === 'dot' ? 'dot' : 'square',
+        },
+      });
+
+      containerRef.current.innerHTML = '';
+      instance.append(containerRef.current);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [
+    needsAdvanced,
+    value,
+    size,
+    customization.foreground,
+    customization.dotStyle,
+    customization.eyeStyle,
+    customization.useGradient,
+    customization.gradientColor,
+  ]);
+
+  if (!needsAdvanced) {
+    return (
+      <QRCode
+        value={value}
+        size={size}
+        fgColor={customization.foreground}
+        bgColor="transparent"
+        level="H"
+        style={{
+          height: 'auto',
+          maxWidth: '100%',
+          width: '100%',
+          borderRadius: customization.cornerStyle === 'rounded' ? 8 : 0,
+        }}
+      />
+    );
+  }
+
+  return <div ref={containerRef} style={{ width: size, height: size }} className="flex items-center justify-center" />;
+}
+
+const CARD_TEMPLATES = [
+  { id: 'general', label: 'General', title: 'Scan to Visit', subtitle: 'Point your phone camera at the code below', footer: 'Verified QR Link' },
+  { id: 'wifi', label: 'Wi-Fi Sign', title: 'Guest Wi-Fi', subtitle: 'Scan to connect automatically — no password typing', footer: 'Instant Network Access' },
+  { id: 'menu', label: 'Table Menu', title: 'Digital Menu', subtitle: 'Scan to view our menu and daily specials', footer: 'Updated Live' },
+  { id: 'pay', label: 'Checkout', title: 'Scan to Pay', subtitle: 'Fast contactless checkout from any mobile app', footer: 'Secure Payment' },
+];
+
+function PrintableCardModal({ isOpen, onClose, value, customization }) {
+  const cardRef = useRef(null);
+  const sheetRef = useRef(null);
+  const [tab, setTab] = useState('card'); // 'card' | 'sheet'
+  const [preset, setPreset] = useState(CARD_TEMPLATES[0]);
+  const [title, setTitle] = useState(CARD_TEMPLATES[0].title);
+  const [subtitle, setSubtitle] = useState(CARD_TEMPLATES[0].subtitle);
+  const [footerText, setFooterText] = useState(CARD_TEMPLATES[0].footer);
+  const [sheetCount, setSheetCount] = useState(12);
+  const [stickerLabel, setStickerLabel] = useState('SCAN ME');
+  const [exporting, setExporting] = useState(false);
+
+  if (!isOpen) return null;
+
+  const applyPreset = (item) => {
+    setPreset(item);
+    setTitle(item.title);
+    setSubtitle(item.subtitle);
+    setFooterText(item.footer);
+  };
+
+  const handleExport = async () => {
+    const target = tab === 'card' ? cardRef.current : sheetRef.current;
+    if (!target || !value) return;
+    setExporting(true);
+    try {
+      const dataUrl = await toPng(target, { cacheBust: true, pixelRatio: 3 });
+      const link = document.createElement('a');
+      link.download = tab === 'card' ? `printable-qr-card-${preset.id}.png` : `qr-sticker-sheet-${sheetCount}.png`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error('Failed to export print layout:', err);
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-4xl bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] shadow-card overflow-hidden max-h-[90vh] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-4 sm:px-6 py-4 border-b border-[#E4E4E7] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div>
+              <h2 className="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+                Print Studio
+              </h2>
+              <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                Export a counter display card or multi-sticker print sheet
+              </p>
+            </div>
+            <div className="inline-flex p-1 rounded-xl bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08]">
+              <button
+                type="button"
+                onClick={() => setTab('card')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  tab === 'card'
+                    ? 'bg-white dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] shadow-sm'
+                    : 'text-[#52525B] dark:text-[#A1A1AA]'
+                }`}
+              >
+                Counter Card
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('sheet')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  tab === 'sheet'
+                    ? 'bg-white dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] shadow-sm'
+                    : 'text-[#52525B] dark:text-[#A1A1AA]'
+                }`}
+              >
+                <Grid size={12} />
+                Sticker Sheet
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 rounded-lg text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA]"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          {tab === 'card' ? (
+            <>
+              <div className="md:col-span-5 space-y-4">
+                <div>
+                  <label className="form-label">Card Preset</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {CARD_TEMPLATES.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => applyPreset(item)}
+                        className={`py-2 px-3 rounded-lg text-xs font-medium border transition-colors ${
+                          preset.id === item.id
+                            ? 'bg-[#09090B] text-white border-[#09090B] dark:bg-[#FAFAFA] dark:text-[#09090B] dark:border-[#FAFAFA]'
+                            : 'bg-[#FAFAFA] text-[#52525B] border-[#E4E4E7] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:border-white/[0.08]'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="form-label">Headline</label>
+                  <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="dark-input text-sm" />
+                </div>
+
+                <div>
+                  <label className="form-label">Subtitle</label>
+                  <input type="text" value={subtitle} onChange={(e) => setSubtitle(e.target.value)} className="dark-input text-sm" />
+                </div>
+
+                <div>
+                  <label className="form-label">Footer Label</label>
+                  <input type="text" value={footerText} onChange={(e) => setFooterText(e.target.value)} className="dark-input text-sm" />
+                </div>
+
+                <button type="button" onClick={handleExport} disabled={!value || exporting} className="btn-primary w-full py-3 text-sm">
+                  <Download size={16} />
+                  {exporting ? 'Exporting Card...' : 'Download Print Card PNG'}
+                </button>
+              </div>
+
+              <div className="md:col-span-7 bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-2xl p-6 flex items-center justify-center">
+                <div
+                  ref={cardRef}
+                  className="w-[270px] bg-white text-[#09090B] rounded-2xl p-6 border border-[#E4E4E7] shadow-sm text-center space-y-4"
+                >
+                  <div>
+                    <h3 className="font-display font-bold text-xl text-[#09090B]">{title}</h3>
+                    <p className="text-xs text-[#52525B] mt-1 leading-relaxed">{subtitle}</p>
+                  </div>
+
+                  <div className="inline-flex p-3 rounded-xl border border-[#E4E4E7] relative" style={{ background: customization.background }}>
+                    <DynamicStyledQr value={value || 'https://qr-generator.digital'} size={152} customization={customization} />
+                    {customization.logoDataURL && (
+                      <div
+                        style={{
+                          position: 'absolute',
+                          top: '50%',
+                          left: '50%',
+                          transform: 'translate(-50%, -50%)',
+                          padding: 4,
+                          background: customization.background,
+                          borderRadius: 6,
+                        }}
+                      >
+                        <img src={customization.logoDataURL} alt="Logo" className="w-8 h-8 object-contain" />
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-[#71717A] pt-2 border-t border-[#E4E4E7]">
+                    {footerText}
+                  </p>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="md:col-span-4 space-y-4">
+                <div>
+                  <label className="form-label">Stickers per Sheet</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[6, 12, 24].map((count) => (
+                      <button
+                        key={count}
+                        type="button"
+                        onClick={() => setSheetCount(count)}
+                        className={`py-2 rounded-lg text-xs font-medium border transition-colors ${
+                          sheetCount === count
+                            ? 'bg-[#09090B] text-white border-[#09090B] dark:bg-[#FAFAFA] dark:text-[#09090B] dark:border-[#FAFAFA]'
+                            : 'bg-[#FAFAFA] text-[#52525B] border-[#E4E4E7] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:border-white/[0.08]'
+                        }`}
+                      >
+                        {count}x
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="form-label">Sticker Label</label>
+                  <input
+                    type="text"
+                    value={stickerLabel}
+                    onChange={(e) => setStickerLabel(e.target.value)}
+                    placeholder="SCAN ME"
+                    className="dark-input text-sm"
+                  />
+                </div>
+
+                <button type="button" onClick={handleExport} disabled={!value || exporting} className="btn-primary w-full py-3 text-sm">
+                  <Download size={16} />
+                  {exporting ? 'Exporting Sheet...' : 'Download Sticker Sheet PNG'}
+                </button>
+              </div>
+
+              <div className="md:col-span-8 bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-2xl p-4 overflow-auto">
+                <div
+                  ref={sheetRef}
+                  className="bg-white p-5 rounded-xl border border-[#E4E4E7] grid gap-3"
+                  style={{
+                    gridTemplateColumns: sheetCount === 6 ? 'repeat(2, 1fr)' : sheetCount === 12 ? 'repeat(3, 1fr)' : 'repeat(4, 1fr)',
+                  }}
+                >
+                  {Array.from({ length: sheetCount }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="border border-dashed border-[#D4D4D8] rounded-lg p-2.5 flex flex-col items-center justify-center gap-1.5"
+                      style={{ background: customization.background }}
+                    >
+                      <QRCode
+                        value={value || 'https://qr-generator.digital'}
+                        size={sheetCount === 24 ? 54 : sheetCount === 12 ? 72 : 96}
+                        fgColor={customization.foreground}
+                        bgColor="transparent"
+                        level="H"
+                      />
+                      {stickerLabel && (
+                        <span
+                          className="text-[9px] font-bold tracking-wider uppercase truncate max-w-full"
+                          style={{ color: customization.foreground }}
+                        >
+                          {stickerLabel}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body
   );
 }
 
@@ -92,11 +439,13 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
   const qrRef = useRef(null);
   const { user } = useAuth();
   const [copied, setCopied] = useState(false);
-  const [downloadFormat, setDownloadFormat] = useState(null); // 'png' | 'svg' | 'zip'
+  const [copiedSvg, setCopiedSvg] = useState(false);
+  const [downloadFormat, setDownloadFormat] = useState(null);
+  const [cardModalOpen, setCardModalOpen] = useState(false);
 
   const downloadFile = (dataUrl, extension) => {
     const link = document.createElement('a');
-    link.download = `qr-generator.digital-${activeTab || 'qrcode'}.${extension}`;
+    link.download = `qr-gen-${activeTab || 'qrcode'}.${extension}`;
     link.href = dataUrl;
     link.click();
   };
@@ -127,38 +476,50 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
     }
   };
 
-  const handleDownloadMultiResolution = async () => {
-    if (!value) return;
-    setDownloadFormat('zip');
-    const zip = new JSZip();
-    const resolutions = [256, 512, 1024, 2048];
+  const handleCopySvgMarkup = async () => {
+    if (!qrRef.current || !value) return;
+    const svgEl = qrRef.current.querySelector('svg');
+    if (svgEl) {
+      await navigator.clipboard.writeText(svgEl.outerHTML);
+      setCopiedSvg(true);
+      setTimeout(() => setCopiedSvg(false), 1800);
+    }
+  };
 
-    for (const size of resolutions) {
-      try {
-        const dataUrl = await toPng(qrRef.current, { width: size, height: size, cacheBust: true, pixelRatio: 4 });
+  const handleDownloadMultiResolution = async () => {
+    if (!qrRef.current || !value) return;
+    setDownloadFormat('zip');
+    try {
+      const zip = new JSZip();
+      const resolutions = [256, 512, 1024, 2048];
+
+      for (const size of resolutions) {
+        const dataUrl = await toPng(qrRef.current, {
+          width: size,
+          height: size,
+          cacheBust: true,
+          pixelRatio: 2,
+        });
         const base64Data = dataUrl.split(',')[1];
         zip.file(`qrcode_${size}x${size}.png`, base64Data, { base64: true });
-      } catch (error) {
-        console.error(`Error generating ${size}x${size}:`, error);
       }
-    }
 
-    try {
       const dataUrl = await toSvg(qrRef.current, { cacheBust: true });
       const svg = atob(dataUrl.split(',')[1]);
       zip.file('qrcode.svg', svg);
-    } catch (error) {
-      console.error('Error generating SVG:', error);
-    }
 
-    const zipBlob = await zip.generateAsync({ type: 'blob' });
-    const url = URL.createObjectURL(zipBlob);
-    const link = document.createElement('a');
-    link.download = 'qrcodes-all-sizes.zip';
-    link.href = url;
-    link.click();
-    URL.revokeObjectURL(url);
-    setDownloadFormat(null);
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(zipBlob);
+      const link = document.createElement('a');
+      link.download = `qr-gen-${activeTab || 'bundle'}.zip`;
+      link.href = url;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Error generating bundle:', err);
+    } finally {
+      setDownloadFormat(null);
+    }
   };
 
   const handleCopyShareLink = async () => {
@@ -174,119 +535,80 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
       qrId = savedShortId || savedQrId;
     }
     const shareUrl = `${window.location.origin}/qr/${qrId}`;
-    navigator.clipboard.writeText(shareUrl);
+    await navigator.clipboard.writeText(shareUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const hasFrame = customization.frameText && customization.frameText.trim() !== '';
+  const hasFrame = Boolean(customization.frameText && customization.frameText.trim() !== '');
 
   return (
-    <div
-      className="preview-panel"
-      style={{
-        background: 'var(--bg-card)',
-        border: '1px solid rgba(255,255,255,0.08)',
-        borderRadius: '16px',
-        overflow: 'hidden',
-      }}
-    >
-      {/* Panel Header */}
-      <div style={{
-        padding: '14px 20px',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
-        display: 'flex', alignItems: 'center', gap: '10px',
-      }}>
-        <div style={{
-          width: 24, height: 24, borderRadius: '6px',
-          background: 'rgba(99, 102, 241, 0.15)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          flexShrink: 0,
-        }}>
-          <span style={{ fontWeight: 800, fontSize: '11px', color: '#6366f1' }}>3</span>
-        </div>
+    <div className="preview-panel bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] overflow-hidden shadow-card">
+      <div className="px-5 py-4 border-b border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-between">
         <div>
-          <p style={{ margin: 0, fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '14px', color: 'var(--text-primary)' }}>
-            Preview Your QR code
-          </p>
-          <p style={{ margin: 0, fontSize: '11px', color: 'var(--text-muted)' }}>
-            Review and download your QR code
-          </p>
+          <h3 className="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Live Preview</h3>
+          <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">Real-time vector render</p>
         </div>
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#059669]/10 dark:bg-[#10B981]/10 border border-[#059669]/20 dark:border-[#10B981]/20 text-[11px] font-medium text-[#059669] dark:text-[#10B981]">
+          <ShieldCheck size={12} />
+          Level H
+        </span>
       </div>
 
-      {/* QR Display */}
-      <div style={{ padding: '24px 24px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
-        <div
-          style={{
-            position: 'relative',
-            borderRadius: 12,
-            overflow: 'hidden',
-            boxShadow: value ? '0 8px 40px rgba(0,0,0,0.5)' : 'none',
-            transition: 'all 0.3s ease',
-          }}
-        >
+      <div className="p-5 flex flex-col items-center gap-4">
+        <div className="w-full py-6 px-4 rounded-[16px] bg-[#F4F4F5] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center">
           <div
             ref={qrRef}
+            className="relative flex flex-col items-center justify-center transition-all duration-200 shadow-sm"
             style={{
-              width: 190,
-              height: hasFrame ? 210 : 190,
+              width: 204,
+              minHeight: hasFrame ? 228 : 204,
               background: customization.background,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: hasFrame ? '16px 16px 8px' : '16px',
-              borderRadius: customization.cornerStyle === 'rounded' ? 12 : 0,
-              position: 'relative',
+              padding: hasFrame ? '16px 16px 10px' : '16px',
+              borderRadius: customization.cornerStyle === 'rounded' ? 14 : 4,
             }}
           >
             {value ? (
-              <QRCode
+              <DynamicStyledQr
                 value={value}
-                size={hasFrame ? 150 : 160}
-                fgColor={customization.foreground}
-                bgColor="transparent"
-                level="H"
-                style={{ height: 'auto', maxWidth: '100%', width: '100%', borderRadius: customization.cornerStyle === 'rounded' ? 8 : 0 }}
+                size={hasFrame ? 164 : 172}
+                customization={customization}
               />
             ) : (
-              <div style={{
-                display: 'flex', flexDirection: 'column', alignItems: 'center',
-                gap: '12px', width: '100%', height: '100%',
-                alignContent: 'center', justifyContent: 'center',
-              }}>
-                {/* Placeholder pattern */}
-                <div style={{ opacity: 0.12 }}>
-                  <ScanLine size={80} color={customization.foreground || '#000'} />
-                </div>
+              <div className="flex flex-col items-center justify-center gap-2 py-8 opacity-30">
+                <ScanLine size={64} color={customization.foreground || '#000'} />
+                <span className="text-[11px] font-medium" style={{ color: customization.foreground || '#000' }}>
+                  Enter content
+                </span>
               </div>
             )}
 
-            {/* Logo overlay */}
             {value && customization.logoDataURL && (
-              <div style={{
-                position: 'absolute', top: '50%', left: '50%',
-                transform: 'translate(-50%, -50%)',
-                padding: 4, background: customization.background,
-                borderRadius: 6,
-                boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-              }}>
-                <img src={customization.logoDataURL} alt="Logo" style={{ width: 36, height: 36, objectFit: 'contain', borderRadius: 4 }} />
+              <div
+                style={{
+                  position: 'absolute',
+                  top: hasFrame ? '44%' : '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  padding: 4,
+                  background: customization.background,
+                  borderRadius: 8,
+                }}
+              >
+                <img
+                  src={customization.logoDataURL}
+                  alt="Logo"
+                  className="w-9 h-9 object-contain rounded"
+                />
               </div>
             )}
 
-            {/* Frame text */}
             {value && hasFrame && (
-              <div style={{
-                width: '100%', paddingTop: 8, paddingBottom: 4,
-                textAlign: 'center', background: customization.background,
-              }}>
-                <p style={{
-                  margin: 0, fontWeight: 700, fontSize: '12px',
-                  letterSpacing: '0.1em', textTransform: 'uppercase',
-                  color: customization.foreground,
-                }}>
+              <div className="w-full pt-2.5 text-center">
+                <p
+                  className="m-0 font-bold text-xs tracking-widest uppercase truncate"
+                  style={{ color: customization.foreground }}
+                >
                   {customization.frameText}
                 </p>
               </div>
@@ -294,89 +616,110 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
           </div>
         </div>
 
-        {/* Scannability */}
-        <div style={{ width: '100%', marginBottom: '12px' }}>
-          <ScannabilityBar value={value} customization={customization} />
-        </div>
+        <ScannabilityIndicator value={value} customization={customization} />
 
-        {/* Download & Action buttons */}
-        <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          
+        <div className="w-full space-y-2.5">
           <button
+            type="button"
             onClick={handleDownloadPNG}
             disabled={!value || downloadFormat === 'png'}
-            className="btn-primary"
-            style={{ 
-              width: '100%', 
-              padding: '14px 20px', 
-              fontSize: '15px', 
-              fontWeight: 700, 
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, #2563eb, #3b82f6)',
-              border: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '10px',
-              boxShadow: '0 4px 15px rgba(37, 99, 235, 0.3)'
-            }}
+            className="btn-primary w-full py-3 text-sm"
           >
-            <Download size={18} />
-            {downloadFormat === 'png' ? 'Creating...' : 'Create QR code'}
+            <Download size={16} />
+            {downloadFormat === 'png' ? 'Exporting PNG...' : 'Download PNG'}
           </button>
 
-          <Link
-            to="/dashboard"
-            className="btn-secondary"
-            style={{ 
-              width: '100%', 
-              padding: '12px 20px', 
-              fontSize: '13px', 
-              fontWeight: 600, 
-              borderRadius: '12px',
-              textDecoration: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              background: 'rgba(255,255,255,0.05)',
-              border: '1px solid rgba(255,255,255,0.1)'
-            }}
-          >
-            <Zap size={14} />
-            View analytics
-          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleDownloadSVG}
+              disabled={!value || downloadFormat === 'svg'}
+              className="btn-secondary py-2.5 text-xs"
+            >
+              <Download size={14} />
+              {downloadFormat === 'svg' ? 'Exporting...' : 'Export SVG'}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadMultiResolution}
+              disabled={!value || downloadFormat === 'zip'}
+              className="btn-secondary py-2.5 text-xs"
+            >
+              <Package size={14} />
+              {downloadFormat === 'zip' ? 'Zipping...' : 'All Sizes ZIP'}
+            </button>
+          </div>
 
-          {user && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '4px' }}>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setCardModalOpen(true)}
+              disabled={!value}
+              className="btn-secondary py-2.5 text-xs"
+            >
+              <Printer size={14} />
+              Print Studio
+            </button>
+            <button
+              type="button"
+              onClick={handleCopySvgMarkup}
+              disabled={!value}
+              className="btn-secondary py-2.5 text-xs"
+            >
+              {copiedSvg ? <Check size={14} className="text-[#059669] dark:text-[#10B981]" /> : <Code2 size={14} />}
+              {copiedSvg ? 'Copied SVG' : 'Copy SVG'}
+            </button>
+          </div>
+
+          {user ? (
+            <div className="grid grid-cols-2 gap-2 pt-1">
               <button
+                type="button"
                 onClick={onSave}
-                disabled={isSaving || !!savedQrId}
-                className="btn-ghost"
-                style={{
-                  fontSize: '12px', padding: '8px', borderRadius: '10px',
-                  background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)'
-                }}
+                disabled={isSaving || !!savedQrId || !value}
+                className="btn-ghost bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] py-2 text-xs rounded-[10px]"
               >
-                <Save size={12} />
-                {savedQrId ? 'Saved' : 'Save'}
+                <Save size={13} />
+                {savedQrId ? 'Saved' : isSaving ? 'Saving...' : 'Save QR'}
               </button>
               <button
+                type="button"
                 onClick={handleCopyShareLink}
-                disabled={isSaving}
-                className="btn-ghost"
-                style={{ 
-                  fontSize: '12px', padding: '8px', borderRadius: '10px',
-                  background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)'
-                }}
+                disabled={isSaving || !value}
+                className="btn-ghost bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] py-2 text-xs rounded-[10px]"
               >
-                {copied ? <Check size={12} /> : <Share2 size={12} />}
-                Share
+                {copied ? <Check size={13} className="text-[#059669] dark:text-[#10B981]" /> : <Share2 size={13} />}
+                {copied ? 'Copied Link' : 'Share Link'}
               </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={openQrScanner}
+                className="btn-ghost bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] py-2 text-xs rounded-[10px]"
+              >
+                <ScanLine size={13} />
+                Test Scan
+              </button>
+              <Link
+                to="/dashboard"
+                className="btn-ghost bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] py-2 text-xs rounded-[10px]"
+              >
+                <BarChart3 size={13} />
+                Analytics
+              </Link>
             </div>
           )}
         </div>
       </div>
+
+      <PrintableCardModal
+        isOpen={cardModalOpen}
+        onClose={() => setCardModalOpen(false)}
+        value={value}
+        customization={customization}
+      />
     </div>
   );
 }

@@ -94,28 +94,29 @@ function SocialHubBuilder({ onQrValueChange }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div
           style={{
-            border: '1px solid rgba(6,182,212,0.22)',
             borderRadius: 16,
             padding: 16,
-            background: 'linear-gradient(135deg, rgba(6,182,212,0.12), rgba(99,102,241,0.06))',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
             <div
               style={{
-                width: 42,
-                height: 42,
-                borderRadius: 12,
-                background: 'linear-gradient(135deg, #06b6d4, #6366f1)',
+                width: 40,
+                height: 40,
+                borderRadius: 10,
+                background: 'var(--bg-inset)',
+                border: '1px solid var(--border-subtle)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Globe size={20} color="#fff" />
+              <Globe size={18} color="var(--text-primary)" />
             </div>
             <div>
-              <h3 style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc', fontWeight: 800, fontSize: 18, margin: 0 }}>
+              <h3 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', color: 'var(--text-primary)', fontWeight: 700, fontSize: 16, margin: 0 }}>
                 Social media QR hub
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.6, margin: '6px 0 0' }}>
@@ -204,7 +205,7 @@ function SocialHubBuilder({ onQrValueChange }) {
 
       <div
         style={{
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: 24,
           padding: 14,
           background: 'linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025))',
@@ -221,14 +222,14 @@ function SocialHubBuilder({ onQrValueChange }) {
                 ? 'linear-gradient(180deg, #f8fafc, #e0f2fe)'
                 : theme === 'sunset'
                   ? 'linear-gradient(160deg, #451a03, #7c2d12 45%, #312e81)'
-                  : 'radial-gradient(circle at top, rgba(99,102,241,0.35), transparent 42%), #080812',
+                  : 'radial-gradient(circle at top, rgba(255,255,255,0.35), transparent 42%), #080812',
             color: theme === 'light' ? '#0f172a' : '#f8fafc',
           }}
         >
-          <div style={{ width: 70, height: 70, borderRadius: 22, background: 'linear-gradient(135deg, #6366f1, #06b6d4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '4px auto 14px' }}>
-            <span style={{ color: '#fff', fontWeight: 900, fontSize: 24 }}>{title.trim().charAt(0) || 'Q'}</span>
+          <div style={{ width: 64, height: 64, borderRadius: 18, background: 'var(--bg-inset)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '4px auto 14px' }}>
+            <span style={{ color: 'var(--text-primary)', fontWeight: 800, fontSize: 22 }}>{title.trim().charAt(0) || 'Q'}</span>
           </div>
-          <h4 style={{ color: 'inherit', fontFamily: 'Outfit, sans-serif', textAlign: 'center', fontSize: 20, fontWeight: 800, margin: 0 }}>
+          <h4 style={{ color: 'inherit', fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', textAlign: 'center', fontSize: 18, fontWeight: 700, margin: 0 }}>
             {title || 'Your Hub'}
           </h4>
           <p style={{ color: theme === 'light' ? '#475569' : 'rgba(248,250,252,0.7)', textAlign: 'center', fontSize: 12, lineHeight: 1.6, margin: '8px 0 18px' }}>

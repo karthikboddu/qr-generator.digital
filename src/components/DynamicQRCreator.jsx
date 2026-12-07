@@ -42,9 +42,9 @@ function FeaturePill({ icon: Icon, title, detail }) {
         alignItems: 'flex-start',
         gap: 10,
         padding: 12,
-        border: '1px solid rgba(255,255,255,0.07)',
+        border: '1px solid var(--border-subtle)',
         borderRadius: 12,
-        background: 'rgba(255,255,255,0.03)',
+        background: 'var(--bg-card)',
       }}
     >
       <div
@@ -52,14 +52,14 @@ function FeaturePill({ icon: Icon, title, detail }) {
           width: 32,
           height: 32,
           borderRadius: 9,
-          background: 'rgba(99,102,241,0.13)',
+          background: 'var(--bg-inset)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           flexShrink: 0,
         }}
       >
-        <Icon size={15} color="#818cf8" />
+        <Icon size={15} color="var(--text-secondary)" />
       </div>
       <div>
         <p style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 700, margin: 0 }}>{title}</p>
@@ -197,29 +197,30 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
       <div
         style={{
-          border: '1px solid rgba(99,102,241,0.2)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: 16,
           padding: 16,
-          background: 'linear-gradient(135deg, rgba(99,102,241,0.12), rgba(6,182,212,0.06))',
+          background: 'var(--bg-card)',
         }}
       >
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
           <div
             style={{
-              width: 42,
-              height: 42,
-              borderRadius: 12,
-              background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+              width: 40,
+              height: 40,
+              borderRadius: 10,
+              background: 'var(--bg-inset)',
+              border: '1px solid var(--border-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}
           >
-            <Zap size={20} color="#fff" />
+            <Zap size={18} color="var(--text-primary)" />
           </div>
           <div style={{ flex: 1 }}>
-            <h3 style={{ color: '#f8fafc', fontFamily: 'Outfit, sans-serif', fontSize: 18, fontWeight: 800, margin: 0 }}>
+            <h3 style={{ color: 'var(--text-primary)', fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontSize: 16, fontWeight: 700, margin: 0 }}>
               Editable QR codes for campaigns
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.6, margin: '6px 0 0' }}>
@@ -228,10 +229,10 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
           </div>
           <div style={{ 
             display: 'flex', 
-            background: 'rgba(255,255,255,0.05)', 
+            background: 'var(--bg-card)', 
             padding: '4px', 
             borderRadius: '10px',
-            border: '1px solid rgba(255,255,255,0.08)'
+            border: '1px solid var(--border-subtle)'
           }}>
             <button 
               onClick={() => setIsPdfMode(false)}
@@ -329,14 +330,14 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
 
       <div
         style={{
-          border: '1px solid rgba(255,255,255,0.07)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: 14,
           padding: 14,
-          background: 'rgba(255,255,255,0.025)',
+          background: 'var(--bg-card)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <Smartphone size={15} color="#818cf8" />
+          <Smartphone size={15} color="var(--text-secondary)" />
           <p style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 700, margin: 0 }}>Smart redirect rules</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
@@ -361,15 +362,15 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
 
       <div
         style={{
-          border: '1px solid rgba(255,255,255,0.07)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: 14,
           padding: 14,
-          background: 'rgba(255,255,255,0.025)',
+          background: 'var(--bg-card)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <UserCircle size={15} color="#818cf8" />
+            <UserCircle size={15} color="var(--text-secondary)" />
             <p style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 700, margin: 0 }}>Lead Capture Form</p>
           </div>
           <label className="switch">

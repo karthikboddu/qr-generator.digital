@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import JSZip from 'jszip';
-import { AlertCircle, Check, Download, FileText, Package, Upload } from 'lucide-react';
+import { AlertCircle, Check, Download, FileText, Upload } from 'lucide-react';
 import Seo from '../components/Seo';
 
 const sampleCsv = `name,url
@@ -60,8 +60,8 @@ function parseCsv(csvText) {
 
 function BulkQRGenerator() {
   const [csvText, setCsvText] = useState(sampleCsv);
-  const [foreground, setForeground] = useState('#0f172a');
-  const [background, setBackground] = useState('#ffffff');
+  const [foreground, setForeground] = useState('#09090B');
+  const [background, setBackground] = useState('#FFFFFF');
   const [size, setSize] = useState(1024);
   const [generating, setGenerating] = useState(false);
   const [message, setMessage] = useState('');
@@ -124,95 +124,140 @@ function BulkQRGenerator() {
   return (
     <>
       <Seo
-        title="Bulk QR Code Generator"
-        description="Upload CSV data and generate many high-resolution QR codes in one ZIP file."
+        title="Bulk QR Code Generator | QR Gen"
+        description="Upload CSV data and generate hundreds of high-resolution QR codes in a single ZIP archive."
         path="/bulk"
       />
-      <main className="bulk-page">
-        <section className="bulk-hero">
-          <div>
-            <span className="badge badge-purple">
-              <Package size={12} />
-              Business batch tool
-            </span>
-            <h1>Bulk QR Generator for campaigns, events, inventory, and packaging.</h1>
-            <p>
-              Upload a CSV, customize brand colors, and export hundreds of print-ready QR codes with a manifest in one ZIP.
-            </p>
-          </div>
-          <div className="bulk-hero-card">
-            <FileText size={28} color="#67e8f9" />
-            <strong>{rows.length}</strong>
-            <span>QR rows ready</span>
-          </div>
-        </section>
-
-        <section className="bulk-workspace">
-          <div className="bulk-panel">
-            <div className="bulk-panel-header">
-              <div>
-                <h2>1. Add CSV data</h2>
-                <p>Use columns named <code>name</code> and <code>url</code>, or paste two comma-separated columns.</p>
-              </div>
-              <label className="btn-secondary" style={{ cursor: 'pointer' }}>
-                <Upload size={14} />
-                Upload CSV
-                <input type="file" accept=".csv,text/csv" onChange={handleFile} style={{ display: 'none' }} />
-              </label>
+      <main className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto space-y-8 animate-fadeInUp">
+          {/* Header */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-9 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#71717A]">
+                Batch Export
+              </p>
+              <h1 className="font-display font-bold text-3xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+                Bulk QR Generator for campaigns and inventory
+              </h1>
+              <p className="text-base text-[#52525B] dark:text-[#A1A1AA] max-w-2xl leading-relaxed">
+                Upload a CSV file or paste rows below, configure print resolution and colors, and export all QR codes with a manifest in one ZIP.
+              </p>
             </div>
-            <textarea className="dark-textarea bulk-textarea" value={csvText} onChange={(e) => setCsvText(e.target.value)} spellCheck={false} />
+
+            <div className="lg:col-span-3 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 flex flex-col items-center justify-center text-center">
+              <FileText size={22} className="text-[#71717A] mb-2" />
+              <span className="font-display font-bold text-4xl text-[#09090B] dark:text-[#FAFAFA]">{rows.length}</span>
+              <span className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-1">QR rows detected</span>
+            </div>
           </div>
 
-          <div className="bulk-panel">
-            <div className="bulk-panel-header">
-              <div>
-                <h2>2. Export settings</h2>
-                <p>Use high contrast for print and packaging use cases.</p>
+          {/* Workspace */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-8 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display font-semibold text-lg text-[#09090B] dark:text-[#FAFAFA]">1. CSV Input</h2>
+                  <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">
+                    Include columns named <code className="text-[#09090B] dark:text-[#FAFAFA]">name</code> and <code className="text-[#09090B] dark:text-[#FAFAFA]">url</code>.
+                  </p>
+                </div>
+                <label className="btn-secondary text-xs px-3.5 py-2 cursor-pointer">
+                  <Upload size={14} />
+                  Upload CSV
+                  <input type="file" accept=".csv,text/csv" onChange={handleFile} className="hidden" />
+                </label>
               </div>
+              <textarea
+                className="dark-textarea min-h-[320px] font-mono text-xs"
+                value={csvText}
+                onChange={(e) => setCsvText(e.target.value)}
+                spellCheck={false}
+              />
             </div>
-            <div className="bulk-settings">
-              <label>
-                <span>Foreground</span>
-                <input type="color" value={foreground} onChange={(e) => setForeground(e.target.value)} />
-              </label>
-              <label>
-                <span>Background</span>
-                <input type="color" value={background} onChange={(e) => setBackground(e.target.value)} />
-              </label>
-              <label>
-                <span>PNG Size</span>
-                <select className="dark-select" value={size} onChange={(e) => setSize(e.target.value)}>
-                  <option value={512}>512 px</option>
-                  <option value={1024}>1024 px</option>
-                  <option value={2048}>2048 px</option>
-                </select>
-              </label>
-            </div>
-            <button className="btn-primary" onClick={downloadZip} disabled={generating || rows.length === 0} style={{ width: '100%', marginTop: 16 }}>
-              <Download size={16} />
-              {generating ? 'Generating ZIP...' : `Download ${rows.length} QR codes`}
-            </button>
-            {message && (
-              <div className={`bulk-message ${message.includes('success') ? 'is-success' : ''}`}>
-                {message.includes('success') ? <Check size={15} /> : <AlertCircle size={15} />}
-                {message}
-              </div>
-            )}
-          </div>
-        </section>
 
-        <section className="bulk-preview">
-          <h2>Preview rows</h2>
-          <div>
-            {rows.slice(0, 12).map((row, index) => (
-              <article key={`${row.name}-${index}`}>
-                <span>{index + 1}</span>
-                <strong>{row.name}</strong>
-                <p>{row.value}</p>
-              </article>
-            ))}
+            <div className="lg:col-span-4 bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <div>
+                  <h2 className="font-display font-semibold text-lg text-[#09090B] dark:text-[#FAFAFA]">2. Export Settings</h2>
+                  <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] mt-0.5">Keep high contrast for print.</p>
+                </div>
+
+                <div>
+                  <label className="form-label">Foreground Color</label>
+                  <input
+                    type="color"
+                    value={foreground}
+                    onChange={(e) => setForeground(e.target.value)}
+                    className="w-full h-11 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] p-1 cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <label className="form-label">Background Color</label>
+                  <input
+                    type="color"
+                    value={background}
+                    onChange={(e) => setBackground(e.target.value)}
+                    className="w-full h-11 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] p-1 cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <label className="form-label">PNG Resolution</label>
+                  <select className="dark-select" value={size} onChange={(e) => setSize(e.target.value)}>
+                    <option value={512}>512 × 512 px</option>
+                    <option value={1024}>1024 × 1024 px</option>
+                    <option value={2048}>2048 × 2048 px</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={downloadZip}
+                  disabled={generating || rows.length === 0}
+                  className="btn-primary w-full py-3 text-sm"
+                >
+                  <Download size={16} />
+                  {generating ? 'Generating ZIP...' : `Download ${rows.length} QR Codes`}
+                </button>
+
+                {message && (
+                  <div
+                    className={`p-3 rounded-xl border text-xs flex items-center gap-2 ${
+                      message.includes('success')
+                        ? 'bg-[#10B981]/10 border-[#10B981]/25 text-[#34D399]'
+                        : 'bg-red-500/10 border-red-500/25 text-red-400'
+                    }`}
+                  >
+                    {message.includes('success') ? <Check size={14} /> : <AlertCircle size={14} />}
+                    <span>{message}</span>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
-        </section>
+
+          {/* Preview Rows */}
+          <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-6">
+            <h2 className="font-display font-semibold text-base text-[#09090B] dark:text-[#FAFAFA] mb-4">Preview Rows</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {rows.slice(0, 12).map((row, index) => (
+                <article
+                  key={`${row.name}-${index}`}
+                  className="bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] rounded-xl p-4 min-w-0"
+                >
+                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#F4F4F5] dark:bg-[#18181B] text-[#09090B] dark:text-[#FAFAFA] text-[11px] font-semibold mb-2">
+                    {index + 1}
+                  </span>
+                  <strong className="block text-sm font-medium text-[#09090B] dark:text-[#FAFAFA] truncate">{row.name}</strong>
+                  <p className="text-xs text-[#71717A] truncate mt-0.5">{row.value}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       </main>
     </>
   );

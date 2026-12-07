@@ -9,7 +9,7 @@ function ContentTypeSelector({ selected, onSelect, activeTab, setActiveTab, qrTy
       activeTabRef.current.scrollIntoView({
         behavior: 'smooth',
         block: 'nearest',
-        inline: 'center'
+        inline: 'center',
       });
     }
   }, [activeTab]);
@@ -17,20 +17,9 @@ function ContentTypeSelector({ selected, onSelect, activeTab, setActiveTab, qrTy
   return (
     <div
       ref={scrollRef}
-      className="content-type-scroll"
-      style={{ 
-        paddingBottom: '0', 
-        marginBottom: '0',
-        display: 'flex',
-        overflowX: 'auto',
-        scrollBehavior: 'smooth',
-        WebkitOverflowScrolling: 'touch',
-        gap: '2px',
-        borderBottom: '1px solid var(--border-subtle)',
-        padding: '0 10px',
-        width: '100%',
-        boxSizing: 'border-box'
-      }}
+      className="content-type-scroll flex items-center gap-1.5 overflow-x-auto pb-2"
+      role="tablist"
+      aria-label="QR Code Types"
     >
       {qrTypes.map((tab) => {
         const isActive = activeTab === tab.id;
@@ -38,71 +27,21 @@ function ContentTypeSelector({ selected, onSelect, activeTab, setActiveTab, qrTy
           <button
             key={tab.id}
             ref={isActive ? activeTabRef : null}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
             onClick={() => {
               setActiveTab(tab.id);
               onSelect(tab.id);
             }}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '14px 20px',
-              border: 'none',
-              borderBottom: isActive
-                ? '3px solid #6366f1'
-                : '3px solid transparent',
-              background: 'transparent',
-              color: isActive ? '#6366f1' : 'var(--text-secondary)',
-              fontSize: '11px',
-              fontWeight: isActive ? 700 : 500,
-              cursor: 'pointer',
-              transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-              whiteSpace: 'nowrap',
-              borderRadius: '0',
-              flexShrink: 0,
-              outline: 'none',
-              minWidth: '80px',
-              position: 'relative'
-            }}
-            onMouseEnter={e => {
-              if (!isActive) {
-                e.currentTarget.style.color = 'var(--text-primary)';
-                e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
-              }
-            }}
-            onMouseLeave={e => {
-              if (!isActive) {
-                e.currentTarget.style.color = 'var(--text-secondary)';
-                e.currentTarget.style.background = 'transparent';
-              }
-            }}
-            onFocus={e => {
-              e.currentTarget.style.background = 'rgba(99, 102, 241, 0.05)';
-            }}
-            onBlur={e => {
-              if (!isActive) e.currentTarget.style.background = 'transparent';
-            }}
+            className={`inline-flex items-center gap-2 px-3 py-2 rounded-[10px] text-xs font-medium whitespace-nowrap transition-all duration-150 shrink-0 border ${
+              isActive
+                ? 'bg-[#09090B] text-white border-[#09090B] dark:bg-[#FAFAFA] dark:text-[#09090B] dark:border-[#FAFAFA]'
+                : 'bg-[#FAFAFA] text-[#52525B] border-[#E4E4E7] hover:text-[#09090B] hover:border-[#D4D4D8] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:border-white/[0.08] dark:hover:text-[#FAFAFA] dark:hover:border-white/[0.16]'
+            }`}
           >
-            <span style={{ 
-              opacity: isActive ? 1 : 0.6, 
-              fontSize: '20px', 
-              lineHeight: 1,
-              transform: isActive ? 'translateY(-2px) scale(1.1)' : 'translateY(0) scale(1)',
-              transition: 'all 0.3s ease',
-              marginBottom: '2px'
-            }}>
-              {tab.icon}
-            </span>
-            <span style={{ 
-              textTransform: 'uppercase', 
-              letterSpacing: '0.08em', 
-              fontSize: '9px',
-              opacity: isActive ? 1 : 0.7,
-              fontWeight: isActive ? 800 : 600
-            }}>
-              {tab.name}
-            </span>
+            <span className="shrink-0 opacity-90">{tab.icon}</span>
+            <span>{tab.name}</span>
           </button>
         );
       })}

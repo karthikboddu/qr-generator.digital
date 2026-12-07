@@ -56,7 +56,7 @@ function GeneratorPage() {
             }
           ]}
         />
-        <Generator initialContentType={currentTemplate.defaultValues.contentType} />
+        <Generator initialContentType={currentTemplate.defaultValues.contentType} disableSeo />
       </>
     );
   }
@@ -71,28 +71,43 @@ function GeneratorPage() {
           title={currentContentType.label + ' QR Code Generator'}
           description={currentContentType.description}
           path={`/generator/${currentContentType.id}`}
-          jsonLd={{
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [{
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://qr-generator.digital/"
-            },{
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Generator",
-              "item": "https://qr-generator.digital/templates"
-            },{
-              "@type": "ListItem",
-              "position": 3,
-              "name": currentContentType.label,
-              "item": `https://qr-generator.digital/generator/${currentContentType.id}`
-            }]
-          }}
+          jsonLd={[
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "name": `${currentContentType.label} QR Code Generator`,
+              "operatingSystem": "Web",
+              "applicationCategory": "UtilityApplication",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              },
+              "description": currentContentType.description
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://qr-generator.digital/"
+              },{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Generator",
+                "item": "https://qr-generator.digital/templates"
+              },{
+                "@type": "ListItem",
+                "position": 3,
+                "name": currentContentType.label,
+                "item": `https://qr-generator.digital/generator/${currentContentType.id}`
+              }]
+            }
+          ]}
         />
-        <Generator initialContentType={currentContentType.id} />
+        <Generator initialContentType={currentContentType.id} disableSeo />
       </>
     );
   }

@@ -12,11 +12,11 @@ function CenterCard({ icon: Icon = QrCode, title, message, children }) {
         style={{
           width: '100%',
           maxWidth: 460,
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: 22,
           padding: 28,
           textAlign: 'center',
-          background: 'radial-gradient(circle at top, rgba(99,102,241,0.16), transparent 42%), var(--bg-card)',
+          background: 'radial-gradient(circle at top, rgba(124,58,237,0.16), transparent 42%), var(--bg-card)',
           boxShadow: '0 24px 70px rgba(0,0,0,0.45)',
         }}
       >
@@ -27,13 +27,13 @@ function CenterCard({ icon: Icon = QrCode, title, message, children }) {
             borderRadius: 18,
             display: 'grid',
             placeItems: 'center',
-            background: 'rgba(99,102,241,0.14)',
+            background: 'rgba(124,58,237,0.14)',
             margin: '0 auto 16px',
           }}
         >
           <Icon size={26} color="#818cf8" />
         </div>
-        <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: 26, fontWeight: 900, color: '#f8fafc', margin: '0 0 8px' }}>{title}</h1>
+        <h1 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontSize: 26, fontWeight: 900, color: 'var(--text-primary)', margin: '0 0 8px' }}>{title}</h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.7, margin: '0 0 20px' }}>{message}</p>
         {children}
       </div>
@@ -265,7 +265,7 @@ function DynamicQRRedirect() {
         {seoElement}
         <CenterCard icon={ShieldCheck} title="Opening Destination" message="Your QR destination is being verified and opened now.">
           <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: '72%', background: 'linear-gradient(90deg, #6366f1, #06b6d4)', animation: 'loadingSweep 1s ease-in-out infinite alternate' }} />
+            <div style={{ height: '100%', width: '72%', background: '#FAFAFA', animation: 'loadingSweep 1s ease-in-out infinite alternate' }} />
           </div>
         </CenterCard>
       </>

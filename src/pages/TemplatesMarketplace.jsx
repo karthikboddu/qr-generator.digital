@@ -1,166 +1,117 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { templates, templateCategories } from '../data/templates';
-import { Search, ArrowRight, Sparkles } from 'lucide-react';
+import { Search, ArrowRight } from 'lucide-react';
 import Seo from '../components/Seo';
 
 function TemplatesMarketplace() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredTemplates = templates.filter(template => {
+  const filteredTemplates = templates.filter((template) => {
     const matchesCategory = activeCategory === 'all' || template.category === activeCategory;
-    const matchesSearch = template.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                         template.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      template.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      template.description.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
   return (
     <>
-      <Seo 
-        title="QR Code Templates Marketplace"
-        description="Browse our curated collection of professional QR code templates for restaurants, weddings, social media, business cards, and more."
+      <Seo
+        title="QR Code Templates | QR Gen"
+        description="Browse professional QR code templates for restaurants, weddings, social hubs, business cards, and more."
         path="/templates"
-        jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [{
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://qr-generator.digital/"
-            },{
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Templates",
-              "item": "https://qr-generator.digital/templates"
-            }]
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "itemListElement": templates.map((t, index) => ({
-              "@type": "ListItem",
-              "position": index + 1,
-              "url": `https://qr-generator.digital${t.path || `/generator/${t.slug}`}`
-            }))
-          }
-        ]}
       />
-      
-      <div className="grid-bg relative overflow-hidden" style={{ minHeight: '100%', padding: '60px 20px' }}>
-        {/* Hero Section */}
-        <div className="animate-fadeInUp relative z-10 max-w-6xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-            <div className="badge badge-purple" style={{ marginBottom: '16px' }}>
-              <Sparkles size={10} />
-              Professional Templates
-            </div>
-            <h1 style={{ 
-              fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 6vw, 64px)', 
-              color: 'var(--text-primary)', margin: '0 0 20px', letterSpacing: '-0.04em', lineHeight: 1.1
-            }}>
-              Ready-to-use <span className="gradient-text">QR Templates</span>
+
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto animate-fadeInUp">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#71717A] mb-3">
+              Templates
+            </p>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+              Ready-to-use QR templates
             </h1>
-            <p style={{ 
-              color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '700px', margin: '0 auto',
-              lineHeight: 1.6
-            }}>
-              Choose from our curated collection of industry-specific templates. Optimized for conversion, SEO, and professional branding.
+            <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A1AA]">
+              Start from industry-specific presets for menus, reviews, events, and payments.
             </p>
           </div>
 
-          {/* Search & Filters */}
-          <div style={{ marginBottom: '48px' }}>
-            <div style={{ 
-              display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'center', justifyContent: 'space-between',
-              background: 'rgba(255, 255, 255, 0.03)', padding: '16px', borderRadius: '20px',
-              border: '1px solid var(--border-subtle)', backdropFilter: 'blur(10px)'
-            }}>
-              <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }} className="content-type-scroll">
-                {templateCategories.map(cat => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setActiveCategory(cat.id)}
-                    className={`qr-type-tab ${activeCategory === cat.id ? 'active' : ''}`}
-                    style={{ padding: '8px 16px', fontSize: '13px' }}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
+          {/* Filter Bar */}
+          <div className="bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] rounded-[20px] p-4 mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              {templateCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                    activeCategory === cat.id
+                      ? 'bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B]'
+                      : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-[#FAFAFA] hover:bg-[#F4F4F5] dark:hover:bg-white/[0.04]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
 
-              <div style={{ position: 'relative', width: '100%', maxWidth: '300px' }}>
-                <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input
-                  type="text"
-                  placeholder="Search templates..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="dark-input"
-                  style={{ paddingLeft: '40px', height: '44px' }}
-                />
-              </div>
+            <div className="relative w-full md:w-72">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+              <input
+                type="text"
+                placeholder="Search templates..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="dark-input pl-9 h-10 text-xs"
+              />
             </div>
           </div>
 
           {/* Grid */}
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', 
-            gap: '24px' 
-          }}>
-            {filteredTemplates.map((template, i) => (
-              <Link 
-                key={template.slug} 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredTemplates.map((template) => (
+              <Link
+                key={template.slug}
                 to={template.path || `/generator/${template.slug}`}
-                className="dark-card animate-fadeInUp"
-                style={{ 
-                  padding: '32px', 
-                  textDecoration: 'none',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  animationDelay: `${i * 0.05}s`
-                }}
+                className="group bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-white/[0.08] hover:border-[#D4D4D8] dark:hover:border-white/[0.16] rounded-[20px] p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5"
               >
-                <div style={{ 
-                  width: '56px', height: '56px', borderRadius: '16px', 
-                  background: 'rgba(99, 102, 241, 0.1)', 
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  marginBottom: '24px', color: 'var(--accent-primary)'
-                }}>
-                  <template.icon size={28} />
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] flex items-center justify-center text-[#09090B] dark:text-[#FAFAFA] mb-5">
+                    <template.icon size={20} />
+                  </div>
+                  <h2 className="font-display font-semibold text-lg text-[#09090B] dark:text-[#FAFAFA] mb-2">
+                    {template.shortTitle}
+                  </h2>
+                  <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-5">
+                    {template.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {template.features.map((f) => (
+                      <span
+                        key={f}
+                        className="px-2.5 py-0.5 rounded-full bg-[#FAFAFA] dark:bg-[#09090B] border border-[#E4E4E7] dark:border-white/[0.08] text-[11px] text-[#52525B] dark:text-[#A1A1AA]"
+                      >
+                        {f}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                
-                <h3 style={{ fontFamily: 'Outfit', fontSize: '20px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '12px' }}>
-                  {template.shortTitle}
-                </h3>
-                
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, flex: 1, marginBottom: '24px' }}>
-                  {template.description}
-                </p>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
-                  {template.features.map(f => (
-                    <span key={f} className="badge badge-purple" style={{ fontSize: '10px' }}>{f}</span>
-                  ))}
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-primary)', fontSize: '14px', fontWeight: 600 }}>
-                  Start Creating <ArrowRight size={16} />
+                <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[#09090B] dark:text-[#FAFAFA] group-hover:text-[#2563EB] dark:group-hover:text-[#A1A1AA] transition-colors">
+                  Use template
+                  <ArrowRight size={15} />
                 </div>
               </Link>
             ))}
           </div>
 
           {filteredTemplates.length === 0 && (
-            <div style={{ textAlign: 'center', padding: '100px 0' }}>
-              <div style={{ color: 'var(--text-muted)', marginBottom: '16px' }}>
-                <Search size={48} style={{ opacity: 0.2 }} />
-              </div>
-              <h3 style={{ color: 'var(--text-primary)', fontSize: '20px' }}>No templates found</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>Try adjusting your search or filters</p>
+            <div className="text-center py-20">
+              <Search size={36} className="mx-auto text-[#71717A] mb-3" />
+              <h3 className="text-lg font-semibold text-[#09090B] dark:text-[#FAFAFA]">No templates found</h3>
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] mt-1">Try adjusting your search or filter category.</p>
             </div>
           )}
         </div>

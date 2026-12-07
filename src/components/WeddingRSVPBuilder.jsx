@@ -23,8 +23,8 @@ function Toggle({ label, checked, onChange, hint }) {
         gap: 10,
         padding: '12px 14px',
         borderRadius: 14,
-        border: '1px solid rgba(255,255,255,0.08)',
-        background: 'rgba(255,255,255,0.03)',
+        border: '1px solid var(--border-subtle)',
+        background: 'var(--bg-card)',
         cursor: 'pointer',
       }}
     >
@@ -177,18 +177,18 @@ function WeddingRSVPBuilder({ customization, onQrValueChange, selectedTemplateNa
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
       <div
         style={{
-          border: '1px solid rgba(244,114,182,0.22)',
-          borderRadius: 18,
+          border: '1px solid var(--border-subtle)',
+          borderRadius: 16,
           padding: 18,
-          background: 'linear-gradient(135deg, rgba(244,114,182,0.12), rgba(253,224,71,0.06))',
+          background: 'var(--bg-card)',
         }}
       >
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-          <div style={{ width: 44, height: 44, borderRadius: 14, background: 'linear-gradient(135deg, #f472b6, #f59e0b)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-            <Heart size={20} color="#fff" />
+          <div style={{ width: 42, height: 42, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+            <Heart size={18} color="var(--text-primary)" />
           </div>
           <div>
-            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 21, color: '#fff7fb', margin: 0 }}>
+            <h3 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
               Wedding RSVP QR builder
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.7, margin: '6px 0 0' }}>
@@ -235,8 +235,8 @@ function WeddingRSVPBuilder({ customization, onQrValueChange, selectedTemplateNa
           gap: 10,
           padding: 14,
           borderRadius: 16,
-          border: '1px solid rgba(255,255,255,0.08)',
-          background: 'rgba(255,255,255,0.03)',
+          border: '1px solid var(--border-subtle)',
+          background: 'var(--bg-card)',
         }}
       >
         <div>

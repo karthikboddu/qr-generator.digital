@@ -1,39 +1,62 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
+import { ThemeProvider } from './context/ThemeContext';
 import Generator from './pages/Generator';
-import SharedQR from './pages/SharedQR';
 import Header from './components/Header';
 import LoadingSpinner from './components/LoadingSpinner';
-import AboutPage from './pages/AboutPage';
-import FaqPage from './pages/FaqPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import ContactPage from './pages/ContactPage';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import DynamicQRRedirect from './pages/DynamicQRRedirect';
-import SocialHubPage from './pages/SocialHubPage';
-import BulkQRGenerator from './pages/BulkQRGenerator';
-import GeneratorPage from './pages/GeneratorPage';
-import TemplatesMarketplace from './pages/TemplatesMarketplace';
-import InspirationGallery from './pages/InspirationGallery';
-import NotFound from './pages/NotFound';
-import PricingPage from './pages/PricingPage';
-import FeaturesPage from './pages/FeaturesPage';
-import WeddingRSVPPage from './pages/WeddingRSVPPage';
-import { trackSiteVisit } from './lib/trackSiteVisit';
-import MainLayout from './layouts/MainLayout';
 import Footer from './components/Footer';
+import QrScannerModal from './components/QrScannerModal';
+import MainLayout from './layouts/MainLayout';
+import { trackSiteVisit } from './lib/trackSiteVisit';
+
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const SharedQR = lazy(() => import('./pages/SharedQR'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const DynamicQRRedirect = lazy(() => import('./pages/DynamicQRRedirect'));
+const SocialHubPage = lazy(() => import('./pages/SocialHubPage'));
+const BulkQRGenerator = lazy(() => import('./pages/BulkQRGenerator'));
+const GeneratorPage = lazy(() => import('./pages/GeneratorPage'));
+const TemplatesMarketplace = lazy(() => import('./pages/TemplatesMarketplace'));
+const InspirationGallery = lazy(() => import('./pages/InspirationGallery'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const FeaturesPage = lazy(() => import('./pages/FeaturesPage'));
+const WeddingRSVPPage = lazy(() => import('./pages/WeddingRSVPPage'));
+const QrScannerPage = lazy(() => import('./pages/QrScannerPage'));
+const DevelopersPage = lazy(() => import('./pages/DevelopersPage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+function ScrollHandler() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
 
 function PageLayout({ children, showHeader = true }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {showHeader && <Header />}
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        {children}
+        <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
       </main>
       <Footer />
     </div>
@@ -54,125 +77,40 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/login" element={
-        <PageLayout>
-          <Login />
-        </PageLayout>
-      } />
-      <Route path="/register" element={
-        <PageLayout>
-          <Register />
-        </PageLayout>
-      } />
-      <Route path="/qr/:qrId" element={
-        <PageLayout>
-          <SharedQR />
-        </PageLayout>
-      } />
-      <Route path="/about" element={
-        <PageLayout>
-          <AboutPage />
-        </PageLayout>
-      } />
-      <Route path="/r/:shortId" element={
-        <PageLayout showHeader={false}>
-          <DynamicQRRedirect />
-        </PageLayout>
-      } />
-      <Route path="/hub/:shortId" element={
-        <PageLayout showHeader={false}>
-          <SocialHubPage />
-        </PageLayout>
-      } />
-      <Route path="/faq" element={
-        <PageLayout>
-          <FaqPage />
-        </PageLayout>
-      } />
-      <Route path="/privacy-policy" element={
-        <PageLayout>
-          <PrivacyPolicyPage />
-        </PageLayout>
-      } />
-      <Route path="/pricing" element={
-        <PageLayout>
-          <PricingPage />
-        </PageLayout>
-      } />
-      <Route path="/wedding-rsvp-qr-code-generator" element={
-        <PageLayout>
-          <WeddingRSVPPage />
-        </PageLayout>
-      } />
-      <Route path="/features" element={
-        <PageLayout>
-          <FeaturesPage />
-        </PageLayout>
-      } />
-      <Route path="/contact" element={
-        <PageLayout>
-          <ContactPage />
-        </PageLayout>
-      } />
-      <Route
-        path="/"
-        element={
-          <PageLayout>
-            <Generator />
-          </PageLayout>
-        }
-      />
-      {/* Authenticated routes with main layout */}
+      <Route path="/login" element={<PageLayout><Login /></PageLayout>} />
+      <Route path="/register" element={<PageLayout><Register /></PageLayout>} />
+      <Route path="/qr/:qrId" element={<PageLayout><SharedQR /></PageLayout>} />
+      <Route path="/about" element={<PageLayout><AboutPage /></PageLayout>} />
+      <Route path="/r/:shortId" element={<PageLayout showHeader={false}><DynamicQRRedirect /></PageLayout>} />
+      <Route path="/hub/:shortId" element={<PageLayout showHeader={false}><SocialHubPage /></PageLayout>} />
+      <Route path="/faq" element={<PageLayout><FaqPage /></PageLayout>} />
+      <Route path="/privacy-policy" element={<PageLayout><PrivacyPolicyPage /></PageLayout>} />
+      <Route path="/pricing" element={<PageLayout><PricingPage /></PageLayout>} />
+      <Route path="/wedding-rsvp-qr-code-generator" element={<PageLayout><WeddingRSVPPage /></PageLayout>} />
+      <Route path="/features" element={<PageLayout><FeaturesPage /></PageLayout>} />
+      <Route path="/contact" element={<PageLayout><ContactPage /></PageLayout>} />
+      <Route path="/qr-scanner" element={<PageLayout><QrScannerPage /></PageLayout>} />
+      <Route path="/developers" element={<PageLayout><DevelopersPage /></PageLayout>} />
+      <Route path="/" element={<PageLayout><Generator /></PageLayout>} />
+
       <Route element={<PrivateRoute><MainLayout /></PrivateRoute>}>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/dashboard"
+          element={
+            <Suspense fallback={<LoadingSpinner />}>
+              <Dashboard />
+            </Suspense>
+          }
+        />
       </Route>
-      
-      <Route path="/inspiration" element={
-        <PageLayout>
-          <InspirationGallery />
-        </PageLayout>
-      } />
-      
-      <Route path="/templates" element={
-        <PageLayout>
-          <TemplatesMarketplace />
-        </PageLayout>
-      } />
-      
-      <Route path="/generator/:slug" element={
-        <PageLayout>
-          <GeneratorPage />
-        </PageLayout>
-      } />
-      <Route
-        path="/blog"
-        element={
-          <PageLayout>
-            <Blog />
-          </PageLayout>
-        }
-      />
-      <Route
-        path="/blog/:slug"
-        element={
-          <PageLayout>
-            <BlogPost />
-          </PageLayout>
-        }
-      />
-      <Route path="/bulk" element={
-        <PageLayout>
-          <BulkQRGenerator />
-        </PageLayout>
-      } />
-      <Route
-        path="*"
-        element={
-          <PageLayout>
-            <NotFound />
-          </PageLayout>
-        }
-      />
+
+      <Route path="/inspiration" element={<PageLayout><InspirationGallery /></PageLayout>} />
+      <Route path="/templates" element={<PageLayout><TemplatesMarketplace /></PageLayout>} />
+      <Route path="/generator/:slug" element={<PageLayout><GeneratorPage /></PageLayout>} />
+      <Route path="/blog" element={<PageLayout><Blog /></PageLayout>} />
+      <Route path="/blog/:slug" element={<PageLayout><BlogPost /></PageLayout>} />
+      <Route path="/bulk" element={<PageLayout><BulkQRGenerator /></PageLayout>} />
+      <Route path="*" element={<PageLayout><NotFound /></PageLayout>} />
     </Routes>
   );
 }
@@ -184,11 +122,15 @@ function App() {
 
   return (
     <Router>
-      <AuthProvider>
-        <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
-          <AppRoutes />
-        </div>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <ScrollHandler />
+          <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#09090B] dark:text-[#FAFAFA] transition-colors duration-200">
+            <AppRoutes />
+            <QrScannerModal />
+          </div>
+        </AuthProvider>
+      </ThemeProvider>
     </Router>
   );
 }
