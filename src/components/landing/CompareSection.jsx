@@ -45,11 +45,11 @@ function CompareSection() {
               </th>
               <th scope="col" className="px-3 py-5 text-center sm:px-6">
                 <span className="block text-[15px] font-semibold">Static</span>
-                <span className="mt-0.5 block text-[13px] font-normal text-fg-subtle">Free, no account</span>
+                <span className="mt-0.5 block text-[13px] font-normal text-fg-muted">Free, no account</span>
               </th>
               <th scope="col" className="bg-subtle/60 px-3 py-5 text-center sm:px-6">
                 <span className="block text-[15px] font-semibold">Dynamic</span>
-                <span className="mt-0.5 block text-[13px] font-normal text-fg-subtle">5 free, then Pro</span>
+                <span className="mt-0.5 block text-[13px] font-normal text-fg-muted">5 free, then Pro</span>
               </th>
             </tr>
           </thead>
@@ -58,7 +58,7 @@ function CompareSection() {
               <tr key={row.label}>
                 <th scope="row" className="px-5 py-4 font-normal text-fg sm:px-7">
                   {row.label}
-                  {row.note && <span className="mt-0.5 block text-[13px] text-fg-subtle">{row.note}</span>}
+                  {row.note && <span className="mt-0.5 block text-[13px] text-fg-muted">{row.note}</span>}
                 </th>
                 <td className="px-3 py-4 text-center sm:px-6">
                   <Mark on={row.static} label="Static" />

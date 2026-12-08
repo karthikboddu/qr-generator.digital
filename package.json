@@ -18,6 +18,7 @@
     "html-to-image": "^1.11.13",
     "ics": "^3.8.1",
     "jsbarcode": "^3.12.3",
+    "jsqr": "^1.4.0",
     "jszip": "^3.10.1",
     "lucide-react": "^0.511.0",
     "qr-code-styling": "^1.9.2",

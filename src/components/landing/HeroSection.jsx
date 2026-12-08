@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import QRCode from 'react-qr-code';
 import { ArrowRight, Check, Link2, ScanLine } from 'lucide-react';
 import { Container } from '../ui';
-import { openQrScanner } from '../QrScannerModal';
+import { openQrScanner } from '../../lib/qrScannerEvents';
 
 const SWATCHES = [
   { name: 'Ink', fg: '#0B0B0C', bg: '#FFFFFF' },

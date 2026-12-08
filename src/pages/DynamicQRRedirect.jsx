@@ -29,10 +29,19 @@ function CenterCard({ icon: Icon = QrCode, title, message, children }) {
   );
 }
 
+/** Country code set by the Netlify edge function (netlify/edge-functions/geo.ts). */
+function visitorCountry() {
+  if (typeof document === 'undefined') return '';
+  const match = document.cookie.match(/(?:^|;\s*)qr_geo_country=([A-Z]{2})/);
+  return match ? match[1] : '';
+}
+
 function resolveDestination(qr) {
   const rules = qr.redirect_rules || {};
   const device = detectDevice();
+  const country = visitorCountry();
 
+  if (country && rules.geo?.url && rules.geo.country?.toUpperCase() === country) return rules.geo.url;
   if (rules.device?.mobile && device === 'mobile') return rules.device.mobile;
   if (rules.device?.desktop && device === 'desktop') return rules.device.desktop;
 
@@ -60,7 +69,9 @@ function DynamicQRRedirect() {
       }
 
       try {
-        const { data, error } = await supabase.from('dynamic_qrs').select('*').eq('short_id', shortId).single();
+        // Server-side lookup: never returns the password, and withholds the
+        // destination of password-protected codes until they're unlocked.
+        const { data, error } = await supabase.rpc('get_dynamic_qr_for_scan', { p_short_id: shortId });
         if (error || !data) throw error || new Error('Dynamic QR not found');
         if (cancelled) return;
 
@@ -74,11 +85,16 @@ function DynamicQRRedirect() {
           return;
         }
 
+        if (data.over_plan_limit) {
+          setStatus('over-limit');
+          return;
+        }
+
         setQr(data);
         if (data.lead_capture_enabled) {
           setStatus('lead-capture');
         } else {
-          setStatus(data.access_password ? 'locked' : 'redirecting');
+          setStatus(data.has_password ? 'locked' : 'redirecting');
         }
       } catch (err) {
         console.error(err);
@@ -113,13 +129,26 @@ function DynamicQRRedirect() {
     return () => window.clearTimeout(timer);
   }, [destination, qr, status]);
 
-  const unlock = () => {
-    if (!qr) return;
-    if (password === qr.access_password) {
-      setPasswordError('');
-      setStatus('redirecting');
-    } else {
-      setPasswordError('Incorrect password. Please try again.');
+  const [unlocking, setUnlocking] = useState(false);
+
+  const unlock = async () => {
+    if (!qr || unlocking) return;
+    setUnlocking(true);
+    try {
+      const { data, error } = await supabase.rpc('unlock_dynamic_qr', { p_short_id: qr.short_id, p_password: password });
+      if (error) throw error;
+      if (data?.destination_url) {
+        setPasswordError('');
+        setQr((prev) => ({ ...prev, ...data }));
+        setStatus('redirecting');
+      } else {
+        setPasswordError('Incorrect password. Please try again.');
+      }
+    } catch (err) {
+      console.error(err);
+      setPasswordError('Could not check the password. Please try again.');
+    } finally {
+      setUnlocking(false);
     }
   };
 
@@ -135,7 +164,7 @@ function DynamicQRRedirect() {
         data: data,
       });
       if (error) throw error;
-      setStatus(qr.access_password ? 'locked' : 'redirecting');
+      setStatus(qr.has_password ? 'locked' : 'redirecting');
     } catch (err) {
       console.error(err);
       setLeadError('Failed to submit form. Please try again.');
@@ -177,6 +206,16 @@ function DynamicQRRedirect() {
         {seoElement}
         <CenterCard title="Reading QR" message="Checking the latest destination and scan settings..." />
       </>
+    );
+  }
+
+  if (status === 'over-limit') {
+    return (
+      <CenterCard
+        icon={Lock}
+        title="This QR code is inactive"
+        message="The owner's Free plan includes 5 active dynamic QR codes. It will work again as soon as they upgrade."
+      />
     );
   }
 
@@ -231,14 +270,16 @@ function DynamicQRRedirect() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               type="password"
+              aria-label="Password"
+              autoFocus
               placeholder="Enter password"
               onKeyDown={(e) => {
                 if (e.key === 'Enter') unlock();
               }}
             />
-            {passwordError && <p style={{ color: '#fca5a5', fontSize: 12, margin: 0 }}>{passwordError}</p>}
-            <button className="btn-primary" onClick={unlock} style={{ width: '100%' }}>
-              Unlock and continue
+            {passwordError && <p role="alert" className="m-0 text-left text-[13px] text-danger">{passwordError}</p>}
+            <button className="btn-primary" onClick={unlock} disabled={unlocking} style={{ width: '100%' }}>
+              {unlocking ? 'Checking…' : 'Unlock and continue'}
               <ArrowRight size={15} />
             </button>
           </div>

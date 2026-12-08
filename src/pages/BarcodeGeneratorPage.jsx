@@ -229,7 +229,7 @@ function BarcodeGeneratorPage() {
                     <Download size={15} /> PNG
                   </button>
                 </div>
-                <p className="text-[13px] text-fg-subtle">Print at 100% scale and test with a scanner before a large run.</p>
+                <p className="text-[13px] text-fg-muted">Print at 100% scale and test with a scanner before a large run.</p>
               </aside>
             </div>
           </div>

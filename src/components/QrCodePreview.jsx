@@ -18,7 +18,7 @@ import {
   Grid,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { openQrScanner } from './QrScannerModal';
+import { openQrScanner } from '../lib/qrScannerEvents';
 
 function hexToRgb(hex) {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -504,7 +504,10 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
       }
 
       const dataUrl = await (await import('html-to-image')).toSvg(qrRef.current, { cacheBust: true });
-      const svg = atob(dataUrl.split(',')[1]);
+      // toSvg returns a URL-encoded data URL ("data:image/svg+xml;charset=utf-8,%3Csvg…"),
+      // not base64, so atob() threw and the ZIP never downloaded.
+      const [header, payload] = dataUrl.split(',');
+      const svg = header.includes(';base64') ? atob(payload) : decodeURIComponent(payload);
       zip.file('qrcode.svg', svg);
 
       const zipBlob = await zip.generateAsync({ type: 'blob' });
@@ -574,11 +577,9 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
                 customization={customization}
               />
             ) : (
-              <div className="flex flex-col items-center justify-center gap-2 py-8 opacity-30">
-                <ScanLine size={64} color={customization.foreground || '#000'} />
-                <span className="text-[11px] font-medium" style={{ color: customization.foreground || '#000' }}>
-                  Enter content
-                </span>
+              <div className="flex flex-col items-center justify-center gap-2 py-8">
+                <ScanLine size={64} className="text-black/20" aria-hidden="true" />
+                <span className="text-[13px] font-medium text-[#5f5f66]">Enter content to see your QR code</span>
               </div>
             )}
 

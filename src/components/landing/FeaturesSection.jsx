@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import QRCode from 'react-qr-code';
 import { ArrowRight, ArrowDown, FileCode2, FileImage, FileText, FolderArchive, ScanLine, Check } from 'lucide-react';
 import { Section, SectionHeader, Reveal, LogoMark, cn } from '../ui';
-import { openQrScanner } from '../QrScannerModal';
+import { openQrScanner } from '../../lib/qrScannerEvents';
 
 const BRAND_SAMPLES = [
   { fg: '#0B0B0C', bg: '#FFFFFF', label: '#0B0B0C' },

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
 import { Upload, Check, Loader, Tag, ChevronDown, Download } from 'lucide-react';
 import { supabase } from '../supabaseClient';
@@ -111,11 +112,12 @@ const UrlWithUtmInput = ({ value, onChange, placeholder }) => {
   );
 };
 
+// Wrapping the control in <label> ties the text to the field for screen readers.
 const LabeledInput = ({ label, children }) => (
-  <div>
-    <label className="form-label">{label}</label>
+  <label className="block">
+    <span className="form-label">{label}</span>
     {children}
-  </div>
+  </label>
 );
 
 const WifiInput = ({ ssid, setSsid, password, setPassword, encryption, setEncryption }) => (
@@ -281,97 +283,103 @@ const BankAccountInput = ({ beneficiaryName, setBeneficiaryName, accountNumber, 
   </div>
 );
 
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+/**
+ * File and PDF menu input: paste a link to a file that's already online
+ * (works for everyone), or upload one to host it here (needs an account).
+ */
 const FileHostingInput = ({ value, onChange, label = 'Upload PDF / File' }) => {
   const { user } = useAuth();
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [uploadedUrl, setUploadedUrl] = useState('');
 
   const handleUpload = async (e) => {
     const file = e.target.files[0];
+    e.target.value = '';
     if (!file) return;
-
     if (!user) {
-      setError('Please sign in to upload and host files.');
+      setError('Sign in to upload and host a file, or paste a link above.');
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError('That file is larger than 5 MB. Compress it, or paste a link instead.');
       return;
     }
 
     setUploading(true);
     setError('');
-
     try {
       const fileExt = file.name.split('.').pop();
-      const fileName = `${user.id}/${Math.random()}.${fileExt}`;
-      const filePath = `hosted_files/${fileName}`;
-
-      const { data, error: uploadError } = await supabase.storage
-        .from('qr_codes') // Reusing the same bucket for now, or create a new one
-        .upload(filePath, file);
-
+      const filePath = `hosted_files/${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${fileExt}`;
+      const { error: uploadError } = await supabase.storage.from('qr_codes').upload(filePath, file);
       if (uploadError) throw uploadError;
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('qr_codes')
-        .getPublicUrl(filePath);
-
+      const { data: { publicUrl } } = supabase.storage.from('qr_codes').getPublicUrl(filePath);
+      setUploadedUrl(publicUrl);
       onChange(publicUrl);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Upload failed. Please try again.');
     } finally {
       setUploading(false);
     }
   };
 
+  const linkValue = value && value !== uploadedUrl ? value : '';
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-      <LabeledInput label={label}>
-        <div 
-          onClick={() => document.getElementById('file-upload').click()}
-          style={{
-            border: '1.5px dashed var(--border-subtle)',
-            borderRadius: '12px',
-            padding: '32px 20px',
-            textAlign: 'center',
-            cursor: 'pointer',
-            transition: 'all 0.2s',
-            background: 'var(--bg-primary)',
+    <div className="flex flex-col gap-4">
+      <div>
+        <label htmlFor="file-link" className="form-label">Link to your file</label>
+        <input
+          id="file-link"
+          type="url"
+          inputMode="url"
+          className="dark-input"
+          placeholder="https://example.com/menu.pdf"
+          value={linkValue}
+          onChange={(e) => {
+            setUploadedUrl('');
+            onChange(e.target.value);
           }}
-          onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--text-muted)'}
-          onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
-        >
-          <input id="file-upload" type="file" onChange={handleUpload} style={{ display: 'none' }} />
-          
+        />
+        <p className="mt-1.5 text-[12px] text-fg-subtle">Paste a link to a PDF, Google Drive or Dropbox file, or an online menu.</p>
+      </div>
+
+      <div className="flex items-center gap-3 text-[12px] text-fg-subtle" role="separator">
+        <span className="h-px flex-1 bg-line" />
+        or upload it here
+        <span className="h-px flex-1 bg-line" />
+      </div>
+
+      <div>
+        <span className="form-label">{label}</span>
+        <label className="upload-zone flex flex-col items-center gap-2 py-7 focus-within:border-brand">
+          <input type="file" accept=".pdf,image/*" onChange={handleUpload} className="sr-only" aria-label={label} />
           {uploading ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-              <Loader size={24} color="var(--text-primary)" className="animate-spin" />
-              <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Uploading file...</p>
-            </div>
-          ) : value ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-              <Check size={24} color="#4ade80" />
-              <p style={{ fontSize: '13px', color: '#4ade80', fontWeight: 600 }}>File Linked Successfully</p>
-              <p style={{ fontSize: '11px', color: 'var(--text-muted)', wordBreak: 'break-all' }}>{value}</p>
-            </div>
+            <>
+              <Loader size={22} className="animate-spin text-fg" />
+              <span className="text-[13px] text-fg-muted">Uploading…</span>
+            </>
+          ) : uploadedUrl && value === uploadedUrl ? (
+            <>
+              <Check size={22} className="text-success" />
+              <span className="text-[13px] font-medium text-success">File uploaded and linked</span>
+              <span className="max-w-full break-all text-[11px] text-fg-subtle">{uploadedUrl}</span>
+            </>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-              <Upload size={24} color="var(--text-muted)" />
-              <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>Click to upload PDF or Image</p>
-              <p style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Max size: 5MB</p>
-            </div>
+            <>
+              <Upload size={22} className="text-fg-subtle" />
+              <span className="text-[14px] text-fg-muted">Click to upload a PDF or image</span>
+              <span className="text-[11px] text-fg-subtle">
+                Max 5 MB{!user && ' · '}
+                {!user && <Link to="/login" className="font-medium text-fg underline underline-offset-2">sign in to upload</Link>}
+              </span>
+            </>
           )}
-        </div>
-      </LabeledInput>
-      
-      {error && <p style={{ fontSize: '12px', color: '#f87171', margin: 0 }}>{error}</p>}
-      
-      {value && (
-        <button 
-          onClick={() => onChange('')} 
-          className="btn-ghost" 
-          style={{ fontSize: '12px', color: '#f87171', alignSelf: 'flex-start' }}
-        >
-          Remove File
-        </button>
-      )}
+        </label>
+        {error && <p role="alert" className="mt-1.5 text-[13px] text-danger">{error}</p>}
+      </div>
     </div>
   );
 };

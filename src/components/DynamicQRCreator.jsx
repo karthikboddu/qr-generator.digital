@@ -16,6 +16,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../supabaseClient';
 import { createDynamicQR } from '../lib/dynamicQR';
+import { usePlan, planErrorMessage } from '../lib/plans';
+import { DynamicUsage, ProBadge, UpgradeNotice } from './PlanGate';
 
 const normalizeUrl = (value) => {
   const trimmed = value.trim();
@@ -82,6 +84,7 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
   const [createdQR, setCreatedQR] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const plan = usePlan();
   const [copied, setCopied] = useState(false);
   const [pdfFile, setPdfFile] = useState(null);
   const [isPdfMode, setIsPdfMode] = useState(false);
@@ -119,6 +122,10 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
 
     if (!user) {
       setError('Please sign in to create editable and trackable QR codes.');
+      return;
+    }
+    if (plan.atDynamicLimit) {
+      setError(`The Free plan includes ${plan.dynamicLimit} dynamic QR codes. Upgrade to Pro for unlimited codes.`);
       return;
     }
 
@@ -164,9 +171,10 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
         customization,
         qrType: isPdfMode ? 'menu' : 'url',
         expiresAt: expiresAt || null,
-        accessPassword: accessPassword.trim(),
-        redirectRules,
-        leadCaptureEnabled,
+        // Pro-only options are not sent on Free (the database would reject them).
+        accessPassword: plan.isPro ? accessPassword.trim() : '',
+        redirectRules: plan.isPro ? redirectRules : null,
+        leadCaptureEnabled: plan.isPro && leadCaptureEnabled,
         leadCaptureTitle: leadCaptureTitle.trim(),
         leadCaptureMessage: leadCaptureMessage.trim(),
         leadCaptureFields: [
@@ -176,11 +184,12 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
       });
 
       setCreatedQR(qr);
+      plan.refresh();
       const redirectUrl = `${window.location.origin}/r/${qr.short_id}`;
       onQrValueChange?.(redirectUrl);
     } catch (err) {
       console.error(err);
-      setError(err.message || 'Could not create the dynamic QR. Check your Supabase migration and try again.');
+      setError(planErrorMessage(err) || err.message || 'Could not create the dynamic QR. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -317,13 +326,14 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
         <Field label="Expiration Date" hint="Optional. Leave empty for no expiration.">
           <input className="dark-input" type="datetime-local" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
         </Field>
-        <Field label="Password Gate" hint="Optional access code for the redirect page.">
+        <Field label={<span className="inline-flex items-center gap-2">Password Gate {!plan.isPro && <ProBadge />}</span>} hint={plan.isPro ? 'Optional access code for the redirect page.' : 'Upgrade to Pro to protect a code with a password.'}>
           <input
             className="dark-input"
             value={accessPassword}
             onChange={(e) => setAccessPassword(e.target.value)}
             placeholder="campaign-pin"
             type="password"
+            disabled={!plan.isPro}
           />
         </Field>
       </div>
@@ -339,8 +349,9 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <Smartphone size={15} color="var(--text-secondary)" />
           <p style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 700, margin: 0 }}>Smart redirect rules</p>
+          {!plan.isPro && <ProBadge />}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+        <fieldset disabled={!plan.isPro} className="m-0 grid min-w-0 border-0 p-0 disabled:opacity-60" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
           <Field label="Mobile URL">
             <input className="dark-input" value={mobileUrl} onChange={(e) => setMobileUrl(e.target.value)} placeholder="https://m.example.com" />
           </Field>
@@ -353,10 +364,10 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
           <Field label="Geo URL">
             <input className="dark-input" value={countryUrl} onChange={(e) => setCountryUrl(e.target.value)} placeholder="https://example.in" />
           </Field>
-        </div>
+        </fieldset>
         <p style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-muted)', fontSize: 11, margin: '10px 0 0' }}>
           <MapPin size={12} />
-          Geo routing is stored with the QR and ready for edge/IP based routing when you enable location resolution.
+          Visitors from the country code (two letters, e.g. IN) go to the Geo URL; everyone else uses the main destination.
         </p>
       </div>
 
@@ -372,14 +383,15 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <UserCircle size={15} color="var(--text-secondary)" />
             <p style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 700, margin: 0 }}>Lead Capture Form</p>
+            {!plan.isPro && <ProBadge />}
           </div>
           <label className="switch">
-            <input type="checkbox" checked={leadCaptureEnabled} onChange={(e) => setLeadCaptureEnabled(e.target.checked)} />
+            <input type="checkbox" aria-label="Enable lead capture form" disabled={!plan.isPro} checked={plan.isPro && leadCaptureEnabled} onChange={(e) => setLeadCaptureEnabled(e.target.checked)} />
             <span className="slider round"></span>
           </label>
         </div>
         
-        {leadCaptureEnabled && (
+        {plan.isPro && leadCaptureEnabled && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 12 }}>
             <Field label="Form Title">
               <input className="dark-input" value={leadCaptureTitle} onChange={(e) => setLeadCaptureTitle(e.target.value)} placeholder="Contact Information" />
@@ -393,6 +405,8 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
           When enabled, users will see a contact form before being redirected to the destination URL.
         </p>
       </div>
+
+      {user && !createdQR && <DynamicUsage count={plan.dynamicCount} limit={plan.dynamicLimit} />}
 
       {error && (
         <div style={{ color: '#fecaca', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: 10, padding: 12, fontSize: 13 }}>
@@ -425,6 +439,10 @@ function DynamicQRCreator({ customization, onQrValueChange }) {
             </Link>
           </div>
         </div>
+      ) : plan.atDynamicLimit ? (
+        <UpgradeNotice title={`You've used all ${plan.dynamicLimit} dynamic codes on the Free plan`}>
+          Pro gives you unlimited dynamic codes, full scan analytics, password protection, lead capture and smart routing.
+        </UpgradeNotice>
       ) : (
         <button className="btn-primary" onClick={handleCreate} disabled={saving} style={{ width: 'fit-content' }}>
           <Zap size={15} />

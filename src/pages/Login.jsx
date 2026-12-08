@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Seo from '../components/Seo';
@@ -11,8 +11,16 @@ function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [signedIn, setSignedIn] = useState(false);
+
+  // Leave the login page as soon as a session exists: after signing in here,
+  // or when an already signed-in user opens /login.
+  useEffect(() => {
+    if (user) navigate(location.state?.from || '/dashboard', { replace: true });
+  }, [user, signedIn, navigate, location.state]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,7 +29,9 @@ function Login() {
 
     try {
       await login(email, password);
-      navigate('/');
+      // Navigate once the auth context has the user (see effect below);
+      // navigating straight away raced the profile load and bounced back here.
+      setSignedIn(true);
     } catch {
       setError('Failed to login. Please check your credentials.');
     } finally {
@@ -79,7 +89,7 @@ function Login() {
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label htmlFor="password" className="form-label mb-0">Password</label>
-                  <Link to="/contact" className="text-xs text-fg-muted hover:text-fg transition-colors">
+                  <Link to="/forgot-password" className="text-xs text-fg-muted hover:text-fg transition-colors">
                     Forgot password?
                   </Link>
                 </div>

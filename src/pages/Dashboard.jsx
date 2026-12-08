@@ -3,6 +3,8 @@ import { supabase } from '../supabaseClient';
 import { useAuth } from '../context/AuthContext';
 import { fetchLeadSubmissions, fetchQRAnalytics, toggleDynamicQR, updateDynamicQRDestination } from '../lib/dynamicQR';
 import Seo from '../components/Seo';
+import { FREE_DYNAMIC_QR_LIMIT, isProUser } from '../lib/plans';
+import { DynamicUsage, UpgradeNotice } from '../components/PlanGate';
 import {
   QrCode, Eye, TrendingUp, Activity, BarChart2, Smartphone, Monitor, Globe,
   Pause, Play, Edit2, Check, X, ExternalLink, Share2, Copy, Plus, Trash2,
@@ -134,6 +136,28 @@ function InlineEdit({ value, onSave, label = 'Destination URL' }) {
       <button onClick={() => setEditing(false)} className="btn-ghost" style={{ padding: '8px', flexShrink: 0 }}>
         <X size={13} />
       </button>
+    </div>
+  );
+}
+
+/* ======= Analytics upsell (Free plan) ======= */
+function AnalyticsUpsellModal({ qr, onClose }) {
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${qr.title} analytics`}>
+      <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-float" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-semibold">{qr.title}</h3>
+            <p className="mt-1 text-[15px] text-fg-muted">
+              <span className="font-semibold text-fg">{qr.scan_count || 0}</span> scans in total
+            </p>
+          </div>
+          <button type="button" onClick={onClose} className="btn-ghost btn-sm" aria-label="Close"><X size={16} /></button>
+        </div>
+        <UpgradeNotice className="mt-5" title="Full scan analytics are part of Pro">
+          See scans by day, device and operating system, and export them to CSV.
+        </UpgradeNotice>
+      </div>
     </div>
   );
 }
@@ -454,6 +478,13 @@ function Dashboard() {
   const [copiedId, setCopiedId] = useState(null);
   const [analyticsModal, setAnalyticsModal] = useState(null); // dynamic QR for analytics
   const [leadModal, setLeadModal] = useState(null);
+  const isPro = isProUser(user);
+  // On Free, only the 5 oldest dynamic codes stay live (enforced at scan time).
+  const overLimitIds = React.useMemo(() => {
+    if (isPro) return new Set();
+    const oldestFirst = [...dynamicQRs].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    return new Set(oldestFirst.slice(FREE_DYNAMIC_QR_LIMIT).map((q) => q.id));
+  }, [dynamicQRs, isPro]);
 
   useEffect(() => {
     if (!user) return;
@@ -570,22 +601,45 @@ function Dashboard() {
     <>
       <Seo title="Dashboard" description="Manage your dynamic QR codes, scan analytics, and social hubs." path="/dashboard" robots="noindex,nofollow" />
 
-      {analyticsModal && (
+      {analyticsModal && (isPro ? (
         <AnalyticsModal qr={analyticsModal} onClose={() => setAnalyticsModal(null)} />
-      )}
+      ) : (
+        <AnalyticsUpsellModal qr={analyticsModal} onClose={() => setAnalyticsModal(null)} />
+      ))}
       {leadModal && (
         <LeadSubmissionsModal qr={leadModal} onClose={() => setLeadModal(null)} />
       )}
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 24px 80px' }}>
         {/* Page header */}
-        <div style={{ marginBottom: '32px' }}>
-          <h1 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 4vw, 36px)', color: 'var(--text-primary)', margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-            Dashboard
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0 }}>
-            Track QR performance, manage dynamic codes, and analyze scans
-          </p>
+        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h1 className="text-display-md">Dashboard</h1>
+            <p className="mt-2 text-[15px] text-fg-muted">Manage your QR codes and track how they perform.</p>
+          </div>
+          <div className="w-full rounded-2xl border border-line bg-surface p-4 md:w-[320px]">
+            <div className="flex items-center justify-between">
+              <span className="text-[13px] text-fg-muted">Your plan</span>
+              <span className={isPro ? 'badge badge-brand' : 'badge badge-purple'}>{isPro ? 'Pro' : 'Free'}</span>
+            </div>
+            {isPro ? (
+              <p className="mt-2 text-[13px] text-fg-muted">
+                Unlimited dynamic codes and full analytics
+                {user?.plan_expires_at ? ` · until ${new Date(user.plan_expires_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}.
+              </p>
+            ) : (
+              <>
+                <DynamicUsage className="mt-3" count={dynamicQRs.length} limit={FREE_DYNAMIC_QR_LIMIT} />
+                {overLimitIds.size > 0 ? (
+                  <p className="mt-2 text-[12px] text-warning">
+                    {overLimitIds.size} newer {overLimitIds.size === 1 ? 'code is' : 'codes are'} inactive until you upgrade.
+                  </p>
+                ) : (
+                  <Link to="/pricing" className="mt-2 inline-block text-[12px] font-medium text-brand-ink hover:underline">Compare plans</Link>
+                )}
+              </>
+            )}
+          </div>
         </div>
 
         {/* Stats row */}
@@ -710,6 +764,11 @@ function Dashboard() {
                               <span style={{ fontSize: '10px', padding: '2px 8px', borderRadius: '99px', background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
                                 Paused
                               </span>
+                            )}
+                            {overLimitIds.has(qr.id) && (
+                              <Link to="/pricing" className="rounded-full border border-warning/30 bg-warning/10 px-2 py-0.5 text-[10px] font-medium text-warning" title="Free plan includes 5 live dynamic codes">
+                                Inactive on Free plan · Upgrade
+                              </Link>
                             )}
                           </div>
 

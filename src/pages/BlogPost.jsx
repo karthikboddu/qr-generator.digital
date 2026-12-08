@@ -39,7 +39,7 @@ function BlogPost() {
     <>
       <Seo
         title={post.title}
-        description={post.excerpt}
+        description={post.metaDescription || post.excerpt}
         path={`/blog/${post.slug}`}
         type="article"
         image={post.image}

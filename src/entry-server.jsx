@@ -15,7 +15,10 @@ export async function render(url) {
       <StaticRouter location={url}>
         <AppShell />
       </StaticRouter>
-    </StrictMode>
+    </StrictMode>,
+    // Inline every Suspense boundary: without this, React streams large lazy
+    // pages as a hidden block revealed by script, so no-JS crawlers see a spinner.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY }
   );
 
   let html = '';

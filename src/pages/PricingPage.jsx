@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
 import Seo from '../components/Seo';
+import { useAuth } from '../context/AuthContext';
+import { isProUser } from '../lib/plans';
 import { Container, PageHero, Section, cn } from '../components/ui';
 import CompareSection from '../components/landing/CompareSection';
 import FaqSection from '../components/landing/FaqSection';
@@ -9,6 +11,7 @@ import CtaSection from '../components/landing/CtaSection';
 
 const PLANS = [
   {
+    id: 'free',
     name: 'Starter',
     price: '$0',
     period: 'forever',
@@ -25,6 +28,7 @@ const PLANS = [
     highlighted: false,
   },
   {
+    id: 'pro',
     name: 'Pro',
     price: '$19',
     period: 'per month',
@@ -78,6 +82,8 @@ const PRICING_FAQS = [
 ];
 
 function PricingPage() {
+  const { user } = useAuth();
+  const currentPlan = user ? (isProUser(user) ? 'pro' : 'free') : null;
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -130,13 +136,20 @@ function PricingPage() {
                   <span className="text-sm text-fg-subtle">{plan.period}</span>
                 </p>
 
-                <Link
-                  to={plan.to}
-                  className={cn('mt-8 w-full', plan.highlighted ? 'btn-primary btn-lg' : 'btn-secondary btn-lg')}
-                >
-                  {plan.cta}
-                  <ArrowRight size={16} />
-                </Link>
+                {currentPlan === plan.id ? (
+                  <Link to="/dashboard" className="btn-secondary btn-lg mt-8 w-full">
+                    Your current plan
+                    <ArrowRight size={16} />
+                  </Link>
+                ) : (
+                  <Link
+                    to={plan.to}
+                    className={cn('mt-8 w-full', plan.highlighted ? 'btn-primary btn-lg' : 'btn-secondary btn-lg')}
+                  >
+                    {plan.id === 'pro' && currentPlan === 'free' ? 'Upgrade to Pro' : plan.cta}
+                    <ArrowRight size={16} />
+                  </Link>
+                )}
 
                 <ul className="mt-8 space-y-3 border-t border-line pt-8">
                   {plan.features.map((feature) => (

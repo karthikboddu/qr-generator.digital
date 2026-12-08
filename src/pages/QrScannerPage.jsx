@@ -14,6 +14,7 @@ import {
 import Seo from '../components/Seo';
 import Accordion from '../components/Accordion';
 import PrintSizeCalculator from '../components/PrintSizeCalculator';
+import { decodeQr, loadImageFile } from '../lib/qrDecoder';
 
 function parsePayloadType(raw) {
   if (!raw) return { kind: 'Text', summary: '' };
@@ -40,7 +41,7 @@ const scannerFaqs = [
   {
     question: 'Is the online QR scanner private?',
     answer:
-      'Yes. Camera frames and uploaded images are decoded locally on your device using the browser BarcodeDetector API.',
+      'Yes. Camera frames and uploaded images are decoded locally on your device and are never uploaded.',
   },
 ];
 
@@ -98,26 +99,26 @@ function QrScannerPage() {
         await videoRef.current.play();
       }
 
-      if ('BarcodeDetector' in window) {
-        const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-        const scanFrame = async () => {
-          if (!videoRef.current || !streamRef.current) return;
+      // Throttled to ~8 frames a second: decoding every frame is wasted work.
+      let lastScan = 0;
+      const scanFrame = async (now) => {
+        if (!videoRef.current || !streamRef.current) return;
+        if (now - lastScan > 120 && videoRef.current.readyState >= 2) {
+          lastScan = now;
           try {
-            const codes = await detector.detect(videoRef.current);
-            if (codes.length > 0 && codes[0].rawValue) {
-              setResult(codes[0].rawValue);
+            const text = await decodeQr(videoRef.current);
+            if (text) {
+              setResult(text);
               stopCamera();
               return;
             }
           } catch {
             // Ignore transient frame errors
           }
-          rafRef.current = requestAnimationFrame(scanFrame);
-        };
+        }
         rafRef.current = requestAnimationFrame(scanFrame);
-      } else {
-        setError('Live camera decoding requires Chrome, Edge, or Safari with BarcodeDetector support.');
-      }
+      };
+      rafRef.current = requestAnimationFrame(scanFrame);
     } catch {
       setError('Camera permission was denied or no camera was detected.');
     }
@@ -129,36 +130,18 @@ function QrScannerPage() {
     setError('');
     setResult('');
 
-    const reader = new FileReader();
-    reader.onload = async (ev) => {
-      const dataUrl = ev.target?.result;
-      if (typeof dataUrl !== 'string') return;
+    try {
+      const { img, dataUrl } = await loadImageFile(file);
       setPreviewUrl(dataUrl);
-
-      if (!('BarcodeDetector' in window)) {
-        setError('Your browser does not support native BarcodeDetector decoding. Open in Chrome or Edge to decode files.');
-        return;
+      const text = await decodeQr(img);
+      if (text) {
+        setResult(text);
+      } else {
+        setError('No readable QR code was found in that image. Try a sharper, well-lit photo or a PNG export.');
       }
-
-      try {
-        const img = new Image();
-        img.src = dataUrl;
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-        });
-        const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-        const codes = await detector.detect(img);
-        if (codes.length > 0 && codes[0].rawValue) {
-          setResult(codes[0].rawValue);
-        } else {
-          setError('No readable QR code was detected in that image.');
-        }
-      } catch {
-        setError('Could not decode this image file. Try a clear PNG or JPG export.');
-      }
-    };
-    reader.readAsDataURL(file);
+    } catch {
+      setError('Could not open this image. Try a PNG or JPG file.');
+    }
   };
 
   const handleCopy = async () => {

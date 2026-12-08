@@ -67,6 +67,7 @@ function Header() {
     );
 
   return (
+    <>
     <header
       className={cn(
         'sticky top-0 z-50 w-full transition-[background-color,border-color] duration-200',
@@ -78,7 +79,7 @@ function Header() {
       <Container className="flex h-16 items-center justify-between gap-6">
         <div className="flex items-center gap-8">
           <Logo />
-          <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main">
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main">
             {NAV.map((item) => (
               <NavLink key={item.to} to={item.to} className={navLinkClass}>
                 {item.label}
@@ -99,7 +100,7 @@ function Header() {
           </button>
 
           {user ? (
-            <div className="hidden items-center gap-1 md:flex">
+            <div className="hidden items-center gap-1 lg:flex">
               <Link to="/dashboard" className="btn-ghost btn-sm">
                 <LayoutDashboard size={15} />
                 Dashboard
@@ -115,7 +116,7 @@ function Header() {
               </button>
             </div>
           ) : (
-            <Link to="/login" className="btn-ghost btn-sm hidden md:inline-flex">
+            <Link to="/login" className="btn-ghost btn-sm hidden lg:inline-flex">
               Log in
             </Link>
           )}
@@ -127,7 +128,7 @@ function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-fg transition-colors hover:bg-subtle md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-fg transition-colors hover:bg-subtle lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -137,9 +138,13 @@ function Header() {
         </div>
       </Container>
 
-      {/* Mobile drawer */}
+    </header>
+
+      {/* Mobile drawer: rendered outside <header> on purpose. The header's
+          backdrop-filter makes it the containing block for fixed children,
+          which collapsed this panel to 0px when it lived inside. */}
       {mobileOpen && (
-        <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-canvas md:hidden animate-fadeIn">
+        <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-canvas lg:hidden animate-fadeIn">
           <Container className="flex min-h-full flex-col py-4">
             <nav aria-label="Mobile" className="flex flex-col">
               {[...NAV, ...MOBILE_EXTRA, ...(user ? [{ to: '/dashboard', label: 'Dashboard' }] : [])].map((item) => (
@@ -170,7 +175,7 @@ function Header() {
           </Container>
         </div>
       )}
-    </header>
+    </>
   );
 }
 

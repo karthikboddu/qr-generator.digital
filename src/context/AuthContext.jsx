@@ -16,11 +16,15 @@ export function AuthProvider({ children }) {
     const processSession = async (session) => {
       try {
         if (session?.user) {
-          const { data: profile } = await supabase
+          let { data: profile, error: profileError } = await supabase
             .from('profiles')
-            .select('name')
+            .select('name, plan, plan_expires_at')
             .eq('id', session.user.id)
             .single();
+          // Before the plans migration runs, the plan columns don't exist yet.
+          if (profileError && !profile) {
+            ({ data: profile } = await supabase.from('profiles').select('name').eq('id', session.user.id).single());
+          }
           setUser({ ...session.user, ...profile });
         } else {
           setUser(null);
@@ -80,6 +84,19 @@ export function AuthProvider({ children }) {
     if (error) throw error;
   };
 
+  // Sends a reset link that returns to /reset-password with a recovery session.
+  const resetPassword = async (email) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (error) throw error;
+  };
+
+  const updatePassword = async (password) => {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+  };
+
   const logout = async () => {
     await supabase.auth.signOut();
     setUser(null);
@@ -90,6 +107,8 @@ export function AuthProvider({ children }) {
     login,
     register,
     loginWithGoogle,
+    resetPassword,
+    updatePassword,
     logout,
     loading,
   };

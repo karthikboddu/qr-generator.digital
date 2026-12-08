@@ -1,13 +1,15 @@
 import { contentTypes } from './contentTypes';
 import { templates } from './templates';
 import { blogPosts } from './blogPosts';
+import { GENERATOR_ALIASES } from './generatorAliases';
 
 /**
  * Single source of truth for every public, indexable URL.
  * Used at build time to pre-render pages and to write dist/sitemap.xml,
  * so a new blog post or generator type is picked up automatically.
  */
-const SITE_UPDATED = '2026-12-07';
+const SITE_UPDATED = '2026-12-08';
+
 
 const STATIC_ROUTES = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
@@ -30,7 +32,9 @@ const STATIC_ROUTES = [
 ];
 
 export function getPublicRoutes() {
-  const generatorSlugs = [...new Set([...templates.map((t) => t.slug), ...contentTypes.map((c) => c.id)])];
+  const generatorSlugs = [...new Set([...templates.map((t) => t.slug), ...contentTypes.map((c) => c.id)])].filter(
+    (slug) => !GENERATOR_ALIASES[slug]
+  );
   return [
     ...STATIC_ROUTES.map((r) => ({ changefreq: 'monthly', lastmod: SITE_UPDATED, ...r })),
     ...generatorSlugs.map((slug) => ({ path: `/generator/${slug}`, priority: 0.8, changefreq: 'monthly', lastmod: SITE_UPDATED })),

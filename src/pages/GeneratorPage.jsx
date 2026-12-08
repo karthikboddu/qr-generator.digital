@@ -1,13 +1,19 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import Generator from './Generator';
 import { contentTypes } from '../data/contentTypes';
 import { templates } from '../data/templates';
 import NotFound from './NotFound';
 import Seo from '../components/Seo';
+import { GENERATOR_ALIASES } from '../data/generatorAliases';
 
 function GeneratorPage() {
   const { slug } = useParams();
+
+  // Duplicate URLs point at the one canonical page for that type.
+  if (GENERATOR_ALIASES[slug]) {
+    return <Navigate to={`/generator/${GENERATOR_ALIASES[slug]}`} replace />;
+  }
 
   // 1. Check if it's a template slug
   const currentTemplate = templates.find(t => t.slug === slug);

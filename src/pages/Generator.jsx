@@ -8,8 +8,6 @@ import ContentInput from '../components/ContentInput';
 import CustomizeDesign from '../components/CustomizeDesign';
 import InfoSection from '../components/InfoSection';
 import QrCodePreview from '../components/QrCodePreview';
-import DynamicQRCreator from '../components/DynamicQRCreator';
-import SocialHubBuilder from '../components/SocialHubBuilder';
 import HeroSection from '../components/landing/HeroSection';
 import FeaturesSection from '../components/landing/FeaturesSection';
 import HowItWorksSection from '../components/landing/HowItWorksSection';
@@ -23,6 +21,9 @@ import FaqSection from '../components/landing/FaqSection';
 import { Container } from '../components/ui';
 
 const AIPromptBox = lazy(() => import('../components/AIPromptBox'));
+// Only shown for the Dynamic QR and Social Hub types, so loaded on demand.
+const DynamicQRCreator = lazy(() => import('../components/DynamicQRCreator'));
+const SocialHubBuilder = lazy(() => import('../components/SocialHubBuilder'));
 import Seo from '../components/Seo';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../context/AuthContext';
@@ -52,6 +53,9 @@ function getInitialTab(initialContentType) {
   if (!initialContentType || initialContentType === 'url') return 'url';
   return ROUTE_TO_TAB[initialContentType] || initialContentType.replace(/-qr-generator$/, '');
 }
+
+const escapeWifi = (value = '') => value.replace(/([\\;,:"])/g, '\\$1');
+const escapeVcard = (value = '') => value.replace(/([\\;,])/g, '\\$1');
 
 function Generator({ initialContentType = 'url', disableSeo = false }) {
   const startingTab = getInitialTab(initialContentType);
@@ -168,10 +172,12 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
       }
       case 'wifi':
         if (!wifiSsid) return '';
-        return `WIFI:T:${wifiEncryption};S:${wifiSsid};P:${wifiPassword};;`;
+        // The Wi-Fi QR format requires \ ; , : and " to be backslash-escaped,
+        // otherwise a name like "Cafe;Guest" is read as "Cafe".
+        return `WIFI:T:${wifiEncryption};S:${escapeWifi(wifiSsid)};P:${escapeWifi(wifiPassword)};;`;
       case 'vcard':
         if (!vcardName && !vcardPhone && !vcardEmail) return '';
-        return `BEGIN:VCARD\nVERSION:3.0\nFN:${vcardName}\nTEL:${vcardPhone}\nEMAIL:${vcardEmail}\nEND:VCARD`;
+        return `BEGIN:VCARD\nVERSION:3.0\nFN:${escapeVcard(vcardName)}\nTEL:${vcardPhone}\nEMAIL:${vcardEmail}\nEND:VCARD`;
       case 'map':
         if (!mapLat || !mapLon) return '';
         return `geo:${mapLat},${mapLon}`;
@@ -558,9 +564,13 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
 
                 <StudioStep index={2} title={`${currentQrType.name} details`} id="studio-content">
                   {activeTab === 'dynamic' ? (
-                    <DynamicQRCreator customization={customization} onQrValueChange={setFeatureQrValue} />
+                    <Suspense fallback={<div className="py-10 text-center text-sm text-fg-subtle">Loading…</div>}>
+                      <DynamicQRCreator customization={customization} onQrValueChange={setFeatureQrValue} />
+                    </Suspense>
                   ) : activeTab === 'social-hub' ? (
-                    <SocialHubBuilder onQrValueChange={setFeatureQrValue} />
+                    <Suspense fallback={<div className="py-10 text-center text-sm text-fg-subtle">Loading…</div>}>
+                      <SocialHubBuilder onQrValueChange={setFeatureQrValue} />
+                    </Suspense>
                   ) : (
                     <ContentInput
                       contentType={contentType}

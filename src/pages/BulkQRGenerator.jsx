@@ -3,6 +3,9 @@ import QRCode from 'qrcode';
 import JSZip from 'jszip';
 import { AlertCircle, Check, Download, FileText, Upload } from 'lucide-react';
 import Seo from '../components/Seo';
+import { useAuth } from '../context/AuthContext';
+import { isProUser } from '../lib/plans';
+import { UpgradeNotice } from '../components/PlanGate';
 
 const sampleCsv = `name,url
 Cafe menu,https://example.com/menu
@@ -59,6 +62,8 @@ function parseCsv(csvText) {
 }
 
 function BulkQRGenerator() {
+  const { user } = useAuth();
+  const isPro = isProUser(user);
   const [csvText, setCsvText] = useState(sampleCsv);
   const [foreground, setForeground] = useState('#09090B');
   const [background, setBackground] = useState('#FFFFFF');
@@ -76,6 +81,7 @@ function BulkQRGenerator() {
   };
 
   const downloadZip = async () => {
+    if (!isPro) return;
     if (rows.length === 0) {
       setMessage('Add at least one CSV row with a name and URL.');
       return;
@@ -213,6 +219,13 @@ function BulkQRGenerator() {
               </div>
 
               <div className="space-y-3">
+                {!isPro ? (
+                  <UpgradeNotice title={user ? 'Bulk export is part of Pro' : 'Bulk export is a Pro feature'}>
+                    {user
+                      ? 'You can preview your rows here. Upgrade to Pro to download them all as one ZIP.'
+                      : 'Sign in with a Pro account to download every row as one ZIP. You can preview your rows here first.'}
+                  </UpgradeNotice>
+                ) : (
                 <button
                   type="button"
                   onClick={downloadZip}
@@ -222,6 +235,7 @@ function BulkQRGenerator() {
                   <Download size={16} />
                   {generating ? 'Generating ZIP...' : `Download ${rows.length} QR Codes`}
                 </button>
+                )}
 
                 {message && (
                   <div

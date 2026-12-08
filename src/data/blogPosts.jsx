@@ -133,6 +133,7 @@ export const blogPosts = [
     dateIso: '2025-07-26',
     image: 'https://images.unsplash.com/photo-1634402735134-3956933f4219?q=80&w=2070',
     excerpt: 'QR codes are a powerful tool for connecting the physical and digital worlds. Learn how to leverage them to boost engagement, drive traffic, and enhance your marketing efforts.',
+    metaDescription: 'How businesses use QR codes to drive traffic, collect reviews and boost engagement, with practical ideas you can put on print today.',
     content: `
       <p>QR codes, or "Quick Response" codes, have become an indispensable tool for modern businesses. Their ability to bridge the gap between physical and digital marketing makes them incredibly versatile. Here’s a deep dive into how you can effectively use QR codes for your business.</p>
 
@@ -160,6 +161,7 @@ export const blogPosts = [
     dateIso: '2025-07-22',
     image: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=2078',
     excerpt: 'Looking for the best free QR code generator? We review the top 5 options available online and show you why our tool stands out for its speed, customization, and user-friendly interface.',
+    metaDescription: 'We compare five free QR code generators on customization, export formats, watermarks and dynamic codes, so you can pick the right one.',
     content: `
       <p>With so many QR code generators available, it can be tough to choose the right one. A great free tool should be fast, reliable, and offer customization options without hidden costs. Here, we break down the top 5 free QR code generators and explain what makes our platform a leading choice.</p>
 
@@ -190,6 +192,7 @@ export const blogPosts = [
     dateIso: '2025-07-18',
     image: 'https://images.unsplash.com/photo-1627843563095-2df9782789c9?q=80&w=2070',
     excerpt: 'Accepting digital payments is essential for any modern business. This step-by-step guide shows you how to create a custom UPI QR code for your shop using our free generator.',
+    metaDescription: 'Create a free UPI QR code for your shop in minutes. A step-by-step guide to accepting payments from Google Pay, PhonePe, Paytm and BHIM.',
     content: `
       <p>Unified Payments Interface (UPI) has revolutionized digital payments in India. Providing a UPI QR code is one of the easiest ways for customers to pay you. Here’s how you can create one for your shop in just a few simple steps using our free online tool.</p>
 
@@ -226,6 +229,7 @@ export const blogPosts = [
     dateIso: '2026-04-23',
     image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070',
     excerpt: 'QR menus are more than just a contactless alternative. Discover how modern restaurants are using dynamic QR codes to increase order values, update menus instantly, and collect customer feedback.',
+    metaDescription: 'How restaurants use QR menus to update dishes and prices instantly, raise order values and collect feedback, plus tips on table placement.',
     content: `
       <p>The restaurant industry has undergone a massive digital transformation, and at the center of it is the <strong>QR code menu</strong>. Initially adopted as a touchless safety measure, QR menus have evolved into powerful tools that drive sales, reduce printing costs, and improve the overall dining experience.</p>
 
@@ -250,6 +254,7 @@ export const blogPosts = [
     dateIso: '2026-04-20',
     image: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=2029',
     excerpt: 'Want to brand your QR codes but afraid they won\'t scan? Learn the scientific rules of QR contrast, which colors work best, and which combinations to avoid at all costs.',
+    metaDescription: 'Which QR code colors scan reliably? The contrast rules to follow, the color pairs that work, and the combinations to avoid.',
     content: `
       <p>Gone are the days when QR codes had to be strictly black and white. Today, brands want their QR codes to match their visual identity. However, changing the colors of a QR code introduces a major risk: <strong>unscannability</strong>. If the smartphone camera can't distinguish the code from the background, the campaign fails. Here is the ultimate guide to choosing the best QR code colors.</p>
 
@@ -310,6 +315,7 @@ export const blogPosts = [
     dateIso: '2026-04-10',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070',
     excerpt: 'Stop guessing if your marketing is working. Learn the difference between static and dynamic QR codes, and how to track scans, locations, and user devices in real-time.',
+    metaDescription: 'Static vs dynamic QR codes explained, and how to track scans, devices and dates to measure what your printed campaigns deliver.',
     content: `
       <p>Printing a QR code on a billboard, direct mailer, or product packaging is only half the battle. If you aren't tracking how many people scan it, you have no idea if your marketing campaign is actually yielding a return on investment (ROI). Here is the complete guide to <strong>QR code tracking and analytics</strong>.</p>
 
