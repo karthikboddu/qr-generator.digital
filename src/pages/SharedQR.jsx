@@ -18,34 +18,18 @@ function SharedQR() {
       }
 
       try {
-        // Fetch QR data by ID or Short ID
-        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(qrId);
-        
-        let query = supabase
-          .from('qr_codes')
-          .select('*, scans:qr_scans(count)');
-
-        if (isUuid) {
-          query = query.or(`id.eq.${qrId},short_id.eq.${qrId}`);
-        } else {
-          query = query.eq('short_id', qrId);
-        }
-
-        const { data, error } = await query.single();
-
+        // One code by its share id; the server records the scan and returns the count.
+        const { data, error } = await supabase.rpc('open_shared_qr', { p_share_id: qrId });
         if (error || !data) throw error || new Error('QR code not found');
-        
-        // Track the scan asynchronously
-        await supabase.from('qr_scans').insert({ qr_code_id: data.id });
 
         const formattedData = {
           id: data.id,
           type: data.content_type,
           content: data.content_data,
           qrImage: data.image_url,
-          scans: (data.scans[0]?.count || 0) + 1, // Add 1 for the current scan
+          scans: data.scans || 1,
           createdAt: data.created_at,
-          customization: data.customization_options,
+          customization: data.customization_options || {},
         };
 
         setQrData(formattedData);

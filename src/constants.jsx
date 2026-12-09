@@ -1,4 +1,4 @@
-import { Wifi, User, Link, Type, Mail, Phone,Landmark, MessageSquare, MessageCircle, Facebook, Twitter, Instagram, Youtube, MapPin, File as FileIcon, IndianRupee, Calendar, Bitcoin, Zap, Globe, Utensils, Star, FileUser } from 'lucide-react';
+import { Wifi, User, Link, Type, Mail, Phone,Landmark, MessageSquare, MessageCircle, Facebook, Twitter, Instagram, Youtube, MapPin, File as FileIcon, IndianRupee, Calendar, Bitcoin, Zap, Globe, Utensils, Star, FileUser, Smartphone } from 'lucide-react';
 
 export const QR_TYPES = [
   { id: 'url', name: 'URL', placeholder: 'https://example.com', icon: <Link className="w-4 h-4" /> },
@@ -18,7 +18,8 @@ export const QR_TYPES = [
   { id: 'twitter', name: 'Twitter', placeholder: 'https://twitter.com/username', icon: <Twitter className="w-4 h-4" /> },
   { id: 'instagram', name: 'Instagram', placeholder: 'https://instagram.com/username', icon: <Instagram className="w-4 h-4" /> },
   { id: 'youtube', name: 'YouTube', placeholder: 'https://youtube.com/channel/ID', icon: <Youtube className="w-4 h-4" /> },
-  { id: 'file', name: 'File URL', placeholder: 'https://example.com/document.pdf', icon: <FileIcon className="w-4 h-4" /> },
+  { id: 'file', name: 'PDF', placeholder: 'https://example.com/document.pdf', icon: <FileIcon className="w-4 h-4" /> },
+  { id: 'app-store', name: 'App download', placeholder: 'https://apps.apple.com/app/id123456789', icon: <Smartphone className="w-4 h-4" /> },
   { id: 'dynamic', name: 'Dynamic QR', placeholder: 'https://example.com', icon: <Zap className="w-4 h-4" /> },
   { id: 'social-hub', name: 'Social Hub', placeholder: 'My Social Page', icon: <Globe className="w-4 h-4" /> },
   { id: 'menu', name: 'PDF Menu', placeholder: 'Upload or paste your menu URL', icon: <Utensils className="w-4 h-4" /> },

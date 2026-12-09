@@ -139,6 +139,167 @@ export const GENERATOR_GUIDES = {
     ],
   },
 
+  youtube: {
+    title: 'How to create a YouTube QR code',
+    intro: [
+      'A YouTube QR code opens a channel, a video or a playlist in the YouTube app when someone scans it. It is the easiest way to move people from a poster, a product box or a slide to your videos.',
+      'The code stores a normal YouTube link, so it keeps working as long as the video or channel is public or unlisted.',
+    ],
+    steps: [
+      'Open the video, channel or playlist on YouTube and tap Share, then Copy link.',
+      'Choose YouTube as the QR type and paste the link.',
+      'To start a video at a certain moment, add ?t=90 (seconds) to the end of a youtu.be link.',
+      'Scan the code with your phone to check it opens the right video, then download it.',
+    ],
+    useCases: [
+      'Product packaging that links to a setup or recipe video',
+      'Posters and flyers for a new channel or trailer',
+      'Classroom handouts and slides that link to a lesson',
+      'Restaurant tables that link to a behind-the-scenes video',
+    ],
+    tips: [
+      'Use the short youtu.be link from the Share button. A shorter link makes a simpler code that scans faster.',
+      'For a channel, link to your @handle (youtube.com/@yourname), which is easier to read than a channel ID.',
+      'To ask for subscribers, add ?sub_confirmation=1 to your channel link. YouTube then opens the subscribe prompt.',
+      'Say what people will see next to the code, for example “Watch the 2-minute setup video”.',
+    ],
+    mistakes: [
+      'Linking to a private video. Only public and unlisted videos open for other people.',
+      'Copying the link from a search results page instead of the Share button, which adds tracking text.',
+      'Printing a code for a video you might replace. Use a dynamic QR code if the video could change.',
+    ],
+    faqs: [
+      {
+        question: 'Does the QR code open the YouTube app?',
+        answer: 'Yes. On phones with the YouTube app installed, the link opens in the app. Otherwise it opens in the browser.',
+      },
+      {
+        question: 'Can I change the video after printing?',
+        answer: 'Not with a static code, because the link is stored in the code itself. A dynamic QR code lets you change the video at any time without reprinting.',
+      },
+    ],
+  },
+
+  event: {
+    title: 'How to create an event QR code',
+    intro: [
+      'An event QR code holds the event name, date, time and place. When someone scans it, their phone offers to add the event to their calendar, so nobody has to type the details or forget the time.',
+      'Everything is stored in the code itself, so it works without an internet connection and without a website.',
+    ],
+    steps: [
+      'Choose Event as the QR type.',
+      'Enter the event title, then the start and end date and time.',
+      'Add the location, and a short description such as the dress code or what to bring.',
+      'Scan it and add the event to your own calendar to check the date and time, then print.',
+    ],
+    useCases: [
+      'Posters for workshops, meetups and concerts',
+      'Wedding and party invitations',
+      'School and college notice boards',
+      'Webinar and conference promotions',
+    ],
+    tips: [
+      'Keep the description short. Every extra word makes the code denser and harder to scan.',
+      'Put the date in text next to the code too, so people can read it at a glance.',
+      'For a ticket or sign-up page, use a URL QR code to that page instead and mention the date in the design.',
+    ],
+    mistakes: [
+      'Setting the end time before the start time, which some calendars reject.',
+      'Writing a long programme in the description instead of linking to a page.',
+      'Not testing on both iPhone and Android before printing invitations.',
+    ],
+    faqs: [
+      {
+        question: 'Which phones can add the event straight to the calendar?',
+        answer: 'iPhones recognise event codes in the Camera app. Most Android phones do so through Google Lens or the camera’s QR scanner, depending on the model.',
+      },
+      {
+        question: 'Can I change the event details after printing?',
+        answer: 'No. The details are stored in the code. If the plans may change, use a dynamic QR code that links to an event page you can edit.',
+      },
+    ],
+  },
+
+  file: {
+    title: 'How to create a PDF QR code',
+    intro: [
+      'A PDF QR code opens a document, such as a brochure, a price list, a manual or a certificate, when someone scans it. The code stores a link to the file, so people get the full document on their phone in one scan.',
+      'You can upload a PDF here (up to 5 MB) or paste a link to a file you already host.',
+    ],
+    steps: [
+      'Choose PDF as the QR type.',
+      'Upload your PDF, or paste a link from your website, Google Drive or Dropbox.',
+      'If you use Google Drive or Dropbox, set sharing to “Anyone with the link can view”.',
+      'Scan the code on a phone with mobile data (not your office Wi-Fi) to check the file opens for everyone.',
+    ],
+    useCases: [
+      'Product manuals and warranty cards',
+      'Brochures and price lists at trade shows',
+      'Property details on estate agent boards',
+      'Course notes and handouts in classrooms',
+    ],
+    tips: [
+      'Compress large PDFs before uploading. Smaller files open faster on mobile data.',
+      'Use a clear file name, because some phones show it when the file opens.',
+      'Put a short label by the code, for example “Scan for the full price list (PDF)”.',
+    ],
+    mistakes: [
+      'Linking to a file that only you can open, such as a private Drive file.',
+      'Printing a code for a document you update every month. Use a dynamic QR code so you can swap the file.',
+      'Using a PDF for something people need to read quickly on a phone, where a web page is easier.',
+    ],
+    faqs: [
+      {
+        question: 'Does the person scanning need an app to open the PDF?',
+        answer: 'No. Phones open PDFs in the browser or their built-in viewer.',
+      },
+      {
+        question: 'Can I replace the PDF after printing the code?',
+        answer: 'With a static code, only if you replace the file at the same link. A dynamic QR code lets you point the printed code at a new file at any time.',
+      },
+    ],
+  },
+
+  'app-store': {
+    title: 'How to create an app download QR code',
+    intro: [
+      'An app download QR code takes people straight to your app’s page in the Apple App Store or Google Play, where they can install it with one tap.',
+      'It is the quickest way to turn a poster, a receipt or a shop window into app installs.',
+    ],
+    steps: [
+      'Open your app’s listing and copy its link. App Store links look like apps.apple.com/app/id…; Google Play links look like play.google.com/store/apps/details?id=….',
+      'Choose App download as the QR type and paste the link.',
+      'If your app is on both stores, link to a page on your website that shows both store badges, or print two labelled codes.',
+      'Scan the code on an iPhone and an Android phone to check what each person sees.',
+    ],
+    useCases: [
+      'Shop counters and receipts for loyalty apps',
+      'Restaurant tables for ordering apps',
+      'Product boxes for companion apps',
+      'Event signage for event apps',
+    ],
+    tips: [
+      'Write the benefit next to the code, for example “Get 10% off your first order in the app”.',
+      'Use the official “Download on the App Store” and “Get it on Google Play” badges next to the code, following each store’s badge guidelines.',
+      'Remove tracking text from copied links so the code stays simple.',
+    ],
+    mistakes: [
+      'Sending iPhone users to a Google Play link, or Android users to an App Store link, without saying which store the code is for.',
+      'Linking to a store search page instead of your app’s own page.',
+      'Printing the code before your app listing is live.',
+    ],
+    faqs: [
+      {
+        question: 'Can one QR code send iPhone users to the App Store and Android users to Google Play?',
+        answer: 'A single static code holds one link. Link it to a page on your site that shows both store badges, or print one code for each store.',
+      },
+      {
+        question: 'Do people need a QR scanner app?',
+        answer: 'No. The built-in camera on recent iPhones and Android phones reads QR codes.',
+      },
+    ],
+  },
+
   menu: {
     title: 'How to create a QR code for your restaurant menu',
     intro: [

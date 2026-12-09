@@ -67,7 +67,7 @@ const templateCards = [
   { icon: Heart, label: 'Wedding RSVP QR', to: '/wedding-rsvp-qr-code-generator', color: '#f472b6' },
   { icon: Instagram, label: 'Instagram QR', to: '/generator/instagram-qr-code-generator', color: '#f472b6' },
   { icon: Wifi, label: 'WiFi QR', to: '/generator/wifi-qr-code-generator', color: '#22d3ee' },
-  { icon: CreditCard, label: 'UPI QR', to: '/generator/upi-qr-generator', color: '#34d399' },
+  { icon: CreditCard, label: 'UPI QR', to: '/generator/upi-qr-code-generator', color: '#34d399' },
   { icon: Utensils, label: 'Restaurant menu', to: '/generator/menu-qr-code-generator', color: '#fb923c' },
   { icon: Star, label: 'Google review', to: '/generator/google-review-qr-code-generator', color: '#facc15' },
   { icon: FileText, label: 'Resume QR', to: '/generator/resume-qr-code-generator', color: '#a78bfa' },

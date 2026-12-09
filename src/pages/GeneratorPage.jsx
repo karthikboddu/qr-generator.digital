@@ -74,8 +74,8 @@ function GeneratorPage() {
     return (
       <>
         <Seo 
-          title={currentContentType.label + ' QR Code Generator'}
-          description={currentContentType.description}
+          title={currentContentType.seoTitle || currentContentType.label + ' QR Code Generator'}
+          description={currentContentType.seoDescription || currentContentType.description}
           path={`/generator/${currentContentType.id}`}
           jsonLd={[
             {

@@ -1,9 +1,10 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
 import Seo from '../components/Seo';
 import { useAuth } from '../context/AuthContext';
-import { isProUser } from '../lib/plans';
+import { isProUser, PRO_PRICING } from '../lib/plans';
+import { startProCheckout } from '../lib/razorpay';
 import { Container, PageHero, Section, cn } from '../components/ui';
 import CompareSection from '../components/landing/CompareSection';
 import FaqSection from '../components/landing/FaqSection';
@@ -13,7 +14,7 @@ const PLANS = [
   {
     id: 'free',
     name: 'Starter',
-    price: '$0',
+    price: '₹0',
     period: 'forever',
     description: 'For individuals, creators and small print runs.',
     features: [
@@ -30,8 +31,8 @@ const PLANS = [
   {
     id: 'pro',
     name: 'Pro',
-    price: '$19',
-    period: 'per month',
+    price: PRO_PRICING.monthly.label,
+    period: PRO_PRICING.monthly.period,
     description: 'For growing teams, agencies and marketing campaigns.',
     features: [
       'Everything in Starter',
@@ -41,8 +42,8 @@ const PLANS = [
       'Bulk CSV generation',
       'Lead capture and password-protected QR codes',
     ],
-    cta: 'Talk to us about Pro',
-    to: '/contact',
+    cta: 'Upgrade to Pro',
+    to: '/pricing',
     highlighted: true,
   },
 ];
@@ -69,7 +70,11 @@ const PRICING_FAQS = [
   },
   {
     question: 'How do I upgrade to Pro?',
-    answer: 'Send us a message from the contact page and we will set up Pro on your account.',
+    answer: 'Sign in, choose monthly or yearly on this page and pay with UPI, card, net banking or a wallet through Razorpay. Pro turns on as soon as the payment goes through.',
+  },
+  {
+    question: 'Does Pro renew automatically?',
+    answer: 'No. You pay for one month or one year at a time, and we never charge you again without asking. When Pro ends, your account moves to the Free plan and nothing is deleted.',
   },
   {
     question: 'Can I use the QR codes commercially?',
@@ -82,8 +87,36 @@ const PRICING_FAQS = [
 ];
 
 function PricingPage() {
-  const { user } = useAuth();
+  const { user, refreshProfile } = useAuth();
+  const navigate = useNavigate();
   const currentPlan = user ? (isProUser(user) ? 'pro' : 'free') : null;
+  const [period, setPeriod] = useState('monthly');
+  const [paying, setPaying] = useState(false);
+  const [payMessage, setPayMessage] = useState(null); // { kind: 'success' | 'error', text }
+  const proPrice = PRO_PRICING[period];
+
+  const handleUpgrade = async () => {
+    setPayMessage(null);
+    if (!user) {
+      navigate('/login', { state: { from: '/pricing' } });
+      return;
+    }
+    setPaying(true);
+    try {
+      const result = await startProCheckout({ period, user });
+      if (result) {
+        await refreshProfile();
+        const until = result.plan_expires_at
+          ? ` until ${new Date(result.plan_expires_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`
+          : '';
+        setPayMessage({ kind: 'success', text: `Payment received. You're on Pro${until}.` });
+      }
+    } catch (err) {
+      setPayMessage({ kind: 'error', text: err.message });
+    } finally {
+      setPaying(false);
+    }
+  };
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -93,8 +126,8 @@ function PricingPage() {
     offers: PLANS.map((plan) => ({
       '@type': 'Offer',
       name: plan.name,
-      price: plan.price.replace('$', ''),
-      priceCurrency: 'USD',
+      price: plan.id === 'pro' ? String(PRO_PRICING.monthly.amount / 100) : '0',
+      priceCurrency: 'INR',
       url: 'https://qr-generator.cloud/pricing',
     })),
   };
@@ -103,7 +136,7 @@ function PricingPage() {
     <>
       <Seo
         title="Pricing — Free QR Codes, Pro for Teams | QR Gen"
-        description="Static QR codes are free forever. Pro adds unlimited dynamic QR codes, full scan analytics and bulk generation for $19 per month."
+        description="Static QR codes are free forever. Pro adds unlimited dynamic QR codes, full scan analytics and bulk generation from ₹499 a month, paid with UPI or card."
         path="/pricing"
         jsonLd={productJsonLd}
       />
@@ -131,12 +164,51 @@ function PricingPage() {
                 </div>
                 <p className="mt-2 text-[15px] text-fg-muted">{plan.description}</p>
 
-                <p className="mt-8 flex items-baseline gap-2">
-                  <span className="text-5xl font-semibold tracking-[-0.04em]">{plan.price}</span>
-                  <span className="text-sm text-fg-subtle">{plan.period}</span>
-                </p>
+                {plan.id === 'pro' && (
+                  <div className="mt-6 inline-flex rounded-lg border border-line bg-subtle p-0.5 text-[13px]" role="group" aria-label="Billing period">
+                    {['monthly', 'yearly'].map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setPeriod(p)}
+                        aria-pressed={period === p}
+                        className={cn('rounded-md px-3 py-1 font-medium transition-colors', period === p ? 'bg-surface text-fg shadow-xs' : 'text-fg-muted hover:text-fg')}
+                      >
+                        {p === 'monthly' ? 'Monthly' : 'Yearly · 2 months free'}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-                {currentPlan === plan.id ? (
+                <p className={cn('flex items-baseline gap-2', plan.id === 'pro' ? 'mt-4' : 'mt-8')}>
+                  <span className="text-5xl font-semibold tracking-[-0.04em]">{plan.id === 'pro' ? proPrice.label : plan.price}</span>
+                  <span className="text-sm text-fg-subtle">{plan.id === 'pro' ? proPrice.period : plan.period}</span>
+                </p>
+                {plan.id === 'pro' && <p className="mt-1 text-[13px] text-fg-subtle">{proPrice.note}</p>}
+
+                {plan.id === 'pro' ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleUpgrade}
+                      disabled={paying}
+                      className={cn('mt-8 w-full', currentPlan === 'pro' ? 'btn-secondary btn-lg' : 'btn-primary btn-lg')}
+                    >
+                      {paying ? 'Opening payment…' : currentPlan === 'pro' ? `Extend Pro by a ${period === 'yearly' ? 'year' : 'month'}` : 'Upgrade to Pro'}
+                      {!paying && <ArrowRight size={16} />}
+                    </button>
+                    {currentPlan === 'pro' && <p className="mt-2 text-center text-[13px] text-fg-muted">You're on Pro.</p>}
+                    {payMessage && (
+                      <p
+                        role={payMessage.kind === 'error' ? 'alert' : 'status'}
+                        className={cn('mt-3 rounded-lg border px-3 py-2 text-[13px]', payMessage.kind === 'error' ? 'border-danger/30 bg-danger/10 text-danger' : 'border-success/30 bg-success/10 text-success')}
+                      >
+                        {payMessage.text}
+                      </p>
+                    )}
+                    <p className="mt-3 text-center text-[12px] text-fg-subtle">Secure payment by Razorpay · UPI, cards, net banking, wallets</p>
+                  </>
+                ) : currentPlan === plan.id ? (
                   <Link to="/dashboard" className="btn-secondary btn-lg mt-8 w-full">
                     Your current plan
                     <ArrowRight size={16} />
@@ -146,7 +218,7 @@ function PricingPage() {
                     to={plan.to}
                     className={cn('mt-8 w-full', plan.highlighted ? 'btn-primary btn-lg' : 'btn-secondary btn-lg')}
                   >
-                    {plan.id === 'pro' && currentPlan === 'free' ? 'Upgrade to Pro' : plan.cta}
+                    {plan.cta}
                     <ArrowRight size={16} />
                   </Link>
                 )}

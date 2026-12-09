@@ -5,6 +5,11 @@
 /generator/wifi-qr-generator       /generator/wifi-qr-code-generator       301!
 /generator/whatsapp-qr-generator   /generator/whatsapp-qr-code-generator   301!
 /generator/instagram-qr-generator  /generator/instagram-qr-code-generator  301!
+/generator/upi-qr-generator        /generator/upi-qr-code-generator        301!
+/generator/vcard-qr-generator      /generator/vcard-qr-code-generator      301!
+/generator/youtube-qr-generator    /generator/youtube-qr-code-generator    301!
+/generator/event-qr-generator      /generator/event-qr-code-generator      301!
+/generator/file-qr-generator       /generator/pdf-qr-code-generator        301!
 
 /r/*            /spa.html   200
 /hub/*          /spa.html   200

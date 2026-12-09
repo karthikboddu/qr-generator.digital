@@ -38,6 +38,15 @@ const ROUTE_TO_TAB = {
   'menu-qr-code-generator': 'menu',
   'google-review-qr-code-generator': 'google-review',
   'resume-qr-code-generator': 'resume',
+  'upi-qr-code-generator': 'upi',
+  'vcard-qr-code-generator': 'vcard',
+  'youtube-qr-code-generator': 'youtube',
+  'event-qr-code-generator': 'event',
+  'pdf-qr-code-generator': 'file',
+  'app-store-qr-code-generator': 'app-store',
+  'wifi-qr-code-generator': 'wifi',
+  'whatsapp-qr-code-generator': 'whatsapp',
+  'instagram-qr-code-generator': 'instagram',
 };
 
 const TAB_TO_ROUTE = {
@@ -47,6 +56,15 @@ const TAB_TO_ROUTE = {
   menu: 'menu-qr-code-generator',
   'google-review': 'google-review-qr-code-generator',
   resume: 'resume-qr-code-generator',
+  upi: 'upi-qr-code-generator',
+  vcard: 'vcard-qr-code-generator',
+  youtube: 'youtube-qr-code-generator',
+  event: 'event-qr-code-generator',
+  file: 'pdf-qr-code-generator',
+  'app-store': 'app-store-qr-code-generator',
+  wifi: 'wifi-qr-code-generator',
+  whatsapp: 'whatsapp-qr-code-generator',
+  instagram: 'instagram-qr-code-generator',
 };
 
 function getInitialTab(initialContentType) {
@@ -150,6 +168,7 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
       case 'twitter':
       case 'instagram':
       case 'youtube':
+      case 'app-store':
       case 'file':
       case 'menu':
       case 'google-review':
@@ -373,7 +392,7 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
   const restoreRecent = (item) => {
     setActiveTab(item.tab);
     setContentType(item.tab);
-    if (['url', 'text', 'file', 'menu', 'google-review', 'resume', 'facebook', 'twitter', 'instagram', 'youtube'].includes(item.tab)) {
+    if (['url', 'text', 'file', 'menu', 'google-review', 'resume', 'facebook', 'twitter', 'instagram', 'youtube', 'app-store'].includes(item.tab)) {
       setText(item.value);
     } else if (item.tab === 'email') {
       setText(item.value.replace(/^mailto:/i, ''));

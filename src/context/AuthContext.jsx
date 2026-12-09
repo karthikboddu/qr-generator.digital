@@ -55,6 +55,18 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  /** Re-read the profile (e.g. after a payment) without signing in again. */
+  const refreshProfile = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) return;
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('name, plan, plan_expires_at')
+      .eq('id', session.user.id)
+      .single();
+    if (profile) setUser((prev) => (prev ? { ...prev, ...profile } : prev));
+  };
+
   const login = async (email, password) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
@@ -110,6 +122,7 @@ export function AuthProvider({ children }) {
     resetPassword,
     updatePassword,
     logout,
+    refreshProfile,
     loading,
   };
 

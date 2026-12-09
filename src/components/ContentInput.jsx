@@ -432,7 +432,7 @@ function ContentInput({
         );
       case 'file':
       case 'menu':
-        return <FileHostingInput value={text} onChange={setText} label={activeTab === 'menu' ? 'Upload Restaurant Menu (PDF)' : 'Upload File to Link'} />;
+        return <FileHostingInput value={text} onChange={setText} label={activeTab === 'menu' ? 'Upload Restaurant Menu (PDF)' : 'Upload a PDF or file'} />;
       default:
         if (activeTab === 'url') {
           return <UrlWithUtmInput value={text} onChange={setText} placeholder={placeholder} />;

@@ -8,6 +8,15 @@ import { useAuth } from '../context/AuthContext';
  */
 export const FREE_DYNAMIC_QR_LIMIT = 5;
 
+/**
+ * Pro prices shown on the site. Amounts are in paise and must match PRICES in
+ * supabase/functions/_shared/razorpay.ts, which is what customers are charged.
+ */
+export const PRO_PRICING = {
+  monthly: { amount: 49900, label: '₹499', period: 'per month', note: 'Billed monthly. No auto-renewal.' },
+  yearly: { amount: 499900, label: '₹4,999', period: 'per year', note: '2 months free. No auto-renewal.' },
+};
+
 export function isProUser(user) {
   if (!user || user.plan !== 'pro') return false;
   return !user.plan_expires_at || new Date(user.plan_expires_at) > new Date();

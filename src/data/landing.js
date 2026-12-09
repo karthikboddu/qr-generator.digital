@@ -27,7 +27,7 @@ export const USE_CASES = [
   { icon: Utensils, title: 'Restaurant menu', description: 'Link a PDF or online menu from every table.', to: '/generator/restaurant-menu-qr-code' },
   { icon: Wifi, title: 'Guest Wi-Fi', description: 'Let guests join your network without typing a password.', to: '/generator/wifi-qr-code-generator' },
   { icon: IdCard, title: 'Business card', description: 'Share a vCard that saves straight to contacts.', to: '/generator/digital-business-card-qr' },
-  { icon: IndianRupee, title: 'UPI payment', description: 'Accept payments at the counter with any UPI app.', to: '/generator/upi-qr-generator' },
+  { icon: IndianRupee, title: 'UPI payment', description: 'Accept payments at the counter with any UPI app.', to: '/generator/upi-qr-code-generator' },
   { icon: Star, title: 'Google reviews', description: 'Turn happy customers into five-star reviews.', to: '/generator/google-review-qr-code-generator' },
   { icon: MessageCircle, title: 'WhatsApp chat', description: 'Open a chat with a pre-filled message.', to: '/generator/whatsapp-qr-code-generator' },
   { icon: Instagram, title: 'Instagram', description: 'Grow followers from packaging and print.', to: '/generator/instagram-qr-code-generator' },
@@ -35,7 +35,7 @@ export const USE_CASES = [
   { icon: CalendarDays, title: 'Event', description: 'Add an event to the calendar in one scan.', to: '/generator/event-ticket-qr-code' },
   { icon: Heart, title: 'Wedding RSVP', description: 'Collect RSVPs from printed invitations.', to: '/wedding-rsvp-qr-code-generator' },
   { icon: FileText, title: 'Resume', description: 'Link your CV or portfolio from a printed page.', to: '/generator/resume-qr-code-generator' },
-  { icon: Youtube, title: 'YouTube', description: 'Point viewers to a channel or a single video.', to: '/generator/youtube-qr-generator' },
+  { icon: Youtube, title: 'YouTube', description: 'Point viewers to a channel or a single video.', to: '/generator/youtube-qr-code-generator' },
   { icon: MapPin, title: 'Location', description: 'Open directions to your store in Maps.', to: '/generator/map-qr-generator' },
   { icon: Mail, title: 'Email', description: 'Start an email with the address already filled in.', to: '/generator/email-qr-generator' },
 ];

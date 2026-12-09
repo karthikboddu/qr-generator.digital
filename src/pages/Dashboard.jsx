@@ -626,6 +626,9 @@ function Dashboard() {
               <p className="mt-2 text-[13px] text-fg-muted">
                 Unlimited dynamic codes and full analytics
                 {user?.plan_expires_at ? ` · until ${new Date(user.plan_expires_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}.
+                {user?.plan_expires_at && (
+                  <> <Link to="/pricing" className="font-medium text-brand-ink hover:underline">Extend</Link></>
+                )}
               </p>
             ) : (
               <>
@@ -635,7 +638,7 @@ function Dashboard() {
                     {overLimitIds.size} newer {overLimitIds.size === 1 ? 'code is' : 'codes are'} inactive until you upgrade.
                   </p>
                 ) : (
-                  <Link to="/pricing" className="mt-2 inline-block text-[12px] font-medium text-brand-ink hover:underline">Compare plans</Link>
+                  <Link to="/pricing" className="mt-2 inline-block text-[12px] font-medium text-brand-ink hover:underline">Upgrade to Pro · from ₹499</Link>
                 )}
               </>
             )}
