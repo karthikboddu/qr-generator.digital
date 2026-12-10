@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { templates, templateCategories } from '../data/templates';
+import { GENERATOR_ALIASES } from '../data/generatorAliases';
 import { Search, ArrowRight } from 'lucide-react';
 import Seo from '../components/Seo';
 
@@ -74,7 +75,7 @@ function TemplatesMarketplace() {
             {filteredTemplates.map((template) => (
               <Link
                 key={template.slug}
-                to={template.path || `/generator/${template.slug}`}
+                to={template.path || `/generator/${GENERATOR_ALIASES[template.slug] || template.slug}`}
                 className="group bg-surface border border-line hover:border-line-strong rounded-[20px] p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5"
               >
                 <div>

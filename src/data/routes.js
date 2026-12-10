@@ -8,7 +8,7 @@ import { GENERATOR_ALIASES } from './generatorAliases';
  * Used at build time to pre-render pages and to write dist/sitemap.xml,
  * so a new blog post or generator type is picked up automatically.
  */
-const SITE_UPDATED = '2026-12-08';
+const SITE_UPDATED = '2026-12-11';
 
 
 const STATIC_ROUTES = [

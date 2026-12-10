@@ -155,33 +155,91 @@ export const blogPosts = [
   },
   {
     slug: 'top-5-free-qr-code-generators',
-    title: 'Top 5 Free QR Code Generators (and Why Ours Is the Fastest)',
-    author: 'John Smith',
-    date: 'July 22, 2025',
-    dateIso: '2025-07-22',
+    title: 'Best Free QR Code Generators in 2026: 6 Tools Compared',
+    author: 'QR Gen Team',
+    date: 'December 11, 2026',
+    dateIso: '2026-12-11',
     image: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=2078',
-    excerpt: 'Looking for the best free QR code generator? We review the top 5 options available online and show you why our tool stands out for its speed, customization, and user-friendly interface.',
-    metaDescription: 'We compare five free QR code generators on customization, export formats, watermarks and dynamic codes, so you can pick the right one.',
+    excerpt: 'We compared six free QR code generators on what you really get for nothing: codes that never expire, file formats, editable codes, and the free-trial trap to avoid.',
+    metaDescription: 'The best free QR code generators in 2026 compared: which codes never expire, which give free dynamic codes, download formats, and the 14-day trial trap to avoid.',
     content: `
-      <p>With so many QR code generators available, it can be tough to choose the right one. A great free tool should be fast, reliable, and offer customization options without hidden costs. Here, we break down the top 5 free QR code generators and explain what makes our platform a leading choice.</p>
+      <p>Almost every QR code website calls itself free. Fewer stay free once your code is printed. The most common trap is the “free trial” code: it works for a week or two, then starts showing a payment page to everyone who scans it. By then it is on 500 flyers.</p>
+      <p>We compared six popular generators on what you actually get for nothing: whether the codes keep working, whether you need an account, which file formats you can download, and whether you can edit or track a code. We make one of these tools, QR Gen, and we say where the others do a better job.</p>
+      <p><em>Prices and limits are as published by each company in late 2026. Plans change, so check the pricing page before you rely on a limit.</em></p>
 
-      <h2>1. Our QR Generator</h2>
-      <p>We're biased, but for good reason. Our generator is built on a modern tech stack, making it incredibly fast and responsive. It offers a wide range of content types, full customization (colors, logos), and high-resolution downloads (PNG & SVG) completely free. The real-time preview makes designing your QR code a seamless experience.</p>
+      <h2>Quick answer</h2>
+      <ul>
+        <li><strong>For a printed code that must never stop working:</strong> any static code from QR Gen, QRCode Monkey or Adobe Express.</li>
+        <li><strong>For the most design options on a static code:</strong> QRCode Monkey.</li>
+        <li><strong>For free codes you can edit and track:</strong> QRCodeChimp (10 dynamic codes) or QR Gen (5 dynamic codes).</li>
+        <li><strong>If you are already designing in Canva or Adobe Express:</strong> use their built-in generator.</li>
+        <li><strong>Be careful with:</strong> “free” dynamic codes that are really a 14-day trial.</li>
+      </ul>
 
-      <h2>2. The QR Code Generator</h2>
-      <p>A popular and straightforward option. It covers all the basic types and offers some color customization. While reliable, its interface can feel a bit dated, and advanced customization options are limited compared to more modern tools.</p>
+      <h2>Static vs dynamic: the one thing to understand first</h2>
+      <p>A <strong>static</strong> QR code stores your link or text inside the pattern itself. Nobody can switch it off, and it works for as long as the link does. You cannot change where it goes after printing.</p>
+      <p>A <strong>dynamic</strong> QR code stores a short link that redirects to your destination. You can change the destination and count scans, but the code only works while the company hosting that short link keeps it running. That is where free plans and trials have limits.</p>
+      <p>If you just need a Wi-Fi, website, UPI or contact code that will not change, choose static, and the question of “free” goes away.</p>
 
-      <h2>3. QR Code Monkey</h2>
-      <p>Known for its design options, QR Code Monkey allows for detailed customization of colors, shapes, and logos. It’s a great choice for creating visually appealing QR codes. However, the sheer number of options can sometimes be overwhelming for new users, and the generation process can be slightly slower.</p>
+      <h2>The comparison</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Free static codes</th><th>Free dynamic codes</th><th>Downloads</th><th>Account needed</th></tr></thead>
+        <tbody>
+          <tr><td>QR Gen</td><td>Unlimited, never expire</td><td>5, with scan analytics on Pro</td><td>PNG, SVG</td><td>No (yes for dynamic)</td></tr>
+          <tr><td>QRCode Monkey</td><td>Unlimited, never expire</td><td>None</td><td>PNG, SVG, PDF, EPS</td><td>No</td></tr>
+          <tr><td>QRCodeChimp</td><td>Unlimited</td><td>10, with 1,000 scans/month shared</td><td>Several formats, incl. vector</td><td>Yes</td></tr>
+          <tr><td>Canva</td><td>Yes, inside a design</td><td>Yes, with a Canva logo on Free</td><td>As part of your design</td><td>Yes</td></tr>
+          <tr><td>Adobe Express</td><td>Yes, never expire</td><td>None</td><td>PNG, JPEG, PDF</td><td>Yes</td></tr>
+          <tr><td>Bitly</td><td>No</td><td>2 per month; editing a destination is paid</td><td>Several image formats</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      </div>
 
-      <h2>4. GoQR.me</h2>
-      <p>GoQR is a no-frills, highly efficient generator. It’s extremely fast and reliable for creating basic QR codes for URLs, text, and contact information. It lacks the advanced design features of other tools but is perfect for users who need a simple, functional QR code in seconds.</p>
+      <h2>1. QR Gen: best all-round free generator</h2>
+      <p>QR Gen is our tool, so read this with that in mind. You can make static codes for links, Wi-Fi, UPI payments, vCards, WhatsApp, events, PDFs and more without signing up, add a logo and colours, and download a PNG or a print-ready SVG. Static codes have no expiry and no watermark.</p>
+      <p>With a free account you also get 5 dynamic codes you can edit after printing. Pro adds unlimited dynamic codes, full scan analytics, password protection, lead capture forms and bulk creation from a spreadsheet.</p>
+      <p><strong>Best for:</strong> small businesses and events, especially in India (UPI and WhatsApp codes are built in). <strong>Limits:</strong> fewer frame and pattern styles than QRCode Monkey; scan analytics need Pro.</p>
 
-      <h2>5. Canva's QR Code Generator</h2>
-      <p>Integrated directly into Canva’s design platform, this tool is perfect for those who are already creating marketing materials. You can generate and drop a QR code directly into your design. The downside is that it’s tied to the Canva ecosystem and offers fewer content types than dedicated generators.</p>
+      <h2>2. QRCode Monkey: best for design</h2>
+      <p>QRCode Monkey is one of the best-known free static generators. It lets you change colours, eye shapes and body patterns, add a logo, and download in vector formats for print. It does not offer free dynamic codes, so you cannot edit a code after printing.</p>
+      <p><strong>Best for:</strong> designers who want lots of visual control over a code that will never change.</p>
 
-      <h2>Why Our Generator Wins on Speed and Simplicity</h2>
-      <p>Our tool focuses on a core set of powerful features delivered through a clean, intuitive interface. By optimizing our code and using a real-time rendering engine, we ensure that your QR code updates instantly as you type and customize. You get the perfect blend of power and speed, all for free.</p>
+      <h2>3. QRCodeChimp: most free dynamic codes</h2>
+      <p>QRCodeChimp’s free plan includes unlimited static codes and 10 dynamic codes that stay active, with basic statistics. The catch is the scan allowance: all your dynamic codes share 1,000 scans a month, and once you go over, they pause until the next month.</p>
+      <p><strong>Best for:</strong> trying dynamic codes on a small campaign. <strong>Watch out for:</strong> the shared monthly scan cap if a code goes on something busy, like a shop window.</p>
+
+      <h2>4. Canva: best if you are already designing there</h2>
+      <p>Canva’s QR code app drops a code straight into your flyer, poster or business card. You can create static or dynamic codes. On Canva’s Free and Pro plans, dynamic codes carry a Canva logo by default and scan insights need a Business plan; static codes have no Canva logo.</p>
+      <p><strong>Best for:</strong> people making the whole design in Canva who just need a working code in it.</p>
+
+      <h2>5. Adobe Express: simple static codes from a big brand</h2>
+      <p>Adobe Express has a quick free generator: paste a link, pick a colour and style, and download a PNG, JPEG or PDF, or drop it into an Adobe Express design. The codes are static, so they never expire, but you will need a new code if the link changes.</p>
+      <p><strong>Best for:</strong> quick link codes for flyers made in Adobe Express.</p>
+
+      <h2>6. Bitly: good for link tracking, tight for QR codes</h2>
+      <p>Bitly is mainly a link shortener. Its free plan allows 2 QR codes a month with unlimited scans, but changing where a code points is a paid feature, and free links show ads. If you already use Bitly for links it is convenient; as a free QR tool it is limited.</p>
+
+      <h2>A warning about “free trial” QR codes</h2>
+      <p>Some generators, including qr-code-generator.com, create dynamic codes by default during a free trial. Their own help pages say dynamic codes made during the 14-day trial are deactivated when the trial ends and send people to a service page instead, while static codes keep working. Many reviewers only discovered this after printing.</p>
+      <p>Before you print, check two things: is the code static or dynamic, and if dynamic, what happens to it when a trial or plan ends?</p>
+
+      <h2>How to choose in 30 seconds</h2>
+      <ol>
+        <li><strong>Will the link ever change?</strong> No: make a static code anywhere on this list and you are done. Yes: you need a dynamic code.</li>
+        <li><strong>Do you need to count scans?</strong> If so, use a dynamic code with analytics.</li>
+        <li><strong>Where will it be printed?</strong> Download SVG or PDF for anything bigger than a business card.</li>
+        <li><strong>Test before printing.</strong> Scan with an iPhone and an Android phone, on mobile data, at the size you will print.</li>
+      </ol>
+
+      <h2>FAQ</h2>
+      <h3>Do free QR codes expire?</h3>
+      <p>Static QR codes do not expire: the content is stored in the code. Dynamic codes can stop working if the service hosting them switches them off, for example when a free trial ends.</p>
+      <h3>Is it safe to use a free QR code generator for business?</h3>
+      <p>Yes, for static codes. For dynamic codes, choose a service whose free plan is permanent and read what happens if you go over a limit.</p>
+      <h3>Which format is best for printing?</h3>
+      <p>SVG (or PDF/EPS) for print, because vector files stay sharp at any size. PNG is fine for screens and small prints.</p>
+      <p>Ready to make one? <a href="/">Create a free QR code</a>, or try a <a href="/generator/dynamic-qr-generator">dynamic QR code</a> you can edit later.</p>
     `,
   },
   {
@@ -248,36 +306,88 @@ export const blogPosts = [
   },
   {
     slug: 'best-qr-code-colors-for-scanning',
-    title: 'Best QR Code Colors for Maximum Scannability',
-    author: 'Sarah Design',
-    date: 'April 20, 2026',
-    dateIso: '2026-04-20',
+    title: 'QR Code Colours That Scan: Safe Pairs, Contrast Rules and What to Avoid',
+    author: 'QR Gen Team',
+    date: 'December 11, 2026',
+    dateIso: '2026-12-11',
     image: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=2029',
-    excerpt: 'Want to brand your QR codes but afraid they won\'t scan? Learn the scientific rules of QR contrast, which colors work best, and which combinations to avoid at all costs.',
-    metaDescription: 'Which QR code colors scan reliably? The contrast rules to follow, the color pairs that work, and the combinations to avoid.',
+    excerpt: 'Can QR codes be coloured? Yes, if you follow four rules. See which colour pairs scan reliably (with contrast ratios), which to avoid, and how to test before printing.',
+    metaDescription: 'Can QR codes be coloured? Yes. The contrast rules that keep coloured QR codes scannable, safe colour pairs with contrast ratios, colours to avoid, and print tips.',
     content: `
-      <p>Gone are the days when QR codes had to be strictly black and white. Today, brands want their QR codes to match their visual identity. However, changing the colors of a QR code introduces a major risk: <strong>unscannability</strong>. If the smartphone camera can't distinguish the code from the background, the campaign fails. Here is the ultimate guide to choosing the best QR code colors.</p>
+      <p>You can make a QR code in almost any colour and it will still scan, as long as you follow a few rules. Break them and some phones will read the code while others won’t, which is worse than a code that never works, because you won’t notice until it is printed.</p>
+      <p>This guide explains how scanners “see” colour, which colour pairs are safe, which to avoid, and how to test before you print.</p>
 
-      <h2>The Golden Rule: High Contrast</h2>
-      <p>A QR code scanner reads the contrast between the dark elements (the data modules) and the light elements (the background). The golden rule of QR design is to always maintain a high contrast ratio. As a standard practice, you should aim for a minimum of 40% contrast difference between the foreground and background colors.</p>
+      <h2>How a phone sees your QR code</h2>
+      <p>A scanner doesn’t care about hue. It turns the image into shades of grey and decides, square by square, whether each module is dark or light. So what matters is <strong>how different the two colours are in brightness</strong>, not how different they look. Red on green looks very different to you, but the two can be almost the same grey to a camera.</p>
+      <p>That is why the rules below are about lightness and contrast, not about “good” or “bad” colours.</p>
 
-      <h2>1. Always Keep the Foreground Darker</h2>
-      <p>Most QR scanners are programmed to look for dark squares on a light background. If you invert this (e.g., a white QR code on a black background), many older smartphone cameras and third-party scanning apps will fail to read it. Always choose a dark hue for the QR pattern itself.</p>
+      <h2>The four rules</h2>
+      <ol>
+        <li><strong>Dark code, light background.</strong> The pattern should be clearly darker than what is behind it.</li>
+        <li><strong>Plenty of contrast.</strong> As a rule of thumb, aim for a contrast ratio of at least 4:1 between the code and the background (the same measure web designers use for text). Black on white is 21:1; anything above about 7:1 is comfortable.</li>
+        <li><strong>Keep the quiet zone.</strong> Leave a clear margin around the code, ideally four modules wide, in the background colour, with no text or graphics.</li>
+        <li><strong>Keep the three corner squares solid and dark.</strong> These finder patterns are how the phone locates the code. You can colour them, but don’t make them lighter than the rest.</li>
+      </ol>
 
-      <h2>2. Safe Color Combinations</h2>
-      <p>If you want to move away from black, here are some highly reliable foreground colors when paired with a white or very pale background:</p>
+      <h2>Colour pairs that scan reliably</h2>
+      <p>Contrast ratios below are calculated for each colour on a white background unless stated.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Code colour</th><th>Background</th><th>Contrast</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Black #000000</td><td>White</td><td>21:1</td><td>Perfect</td></tr>
+          <tr><td>Charcoal #111827</td><td>Cream #FDF6E3</td><td>16.4:1</td><td>Excellent, softer than black</td></tr>
+          <tr><td>Deep purple #4C1D95</td><td>White</td><td>11:1</td><td>Excellent</td></tr>
+          <tr><td>Navy #1E3A8A</td><td>White</td><td>10.4:1</td><td>Excellent</td></tr>
+          <tr><td>Burgundy #7F1D1D</td><td>White</td><td>10:1</td><td>Excellent</td></tr>
+          <tr><td>Forest green #14532D</td><td>White</td><td>9.1:1</td><td>Excellent</td></tr>
+          <tr><td>Navy #1E3A8A</td><td>Pale blue #BFDBFE</td><td>7.3:1</td><td>Good: tinted backgrounds work if the code stays dark</td></tr>
+          <tr><td>Dark gold #8B6B1F</td><td>White</td><td>5:1</td><td>OK: test carefully</td></tr>
+          <tr><td>Red #DC2626</td><td>White</td><td>4.8:1</td><td>Borderline: use a darker red</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>Colour pairs to avoid</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Code colour</th><th>Background</th><th>Contrast</th><th>Problem</th></tr></thead>
+        <tbody>
+          <tr><td>Pink #EC4899</td><td>White</td><td>3.5:1</td><td>Too light for dim rooms and older phones</td></tr>
+          <tr><td>Light blue #60A5FA</td><td>White</td><td>2.5:1</td><td>Fails often</td></tr>
+          <tr><td>Metallic gold #D4AF37</td><td>White</td><td>2.1:1</td><td>Too light, and gold foil reflects light</td></tr>
+          <tr><td>Yellow #FACC15</td><td>White</td><td>1.5:1</td><td>Almost invisible to a scanner</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Also avoid: red on green or blue on red (similar brightness), a code printed over a photo or pattern, and gradients that fade to a light colour.</p>
+
+      <h2>What about white codes on dark backgrounds?</h2>
+      <p>Inverted codes (light pattern on a dark background) look great on dark packaging and websites. Most recent iPhone and Android camera apps can read them, but some older phones and third-party scanner apps cannot. If the code is important, such as a payment or a menu, stick to dark on light. If you do invert it, keep the contrast very high and test on several phones.</p>
+
+      <h2>Gradients, logos and brand colours</h2>
       <ul>
-        <li><strong>Navy Blue:</strong> Professional, trustworthy, and scans almost as easily as black.</li>
-        <li><strong>Dark Forest Green:</strong> Great for eco-friendly brands.</li>
-        <li><strong>Deep Burgundy or Crimson:</strong> Excellent for food and beverage brands.</li>
-        <li><strong>Dark Purple:</strong> Adds a premium, luxurious feel.</li>
+        <li><strong>Gradients:</strong> fine if <em>both</em> ends are dark, for example navy to purple. Avoid gradients that end in a light colour.</li>
+        <li><strong>Logos:</strong> a logo in the middle covers part of the code. QR codes have built-in error correction to cope with this; keep the logo to roughly a fifth of the code’s width and use high error correction.</li>
+        <li><strong>Brand colours:</strong> if your brand colour is light (yellow, pastel, sky blue), use it for the frame or the call-to-action text around the code, and keep the code itself dark.</li>
       </ul>
 
-      <h2>3. Colors to Avoid</h2>
-      <p>Avoid using pastel or light colors for the QR pattern (e.g., yellow, light blue, lime green, or pink). Even if placed on a white background, the camera will struggle to capture the edges of the modules. Furthermore, never use a complex gradient or a busy image as the background behind the QR code itself.</p>
+      <h2>Printing tips</h2>
+      <ul>
+        <li>Colours shift when printed, usually getting lighter on uncoated paper. Choose a slightly darker shade than you think you need.</li>
+        <li>Metallic inks and foils (gold, silver, rose gold) reflect light and can blind the camera. For wedding cards, print the code in a dark ink and use foil for the frame.</li>
+        <li>Download SVG or PDF for print so edges stay sharp.</li>
+        <li>Matte or uncoated paper scans more reliably than glossy paper under bright light.</li>
+      </ul>
 
-      <h2>4. The "Quiet Zone" is Non-Negotiable</h2>
-      <p>The Quiet Zone is the blank margin around the QR code. Regardless of what color your background is, ensure this margin is completely clear of text, graphics, or borders. Without a clear Quiet Zone, the scanner cannot locate the three large positioning squares.</p>
+      <h2>Test before you print</h2>
+      <ol>
+        <li>Print one copy at the real size, on the real paper.</li>
+        <li>Scan it with at least one iPhone and one Android phone, using the built-in camera.</li>
+        <li>Try it in dim light and from the distance people will actually stand.</li>
+        <li>If any scan is slow, darken the code or lighten the background, then test again.</li>
+      </ol>
+      <p>Want to try a colour? <a href="/">Open the generator</a>, pick your colours, and scan the preview with your phone before you download.</p>
     `,
   },
   {

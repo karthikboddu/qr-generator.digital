@@ -10,6 +10,13 @@
 /generator/youtube-qr-generator    /generator/youtube-qr-code-generator    301!
 /generator/event-qr-generator      /generator/event-qr-code-generator      301!
 /generator/file-qr-generator       /generator/pdf-qr-code-generator        301!
+/generator/restaurant-menu-qr-code /generator/menu-qr-code-generator       301!
+/generator/event-ticket-qr-code    /generator/event-qr-code-generator      301!
+/generator/payment-qr-code-generator /generator/upi-qr-code-generator      301!
+/generator/digital-business-card-qr /generator/vcard-qr-code-generator     301!
+/generator/social-media-hub-qr     /generator/social-media-qr-code-generator 301!
+/generator/social-hub-qr-generator /generator/social-media-qr-code-generator 301!
+/generator/phone-qr-generator      /generator/phone-qr-code-generator      301!
 
 /r/*            /spa.html   200
 /hub/*          /spa.html   200

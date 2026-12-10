@@ -20,8 +20,8 @@ const COLUMNS = [
     title: 'Generators',
     links: [
       { to: '/generator/wifi-qr-code-generator', label: 'Wi-Fi QR code' },
-      { to: '/generator/restaurant-menu-qr-code', label: 'Menu QR code' },
-      { to: '/generator/digital-business-card-qr', label: 'vCard QR code' },
+      { to: '/generator/menu-qr-code-generator', label: 'Menu QR code' },
+      { to: '/generator/vcard-qr-code-generator', label: 'vCard QR code' },
       { to: '/generator/upi-qr-code-generator', label: 'UPI QR code' },
       { to: '/generator/whatsapp-qr-code-generator', label: 'WhatsApp QR code' },
       { to: '/generator/google-review-qr-code-generator', label: 'Google review QR' },

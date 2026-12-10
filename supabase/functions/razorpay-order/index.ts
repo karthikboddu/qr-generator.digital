@@ -95,7 +95,8 @@ Deno.serve(async (req) => {
     });
     const order = await res.json();
     if (!res.ok) {
-      console.error('Razorpay order failed', order);
+      // Key ID is public; it shows which key (test/live, old/new) the function is using.
+      console.error('Razorpay order failed', { status: res.status, key_id: keyId, error: order?.error });
       return json({ error: 'Could not start the payment. Please try again.' }, 502);
     }
 

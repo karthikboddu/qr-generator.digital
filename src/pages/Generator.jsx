@@ -35,6 +35,11 @@ const ROUTE_TO_TAB = {
   'file-qr-generator': 'file',
   'dynamic-qr-generator': 'dynamic',
   'social-hub-qr-generator': 'social-hub',
+  'social-media-qr-code-generator': 'social-hub',
+  'phone-qr-code-generator': 'phone',
+  'buy-now-qr-code-generator': 'url',
+  'amazon-qr-code-generator': 'url',
+  'shopify-qr-code-generator': 'url',
   'menu-qr-code-generator': 'menu',
   'google-review-qr-code-generator': 'google-review',
   'resume-qr-code-generator': 'resume',
@@ -52,7 +57,8 @@ const ROUTE_TO_TAB = {
 const TAB_TO_ROUTE = {
   'bank-account': 'bank-account-qr-generator',
   dynamic: 'dynamic-qr-generator',
-  'social-hub': 'social-hub-qr-generator',
+  'social-hub': 'social-media-qr-code-generator',
+  phone: 'phone-qr-code-generator',
   menu: 'menu-qr-code-generator',
   'google-review': 'google-review-qr-code-generator',
   resume: 'resume-qr-code-generator',
@@ -77,6 +83,7 @@ const escapeVcard = (value = '') => value.replace(/([\\;,])/g, '\\$1');
 
 function Generator({ initialContentType = 'url', disableSeo = false }) {
   const startingTab = getInitialTab(initialContentType);
+  const routeGuide = GENERATOR_GUIDES[initialContentType];
   const [contentType, setContentType] = useState(startingTab);
   const [qrDataURL, setQrDataURL] = useState('');
   const [activeTab, setActiveTab] = useState(startingTab);
@@ -492,6 +499,9 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
     });
   };
 
+  // A page-specific guide (e.g. Buy Now) wins while its own tab is showing.
+  const pageGuide = (activeTab === startingTab && routeGuide) || GENERATOR_GUIDES[activeTab];
+
   return (
     <>
       {!disableSeo && (
@@ -683,8 +693,8 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
 
       {isHome ? (
         <SeoDirectorySection />
-      ) : GENERATOR_GUIDES[activeTab] ? (
-        <GuideSection guide={GENERATOR_GUIDES[activeTab]} />
+      ) : pageGuide ? (
+        <GuideSection guide={pageGuide} />
       ) : (
         <section className="border-t border-line py-16 sm:py-20">
           <Container>

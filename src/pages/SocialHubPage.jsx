@@ -186,7 +186,7 @@ function SocialHubPage() {
           </div>
 
           <Link
-            to="/generator/social-hub-qr-generator?ref=hub"
+            to="/generator/social-media-qr-code-generator?ref=hub"
             style={{
               display: 'block',
               textAlign: 'center',

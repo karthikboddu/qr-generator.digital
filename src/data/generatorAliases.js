@@ -11,4 +11,12 @@ export const GENERATOR_ALIASES = {
   'youtube-qr-generator': 'youtube-qr-code-generator',
   'event-qr-generator': 'event-qr-code-generator',
   'file-qr-generator': 'pdf-qr-code-generator',
+  // Overlapping pages merged into one page per keyword (Dec 2026).
+  'restaurant-menu-qr-code': 'menu-qr-code-generator',
+  'event-ticket-qr-code': 'event-qr-code-generator',
+  'payment-qr-code-generator': 'upi-qr-code-generator',
+  'digital-business-card-qr': 'vcard-qr-code-generator',
+  'social-media-hub-qr': 'social-media-qr-code-generator',
+  'social-hub-qr-generator': 'social-media-qr-code-generator',
+  'phone-qr-generator': 'phone-qr-code-generator',
 };

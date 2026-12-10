@@ -231,6 +231,10 @@
   .article li + li { margin-top: 0.5em; }
   .article img { @apply rounded-xl border border-line; }
   .article blockquote { @apply border-l-2 border-line-strong pl-5 italic text-fg; }
+  .article .table-wrap { @apply overflow-x-auto rounded-xl border border-line; }
+  .article table { @apply w-full border-collapse text-left text-[15px]; }
+  .article th { @apply bg-subtle px-4 py-2.5 font-semibold text-fg; }
+  .article td { @apply border-t border-line px-4 py-2.5 align-top; }
   .article code { @apply rounded bg-subtle px-1.5 py-0.5 font-mono text-[0.9em] text-fg; }
 
   /* Legacy helpers --------------------------------------------------------- */

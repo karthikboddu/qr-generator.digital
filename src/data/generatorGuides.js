@@ -300,6 +300,129 @@ export const GENERATOR_GUIDES = {
     ],
   },
 
+  phone: {
+    title: 'How to create a phone number QR code',
+    intro: [
+      'A phone number QR code opens the dialler with your number already entered. The person scanning only has to tap Call, so there is no misdialling and no typing.',
+      'The number is stored in the code itself (as a tel: link), so it works offline and never expires.',
+    ],
+    steps: [
+      'Choose Phone as the QR type.',
+      'Enter the number with its country code, for example +91 98765 43210 or +44 20 7946 0000.',
+      'Add your logo or colours if you like, keeping the code dark on a light background.',
+      'Scan it with your own phone: the dialler should open with the full number, then download.',
+    ],
+    useCases: [
+      'Shop windows and shutters, so people can call when you are closed',
+      'Vehicle signage for taxis, movers and tradespeople',
+      'Property boards and “for sale” signs',
+      'Service stickers on appliances, for repairs and refills',
+    ],
+    tips: [
+      'Always include the country code. Without it, scans from another country or a roaming phone can dial the wrong number.',
+      'Print the number in text next to the code too, for people who prefer to type it.',
+      'If you mostly chat with customers, a WhatsApp QR code may suit them better than a call.',
+      'Use a business number you are happy to have shared widely.',
+    ],
+    mistakes: [
+      'Leaving out the country code.',
+      'Adding extensions or words to the number, which some phones cannot dial.',
+      'Printing the code too small on vehicle or shop signage. People scan from a distance, so size it up.',
+    ],
+    faqs: [
+      {
+        question: 'Does scanning the code call me straight away?',
+        answer: 'No. Phones open the dialler with your number filled in, and the person taps Call. Nobody can be called by accident.',
+      },
+      {
+        question: 'Can I change the number later?',
+        answer: 'Not with a static code, because the number is stored in the code. If your number might change, use a dynamic QR code instead.',
+      },
+    ],
+  },
+
+  'social-hub': {
+    title: 'How to create a social media QR code',
+    intro: [
+      'A social media QR code opens one page with all your profiles on it: Instagram, WhatsApp, YouTube, LinkedIn, Facebook, X and your website. One scan, and people choose where to follow you.',
+      'The page is hosted for you and you can edit it at any time, so you can add a new profile without reprinting the code.',
+    ],
+    steps: [
+      'Choose Social Hub as the QR type and sign in, so you can edit the page later.',
+      'Add your name, a short bio and your profile photo or logo.',
+      'Add the profiles and links you want, in the order you want them shown.',
+      'Create the code, scan it to check the page, then download it as PNG or SVG.',
+    ],
+    useCases: [
+      'Shop counters and packaging: “Follow us for offers”',
+      'Business cards and email signatures',
+      'Creators’ merch, posters and event stands',
+      'Restaurants and cafés, next to the menu QR code',
+    ],
+    tips: [
+      'Put the profile you care about most at the top. Most people tap the first link.',
+      'Keep the bio to one line that says what people get by following you.',
+      'Use the same handle everywhere if you can, so people recognise you on each app.',
+      'Check your links every few months and remove any accounts you no longer post on.',
+    ],
+    mistakes: [
+      'Linking to profiles that are private or empty.',
+      'Adding every network you have ever joined. Five strong links beat twelve weak ones.',
+      'Printing the code without a reason to scan, such as “Scan to follow us and get 10% off”.',
+    ],
+    faqs: [
+      {
+        question: 'Can I change the links after printing the code?',
+        answer: 'Yes. The code points to your page, and you can edit the page from your dashboard at any time.',
+      },
+      {
+        question: 'Do people need to install anything?',
+        answer: 'No. The page opens in the phone’s browser, and each link opens the right app if it is installed.',
+      },
+    ],
+  },
+
+  'buy-now-qr-code-generator': {
+    title: 'How to create a “buy now” QR code',
+    intro: [
+      'A buy now QR code takes shoppers straight from a poster, a package or a shop window to the page where they can pay. Fewer steps means fewer people giving up before they buy.',
+      'It works with any checkout or product link: Shopify, WooCommerce, Amazon, Razorpay and Stripe payment links, Instamojo, or your own site.',
+    ],
+    steps: [
+      'Create the link that should open: a product page, a cart link with the item already added, or a payment link.',
+      'Paste the link here. Add UTM tags with our UTM builder if you want to see these sales in your analytics.',
+      'Add your logo and a short call to action under the code, such as “Scan to buy”.',
+      'Scan the code on mobile data and go as far as the payment step, to check the whole journey works.',
+    ],
+    useCases: [
+      'Product packaging, for reorders and refills',
+      'Posters and catalogues with a code next to each product',
+      'Shop windows, so people can buy when you are closed',
+      'Pop-up stalls and exhibitions without a card machine',
+    ],
+    tips: [
+      'Link to a mobile-friendly page. Most scans happen on phones.',
+      'Use a cart or payment link with the product already selected, to save shoppers a step.',
+      'If prices or products change often, use a dynamic QR code so you can update the link without reprinting.',
+      'Show the price next to the code. People are more likely to scan when they know what to expect.',
+    ],
+    mistakes: [
+      'Linking to your home page instead of the product.',
+      'Using a payment link that expires, such as a one-time link.',
+      'Printing the code without testing the full checkout on a phone.',
+    ],
+    faqs: [
+      {
+        question: 'Does the QR code take the payment?',
+        answer: 'No. The code opens your checkout or payment page, and the payment happens there, through your store or payment provider.',
+      },
+      {
+        question: 'Can I track how many people scanned it?',
+        answer: 'Yes, with a dynamic QR code you can see scans over time. Adding UTM tags to the link also shows these visits and sales in Google Analytics.',
+      },
+    ],
+  },
+
   menu: {
     title: 'How to create a QR code for your restaurant menu',
     intro: [
