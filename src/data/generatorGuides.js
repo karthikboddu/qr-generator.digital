@@ -423,6 +423,133 @@ export const GENERATOR_GUIDES = {
     ],
   },
 
+  dynamic: {
+    title: 'How to create a dynamic QR code',
+    intro: [
+      'A dynamic QR code points to a short link that we host, which then sends people to your destination. Because the code itself never changes, you can change where it goes at any time, even after it is printed on 10,000 flyers.',
+      'Dynamic codes also count scans, so you can see whether a poster, a menu or a campaign is actually being used.',
+    ],
+    steps: [
+      'Sign in (free), then choose Dynamic QR as the type.',
+      'Give the code a name you will recognise later, such as “Diwali flyer” or “Table menu”.',
+      'Paste the destination link and create the code. Download it as PNG or SVG.',
+      'To change the destination later, open your dashboard, edit the link and save. The printed code now opens the new page.',
+    ],
+    useCases: [
+      'Restaurant menus that change with the season',
+      'Flyers and posters for campaigns that end or move',
+      'Product packaging that links to manuals, offers or reorder pages',
+      'Event signage where the schedule or venue might change',
+    ],
+    tips: [
+      'Use dynamic codes for anything printed in bulk or expensive to reprint. Use static codes for things that never change, like your Wi-Fi.',
+      'Name each code clearly. When you have twenty, names are how you find the right one.',
+      'Check scan counts after a week. A code nobody scans usually needs a bigger size, a better spot or a clearer call to action.',
+      'Short dynamic links make simpler, less dense codes that scan faster than codes holding a long URL.',
+    ],
+    mistakes: [
+      'Using a “free trial” dynamic code from another service. Some switch codes off when the trial ends; ours have no trial.',
+      'Deleting a dynamic code that is still in print. The printed code stops working.',
+      'Forgetting to update the destination when a page moves, so scans land on a broken link.',
+    ],
+    faqs: [
+      {
+        question: 'How many dynamic codes are free?',
+        answer: 'The Free plan includes 5 dynamic codes that stay active with no time limit. Pro gives unlimited dynamic codes plus full scan analytics, password protection and smart routing.',
+      },
+      {
+        question: 'What is the difference between a static and a dynamic QR code?',
+        answer: 'A static code stores your link inside the pattern, so it can never be changed but never stops working. A dynamic code stores a short link you can redirect at any time and track, as long as the code stays active in your account.',
+      },
+      {
+        question: 'Will my dynamic code keep working if I stop paying for Pro?',
+        answer: 'Your 5 oldest dynamic codes keep working on the Free plan. Newer ones pause until you upgrade again; nothing is deleted.',
+      },
+    ],
+  },
+
+  facebook: {
+    title: 'How to create a Facebook QR code',
+    intro: [
+      'A Facebook QR code opens your Facebook page, profile, group or event in the Facebook app when someone scans it. It is the quickest way to get likes, follows and event replies from printed material or a shop counter.',
+      'The code stores your Facebook link, so it works for as long as the page exists.',
+    ],
+    steps: [
+      'Open the page, profile, group or event on Facebook and copy its link. On the app, tap Share, then Copy link.',
+      'Choose Facebook as the QR type and paste the link.',
+      'Add the Facebook logo or your own logo in the middle, and pick colours that match your brand.',
+      'Scan the code with your phone to check it opens the right page, then download PNG for screens or SVG for print.',
+    ],
+    useCases: [
+      'Shop counters and receipts: “Like us on Facebook for offers”',
+      'Event posters linking to the Facebook event, so people can tap Going',
+      'Community notice boards linking to a Facebook group',
+      'Business cards and flyers for local businesses',
+    ],
+    tips: [
+      'Set a username for your page (facebook.com/yourname). It is shorter than the numeric link and makes a simpler code.',
+      'Link to the exact thing you want people to do: the event for RSVPs, the group to join, the page to follow.',
+      'Write the action next to the code, such as “Scan to follow us on Facebook”.',
+      'If you want people to choose between Facebook, Instagram and WhatsApp, use a social media QR code instead.',
+    ],
+    mistakes: [
+      'Copying a link from your own logged-in view that includes tracking or share parameters. Use the plain page link.',
+      'Linking to a private group or a profile with restricted visibility, which other people can’t see.',
+      'Putting the code on a busy background or making it too small to scan from a counter.',
+    ],
+    faqs: [
+      {
+        question: 'Does the code open the Facebook app?',
+        answer: 'Yes. On phones with Facebook installed, the link opens in the app. Otherwise it opens Facebook in the browser.',
+      },
+      {
+        question: 'Can I use the Facebook logo in the middle?',
+        answer: 'Yes, you can add a logo in the centre. Keep it to about a fifth of the code’s width so it still scans reliably, and follow Meta’s brand guidelines if you print the logo elsewhere.',
+      },
+    ],
+  },
+
+  'bank-account': {
+    title: 'How to create a bank account QR code',
+    intro: [
+      'A bank account QR code holds your account holder name, account number, IFSC and bank name. When someone scans it, their phone shows the details as text they can copy into their banking app, so there are no typing mistakes in long account numbers.',
+      'It does not move money by itself. To let customers pay straight away by scanning, use a UPI QR code, which every UPI app can pay.',
+    ],
+    steps: [
+      'Choose Bank account as the QR type.',
+      'Enter the account holder name, account number, IFSC code and bank name exactly as your bank shows them.',
+      'Download the code, and print the same details in text beside it.',
+      'Scan it with your phone to check every digit before you share or print it.',
+    ],
+    useCases: [
+      'Invoices and quotes, for clients who pay by NEFT, RTGS or IMPS',
+      'Fee notices for schools, coaching classes and societies',
+      'Wholesale and B2B payments that are too large for UPI limits',
+      'Donation boxes and notices for temples, NGOs and trusts',
+    ],
+    tips: [
+      'For everyday customer payments, a UPI QR code is faster: people scan and pay in one step.',
+      'Use a current or business account, not a personal savings account, if you are a business.',
+      'Double-check the IFSC: one wrong character sends the transfer to the wrong branch, or it fails.',
+      'Ask customers to share the payment reference so you can match the transfer to their invoice.',
+    ],
+    mistakes: [
+      'Expecting the code to open a payment screen. Bank details only show as text; UPI codes open a payment.',
+      'Printing the account number with a typo. Always scan and check before printing.',
+      'Sharing more than needed. The QR code should hold only what a payer needs: name, account number, IFSC and bank.',
+    ],
+    faqs: [
+      {
+        question: 'How do I get a QR code that people can pay with?',
+        answer: 'Create a UPI QR code with your UPI ID. Customers scan it with Google Pay, PhonePe, Paytm, BHIM or their bank’s app and pay straight into your linked bank account.',
+      },
+      {
+        question: 'Is it safe to share my account number in a QR code?',
+        answer: 'Sharing an account number and IFSC lets people send you money; it does not let them withdraw it. Never put your PIN, password, card number or OTP in a QR code, and never share them with anyone.',
+      },
+    ],
+  },
+
   menu: {
     title: 'How to create a QR code for your restaurant menu',
     intro: [

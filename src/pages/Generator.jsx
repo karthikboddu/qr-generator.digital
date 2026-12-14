@@ -119,16 +119,18 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
   }, [location.search]);
 
   const currentQrType = QR_TYPES.find((type) => type.id === activeTab) || QR_TYPES[0];
+  // "Dynamic QR" → "Dynamic", so headings don't read "Dynamic QR QR code".
+  const typeLabel = currentQrType.name.replace(/\s*QR$/i, '');
   const generatorRoute = TAB_TO_ROUTE[activeTab] || `${activeTab}-qr-generator`;
   const generatorPath = activeTab === 'url' ? '/' : `/generator/${generatorRoute}`;
   const isHome = activeTab === 'url' && location.pathname === '/';
 
   const generatorTitle = isHome
     ? 'Free QR Code Generator with Logo & Colors | QR Gen'
-    : `${currentQrType.name} QR Code Generator | QR Gen`;
+    : `${typeLabel} QR Code Generator | QR Gen`;
   const generatorDescription = isHome
     ? 'Create free custom QR codes with your logo and brand colors. Export print-ready SVG or PNG, no sign-up or watermark. Dynamic QR codes with scan analytics.'
-    : `Create a custom ${currentQrType.name} QR code online. Customize brand colors, embed logos, and export high-resolution PNG or SVG instantly.`;
+    : `Create a custom ${typeLabel} QR code online. Customize brand colors, embed logos, and export high-resolution PNG or SVG instantly.`;
 
   const handleContentTypeSelect = (newContentType) => {
     setContentType(newContentType);
@@ -529,7 +531,7 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
       )}
 
       <HeroSection
-        customHeading={isHome ? null : `${currentQrType.name} QR Code Generator`}
+        customHeading={isHome ? null : `${typeLabel} QR Code Generator`}
         customDescription={isHome ? null : generatorDescription}
         onCreate={handleHeroCreate}
       />
@@ -541,7 +543,7 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
             <div>
               <p className="eyebrow mb-3">QR studio</p>
               <h2 id="studio-title" className="text-display-md">
-                {isHome ? 'Design your QR code' : `${currentQrType.name} QR code`}
+                {isHome ? 'Design your QR code' : `${typeLabel} QR code`}
               </h2>
             </div>
 
