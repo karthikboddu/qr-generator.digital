@@ -164,7 +164,7 @@ function Register() {
 
             <div className="mt-6 pt-6 border-t border-line text-center text-sm text-fg-muted ">
               Already have an account?{' '}
-              <Link to="/login" className="text-fg hover:underline font-medium transition-colors">
+              <Link to="/login" className="tap-target text-fg hover:underline font-medium transition-colors">
                 Sign in
               </Link>
             </div>

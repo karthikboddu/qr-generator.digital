@@ -72,7 +72,7 @@ function CompareSection() {
         </table>
         <div className="flex flex-col gap-3 border-t border-line px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
           <p className="text-sm text-fg-muted">Every plan includes unlimited static QR codes.</p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Link to="/pricing" className="btn-secondary btn-sm">See pricing</Link>
             <Link to="/generator/dynamic-qr-generator" className="btn-primary btn-sm">
               Create a dynamic QR

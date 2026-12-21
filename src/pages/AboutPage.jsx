@@ -73,7 +73,7 @@ function AboutPage() {
               the file you need.
             </p>
           </div>
-          <Link to="/contact" className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium text-fg hover:text-brand">
+          <Link to="/contact" className="tap-target mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium text-fg hover:text-brand">
             Talk to us <ArrowRight size={15} />
           </Link>
         </Container>

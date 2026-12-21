@@ -17,10 +17,10 @@ function FaqSection({ items = HOME_FAQS }) {
               Can't find what you're looking for? Browse the full FAQ or get in touch.
             </p>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-              <Link to="/faq" className="inline-flex items-center gap-1 text-fg hover:text-brand">
+              <Link to="/faq" className="tap-target inline-flex items-center gap-1 text-fg hover:text-brand">
                 All FAQs <ArrowRight size={14} />
               </Link>
-              <Link to="/contact" className="inline-flex items-center gap-1 text-fg hover:text-brand">
+              <Link to="/contact" className="tap-target inline-flex items-center gap-1 text-fg hover:text-brand">
                 Contact support <ArrowRight size={14} />
               </Link>
             </div>

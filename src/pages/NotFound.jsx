@@ -28,7 +28,7 @@ function NotFound() {
             </Link>
           ))}
         </div>
-        <Link to="/" className="mt-10 inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg">
+        <Link to="/" className="tap-target mt-10 inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg">
           <ArrowLeft size={14} />
           Back to home
         </Link>

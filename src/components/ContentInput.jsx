@@ -66,7 +66,7 @@ const UrlWithUtmInput = ({ value, onChange, placeholder }) => {
         <button
           type="button"
           onClick={() => setShowUtm((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted hover:text-fg transition-colors"
+          className="tap-target inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted hover:text-fg transition-colors"
         >
           <Tag size={13} />
           <span>UTM Campaign Parameters (Optional)</span>

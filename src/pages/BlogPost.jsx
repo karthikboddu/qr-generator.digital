@@ -49,7 +49,7 @@ function BlogPost() {
         <Container size="narrow" className="animate-fadeInUp">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
+            className="tap-target inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
           >
             <ArrowLeft size={14} />
             Blog

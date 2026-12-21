@@ -66,7 +66,7 @@ function PrintSizeCalculator() {
             step={5}
             value={distanceCm}
             onChange={(e) => setDistanceCm(Number(e.target.value))}
-            className="w-full accent-[#09090B] dark:accent-[#FAFAFA] cursor-pointer"
+            className="h-6 w-full cursor-pointer accent-[#09090B] dark:accent-[#FAFAFA]"
             aria-label="Scanning distance in centimeters"
           />
         </div>

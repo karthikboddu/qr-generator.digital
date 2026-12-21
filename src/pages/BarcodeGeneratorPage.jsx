@@ -193,13 +193,13 @@ function BarcodeGeneratorPage() {
                     <label htmlFor="bar-height" className="form-label">
                       Height <span className="font-mono text-fg-subtle">{height}px</span>
                     </label>
-                    <input id="bar-height" type="range" min="30" max="160" value={height} onChange={(e) => setHeight(Number(e.target.value))} className="w-full accent-fg" />
+                    <input id="bar-height" type="range" min="30" max="160" value={height} onChange={(e) => setHeight(Number(e.target.value))} className="h-6 w-full accent-fg" />
                   </div>
                   <div>
                     <label htmlFor="bar-width" className="form-label">
                       Bar width <span className="font-mono text-fg-subtle">{barWidth}</span>
                     </label>
-                    <input id="bar-width" type="range" min="1" max="4" step="0.5" value={barWidth} onChange={(e) => setBarWidth(Number(e.target.value))} className="w-full accent-fg" />
+                    <input id="bar-width" type="range" min="1" max="4" step="0.5" value={barWidth} onChange={(e) => setBarWidth(Number(e.target.value))} className="h-6 w-full accent-fg" />
                   </div>
                   <div>
                     <label htmlFor="bar-fg" className="form-label">Bar colour</label>

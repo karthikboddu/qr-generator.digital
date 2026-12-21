@@ -185,7 +185,7 @@ function CustomizeDesign({ customization, onChange }) {
                     gradientColor: customization.gradientColor || '#2563EB',
                   })
                 }
-                className="w-4 h-4 accent-[#09090B] dark:accent-[#FAFAFA] cursor-pointer"
+                className="h-5 w-5 cursor-pointer accent-[#09090B] dark:accent-[#FAFAFA]"
               />
             </label>
 

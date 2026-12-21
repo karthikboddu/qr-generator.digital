@@ -89,7 +89,7 @@ function Login() {
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label htmlFor="password" className="form-label mb-0">Password</label>
-                  <Link to="/forgot-password" className="text-xs text-fg-muted hover:text-fg transition-colors">
+                  <Link to="/forgot-password" className="tap-target text-xs text-fg-muted hover:text-fg transition-colors">
                     Forgot password?
                   </Link>
                 </div>
@@ -120,7 +120,7 @@ function Login() {
 
             <div className="mt-6 pt-6 border-t border-line text-center text-sm text-fg-muted ">
               Don&apos;t have an account?{' '}
-              <Link to="/register" className="text-fg hover:underline font-medium transition-colors">
+              <Link to="/register" className="tap-target text-fg hover:underline font-medium transition-colors">
                 Create one
               </Link>
             </div>

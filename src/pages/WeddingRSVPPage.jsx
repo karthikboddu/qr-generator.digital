@@ -175,7 +175,7 @@ function WeddingRSVPPage() {
               <Heart size={10} />
               Wedding QR Suite
             </div>
-            <h1 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 5vw, 56px)', color: 'var(--text-primary)', margin: '0 0 18px', lineHeight: 1.05, letterSpacing: '-0.03em' }}>
+            <h1 style={{ fontFamily: 'Plus Jakarta Sans, Inter, sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 5vw, 56px)', color: 'var(--text-primary)', margin: '0 0 18px', lineHeight: 1.05, letterSpacing: '-0.03em', textWrap: 'balance' }}>
               Create Beautiful Wedding RSVP QR Codes
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: 18, lineHeight: 1.7, maxWidth: 780, margin: '0 auto 26px' }}>
@@ -309,7 +309,7 @@ function WeddingRSVPPage() {
                   <p style={{ color: 'var(--text-secondary)', fontSize: 12, lineHeight: 1.6, margin: '0 0 14px' }}>{preset.description}</p>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                     {preset.tags.map((tag) => (
-                      <span key={tag} style={{ padding: '5px 7px', fontSize: 10, borderRadius: 999, background: 'var(--bg-card)', color: 'var(--text-muted)' }}>
+                      <span key={tag} style={{ padding: '5px 8px', fontSize: 11, borderRadius: 999, background: 'var(--bg-card)', color: 'var(--text-muted)' }}>
                         {tag}
                       </span>
                     ))}

@@ -287,8 +287,8 @@ function AnalyticsModal({ qr, onClose }) {
               <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 16px' }}>Scans — Last 30 Days</p>
               <MiniBarChart data={analytics.timeline} color="#A1A1AA" height={80} />
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '6px' }}>
-                <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>30 days ago</span>
-                <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Today</span>
+                <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>30 days ago</span>
+                <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Today</span>
               </div>
             </div>
 
@@ -610,7 +610,7 @@ function Dashboard() {
         <LeadSubmissionsModal qr={leadModal} onClose={() => setLeadModal(null)} />
       )}
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 24px 80px' }}>
+      <div style={{ width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '32px 24px 80px' }}>
         {/* Page header */}
         <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -646,7 +646,7 @@ function Dashboard() {
         </div>
 
         {/* Stats row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px,1fr))', gap: '16px', marginBottom: '32px' }}>
+        <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <StatCard icon={QrCode} label="Total QR Codes" value={stats.totalQRs} color="#A1A1AA" />
           <StatCard icon={Eye} label="Total Scans" value={stats.totalScans} color="#A1A1AA" />
           <StatCard icon={Zap} label="Dynamic QRs" value={stats.dynamicQRs} color="#A1A1AA" />
@@ -659,7 +659,7 @@ function Dashboard() {
           borderBottom: '1px solid var(--border-subtle)',
           marginBottom: '24px', paddingBottom: '8px',
         }}>
-          <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', maxWidth: '100%' }}>
+          <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', maxWidth: '100%', minWidth: 0, flex: '1 1 auto' }}>
             {TABS.map(tab => (
               <button
                 key={tab.id}
@@ -759,12 +759,12 @@ function Dashboard() {
                             <h3 style={{ fontFamily: 'Plus Jakarta Sans', fontWeight: 600, fontSize: '15px', color: 'var(--text-primary)', margin: 0 }}>
                               {qr.title}
                             </h3>
-                            <span className="badge badge-purple" style={{ fontSize: '10px' }}>{qr.qr_type}</span>
+                            <span className="badge badge-purple" style={{ fontSize: '11px' }}>{qr.qr_type}</span>
                             {qr.lead_capture_enabled && (
-                              <span className="badge badge-green" style={{ fontSize: '10px' }}>RSVP / Form</span>
+                              <span className="badge badge-green" style={{ fontSize: '11px' }}>RSVP / Form</span>
                             )}
                             {!qr.is_active && (
-                              <span style={{ fontSize: '10px', padding: '2px 8px', borderRadius: '99px', background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
+                              <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '99px', background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
                                 Paused
                               </span>
                             )}
@@ -791,7 +791,7 @@ function Dashboard() {
                             <button
                               onClick={() => copyToClipboard(redirectUrl, qr.id + '-url')}
                               className="btn-ghost"
-                              style={{ padding: '3px 8px', fontSize: '10px' }}
+                              style={{ padding: '3px 8px', fontSize: '11px' }}
                             >
                               {copiedId === qr.id + '-url' ? <Check size={10} /> : <Copy size={10} />}
                               {copiedId === qr.id + '-url' ? 'Copied!' : 'Copy'}

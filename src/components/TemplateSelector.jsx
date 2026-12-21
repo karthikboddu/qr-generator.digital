@@ -179,7 +179,7 @@ function TemplateSelector({ currentSettings, onSelect }) {
                 type="button"
                 onClick={() => scroll('left')}
                 aria-label="Scroll left"
-                className="p-1 rounded-md text-fg-muted hover:text-fg hover:bg-line/50 "
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-fg-muted hover:bg-line/50 hover:text-fg"
               >
                 <ChevronLeft size={14} />
               </button>
@@ -187,7 +187,7 @@ function TemplateSelector({ currentSettings, onSelect }) {
                 type="button"
                 onClick={() => scroll('right')}
                 aria-label="Scroll right"
-                className="p-1 rounded-md text-fg-muted hover:text-fg hover:bg-line/50 "
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-fg-muted hover:bg-line/50 hover:text-fg"
               >
                 <ChevronRight size={14} />
               </button>
