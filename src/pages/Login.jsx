@@ -68,7 +68,7 @@ function Login() {
 
             <OAuthButtons onError={setError} />
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form method="post" onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="email" className="form-label">Email</label>
                 <div className="relative">
@@ -76,7 +76,7 @@ function Login() {
                   <input
                     type="email"
                     id="email"
-                    autoComplete="email"
+                    autoComplete="username"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="dark-input pl-10 h-11"

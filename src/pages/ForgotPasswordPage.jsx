@@ -47,7 +47,7 @@ function ForgotPasswordPage() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form method="post" onSubmit={handleSubmit} className="space-y-5">
                 {error && (
                   <div role="alert" className="rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-[13px] text-danger">
                     {error}

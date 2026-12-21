@@ -122,12 +122,14 @@ function PricingPage() {
     '@type': 'Product',
     name: 'QR Gen',
     description: 'QR code generator with dynamic QR codes, scan analytics and bulk generation.',
+    image: ['https://qr-generator.cloud/og-image.png', 'https://qr-generator.cloud/web-app-manifest-512x512.png'],
     brand: { '@type': 'Brand', name: 'QR Gen' },
     offers: PLANS.map((plan) => ({
       '@type': 'Offer',
       name: plan.name,
       price: plan.id === 'pro' ? String(PRO_PRICING.monthly.amount / 100) : '0',
       priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
       url: 'https://qr-generator.cloud/pricing',
     })),
   };

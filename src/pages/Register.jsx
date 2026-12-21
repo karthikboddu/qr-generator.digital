@@ -83,7 +83,7 @@ function Register() {
 
             <OAuthButtons onError={setError} />
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form method="post" onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="name" className="form-label">Full name</label>
                 <div className="relative">
@@ -108,7 +108,7 @@ function Register() {
                   <input
                     type="email"
                     id="email"
-                    autoComplete="email"
+                    autoComplete="username"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="dark-input pl-10 h-11"
