@@ -1,12 +1,14 @@
-# Razorpay payments (Pro plan)
+# Payments (Pro plan)
 
-Three Supabase Edge Functions take payments for Pro:
+These Supabase Edge Functions take payments for Pro:
 
 | Function | Called by | What it does |
 |---|---|---|
 | `razorpay-order` | Pricing page | Creates a Razorpay order for monthly or yearly Pro |
 | `razorpay-verify` | Pricing page, after Checkout | Checks the payment signature and switches the user to Pro |
 | `razorpay-webhook` | Razorpay | Backup: activates Pro even if the customer closed the tab |
+| `play-verify` | Android app, after a Google Play purchase | Checks the purchase with Google and switches the user to Pro |
+| `delete-account` | /delete-account page and the app's Account screen | Permanently deletes the signed-in user and their data |
 
 Each function is one self-contained `index.ts`, so you can deploy it with the CLI
 or paste it into the Supabase Dashboard editor.
@@ -64,6 +66,46 @@ charged amount with the `PRO_PRICE_MONTHLY` / `PRO_PRICE_YEARLY` secrets.
 7. **Go live.** Complete Razorpay KYC, switch to Live mode, generate live keys, run
    `supabase secrets set` again with the live keys, and add the webhook again in Live mode.
 
+## Google Play passes (Android app)
+
+The Android app sells the same 1-month and 1-year passes through Google Play.
+`play-verify` checks each purchase with Google and extends Pro with the same rules
+as Razorpay (time is added after the current end date). Rows appear in
+`public.payments` with `provider = 'google_play'`.
+
+1. **Database.** Run `20261221000000_google_play_payments.sql` in the SQL Editor.
+2. **Play products.** In Play Console → QR Gen: QR Scanner & Maker → Monetise with Play →
+   Products → In-app products, create two **one-time** products (Play only allows this
+   after a build has been uploaded to a testing track):
+   - `pro_month_pass`, ₹499, "1 month of QR Gen Pro"
+   - `pro_year_pass`, ₹4,999, "1 year of QR Gen Pro"
+3. **Service account.** In Google Cloud Console (any project), create a service account
+   and a JSON key for it. In Play Console → Users and permissions → Invite new users,
+   add the service account's email with the app's **View financial data** and
+   **Manage orders and subscriptions** permissions.
+4. **Secret.** Add the whole JSON key as one secret:
+   ```sh
+   supabase secrets set GOOGLE_PLAY_SERVICE_ACCOUNT_JSON="$(cat play-service-account.json)"
+   ```
+   Don't commit that file.
+5. **Deploy.** `supabase functions deploy play-verify` (keep JWT verification on), or
+   paste `play-verify/index.ts` into the Dashboard editor.
+6. **Test.** Add your Gmail under Play Console → Settings → License testing, install the
+   app from the internal testing link, and buy a pass: test purchases are free and
+   switch on Pro like a real one.
+
+## Account deletion (required by Google Play)
+
+1. Run `20261221010000_account_deletion.sql` in the SQL Editor. Without it, deleting
+   a user who has AI QR codes or sent a contact message fails.
+2. Deploy `delete-account` (keep JWT verification on):
+   `supabase functions deploy delete-account`, or paste `delete-account/index.ts`
+   into the Dashboard editor.
+3. Test with a throwaway account on /delete-account.
+
+In Play Console's Data safety form, the account deletion URL is
+`https://qr-generator.cloud/delete-account`.
+
 ## Troubleshooting
 
 **"blocked by CORS policy … preflight … does not have HTTP ok status"** means
@@ -71,6 +113,10 @@ Supabase couldn't run the function. Either it isn't deployed under exactly that
 name, or it crashed on start. Open Edge Functions → the function → Logs (or
 Invocations) to see which. The function itself always answers the browser's
 preflight with 200.
+
+**App says "Google Play does not recognise this purchase"** usually means the service
+account isn't added in Play Console yet, or was added less than a day ago (Google can
+take up to 24 hours to apply new access).
 
 **"Could not start the payment"** usually means a Razorpay secret is missing or
 wrong. The function's Logs show `Missing secret …` or Razorpay's error message.

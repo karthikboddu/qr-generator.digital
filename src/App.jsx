@@ -36,6 +36,7 @@ const SharedQR = lazyPage(() => import('./pages/SharedQR'));
 const AboutPage = lazyPage(() => import('./pages/AboutPage'));
 const FaqPage = lazyPage(() => import('./pages/FaqPage'));
 const PrivacyPolicyPage = lazyPage(() => import('./pages/PrivacyPolicyPage'));
+const DeleteAccountPage = lazyPage(() => import('./pages/DeleteAccountPage'));
 const ContactPage = lazyPage(() => import('./pages/ContactPage'));
 const Blog = lazyPage(() => import('./pages/Blog'));
 const BlogPost = lazyPage(() => import('./pages/BlogPost'));
@@ -114,6 +115,7 @@ function AppRoutes() {
       <Route path="/faq" element={<PageLayout><FaqPage /></PageLayout>} />
       <Route path="/privacy-policy" element={<PageLayout><PrivacyPolicyPage /></PageLayout>} />
       <Route path="/terms" element={<PageLayout><TermsPage /></PageLayout>} />
+      <Route path="/delete-account" element={<PageLayout><DeleteAccountPage /></PageLayout>} />
       <Route path="/forgot-password" element={<PageLayout><ForgotPasswordPage /></PageLayout>} />
       <Route path="/reset-password" element={<PageLayout><ResetPasswordPage /></PageLayout>} />
       <Route path="/barcode-generator" element={<PageLayout><BarcodeGeneratorPage /></PageLayout>} />
@@ -153,7 +155,7 @@ function AppRoutes() {
 const PRELOADS = [
   ['/login', Login], ['/register', Register], ['/qr/:qrId', SharedQR], ['/about', AboutPage],
   ['/r/:shortId', DynamicQRRedirect], ['/hub/:shortId', SocialHubPage], ['/faq', FaqPage],
-  ['/privacy-policy', PrivacyPolicyPage], ['/terms', TermsPage], ['/forgot-password', ForgotPasswordPage],
+  ['/privacy-policy', PrivacyPolicyPage], ['/terms', TermsPage], ['/delete-account', DeleteAccountPage], ['/forgot-password', ForgotPasswordPage],
   ['/reset-password', ResetPasswordPage], ['/barcode-generator', BarcodeGeneratorPage], ['/utm-builder', UtmBuilderPage],
   ['/pricing', PricingPage], ['/wedding-rsvp-qr-code-generator', WeddingRSVPPage], ['/features', FeaturesPage],
   ['/contact', ContactPage], ['/qr-scanner', QrScannerPage], ['/developers', DevelopersPage], ['/dashboard', Dashboard],

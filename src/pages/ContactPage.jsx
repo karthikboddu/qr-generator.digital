@@ -182,7 +182,7 @@ function ContactPage() {
               <div className="bg-surface border border-line rounded-2xl p-6 text-center">
                 <Mail size={20} className="mx-auto mb-2 text-fg " />
                 <p className="text-sm font-medium text-fg ">Direct Email</p>
-                <p className="text-xs text-fg-muted mt-1">info@qr-generator.digital</p>
+                <a href="mailto:hello@qr-generator.cloud" className="mt-1 inline-block text-xs text-fg-muted underline hover:text-fg">hello@qr-generator.cloud</a>
               </div>
             </div>
           </div>

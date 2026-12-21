@@ -27,8 +27,9 @@ const STATIC_ROUTES = [
   { path: '/faq', priority: 0.6 },
   { path: '/about', priority: 0.5 },
   { path: '/contact', priority: 0.5 },
-  { path: '/privacy-policy', priority: 0.3, changefreq: 'yearly' },
+  { path: '/privacy-policy', priority: 0.3, changefreq: 'yearly', lastmod: '2026-12-21' },
   { path: '/terms', priority: 0.3, changefreq: 'yearly' },
+  { path: '/delete-account', priority: 0.2, changefreq: 'yearly', lastmod: '2026-12-21' },
 ];
 
 export function getPublicRoutes() {

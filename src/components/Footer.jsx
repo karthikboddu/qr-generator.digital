@@ -49,6 +49,7 @@ const COLUMNS = [
       { to: '/contact', label: 'Contact' },
       { to: '/privacy-policy', label: 'Privacy policy' },
       { to: '/terms', label: 'Terms of service' },
+      { to: '/delete-account', label: 'Delete account' },
     ],
   },
 ];
