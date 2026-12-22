@@ -24,10 +24,11 @@ function normaliseUrl(raw) {
  * Landing hero. The input is live: typing updates the preview on the right,
  * and submitting hands the URL to the studio below via `onCreate`.
  *
- * On type-specific generator pages pass `customHeading` / `customDescription`;
+ * On type-specific generator pages pass `customHeading` / `customDescription`
+ * (and `customEyebrow` to keep the page's keyword above a benefit headline);
  * the input is hidden there because the studio is already set to that type.
  */
-function HeroSection({ customHeading, customDescription, onCreate }) {
+function HeroSection({ customHeading, customEyebrow, customDescription, onCreate }) {
   const inputId = useId();
   const [url, setUrl] = useState('');
   const [swatch, setSwatch] = useState(SWATCHES[0]);
@@ -68,7 +69,12 @@ function HeroSection({ customHeading, customDescription, onCreate }) {
                 Branded QR codes, <span className="text-fg-subtle">ready to print in seconds.</span>
               </>
             ) : (
-              customHeading
+              <>
+                {customEyebrow && (
+                  <span className="eyebrow mb-5 block normal-case tracking-[0.02em] text-[13px]">{customEyebrow}</span>
+                )}
+                {customHeading}
+              </>
             )}
           </h1>
 

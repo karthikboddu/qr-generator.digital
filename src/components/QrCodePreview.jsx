@@ -19,6 +19,10 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { openQrScanner } from '../lib/qrScannerEvents';
+import { isProUser } from '../lib/plans';
+
+// Types that hold a link, so a dynamic code could replace them.
+const LINK_TABS = ['url', 'menu', 'google-review', 'file', 'app-store', 'resume', 'facebook', 'twitter', 'instagram', 'youtube'];
 
 function hexToRgb(hex) {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -440,6 +444,8 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
   const [copiedSvg, setCopiedSvg] = useState(false);
   const [downloadFormat, setDownloadFormat] = useState(null);
   const [cardModalOpen, setCardModalOpen] = useState(false);
+  const [downloadedTab, setDownloadedTab] = useState(null);
+  const showDynamicPrompt = downloadedTab === activeTab && LINK_TABS.includes(activeTab) && !isProUser(user);
 
   const downloadFile = (dataUrl, extension) => {
     const link = document.createElement('a');
@@ -454,6 +460,7 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
     try {
       const dataUrl = await (await import('html-to-image')).toPng(qrRef.current, { cacheBust: true, pixelRatio: 4 });
       downloadFile(dataUrl, 'png');
+      setDownloadedTab(activeTab);
     } catch (err) {
       console.error('Failed to download PNG', err);
     } finally {
@@ -467,6 +474,7 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
     try {
       const dataUrl = await (await import('html-to-image')).toSvg(qrRef.current, { cacheBust: true });
       downloadFile(dataUrl, 'svg');
+      setDownloadedTab(activeTab);
     } catch (err) {
       console.error('Failed to download SVG', err);
     } finally {
@@ -517,6 +525,7 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
       link.href = url;
       link.click();
       URL.revokeObjectURL(url);
+      setDownloadedTab(activeTab);
     } catch (err) {
       console.error('Error generating bundle:', err);
     } finally {
@@ -649,6 +658,29 @@ function QrCodePreview({ value, customization, activeTab, onSave, isSaving, save
               {downloadFormat === 'zip' ? 'Zipping...' : 'All Sizes ZIP'}
             </button>
           </div>
+
+          {showDynamicPrompt && (
+            <div role="status" className="relative rounded-xl border border-line bg-canvas p-4 pr-11">
+              <p className="text-[13px] font-semibold text-fg">Printing this? Make it editable</p>
+              <p className="mt-1 text-xs leading-relaxed text-fg-muted">
+                With a dynamic code, a changed link never means a reprint.
+              </p>
+              <Link
+                to="/generator/dynamic-qr-generator"
+                className="mt-2 inline-block text-xs font-semibold text-brand-ink hover:underline"
+              >
+                Get 5 free dynamic codes
+              </Link>
+              <button
+                type="button"
+                onClick={() => setDownloadedTab(null)}
+                aria-label="Dismiss"
+                className="absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded-lg text-fg-subtle hover:text-fg"
+              >
+                <X size={14} />
+              </button>
+            </div>
+          )}
 
           <div className="grid grid-cols-2 gap-2">
             <button

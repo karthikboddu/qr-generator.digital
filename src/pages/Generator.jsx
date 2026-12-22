@@ -13,6 +13,7 @@ import FeaturesSection from '../components/landing/FeaturesSection';
 import HowItWorksSection from '../components/landing/HowItWorksSection';
 import SeoDirectorySection from '../components/landing/SeoDirectorySection';
 import { HOME_FAQS, HOW_IT_WORKS_STEPS } from '../data/landing';
+import { contentTypes } from '../data/contentTypes';
 import { GENERATOR_GUIDES } from '../data/generatorGuides';
 import GuideSection from '../components/landing/GuideSection';
 import CtaSection from '../components/landing/CtaSection';
@@ -124,6 +125,11 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
   const generatorRoute = TAB_TO_ROUTE[activeTab] || `${activeTab}-qr-generator`;
   const generatorPath = activeTab === 'url' ? '/' : `/generator/${generatorRoute}`;
   const isHome = activeTab === 'url' && location.pathname === '/';
+  // Benefit headline, only on that type's own page (templates share the same tabs).
+  const pageHeading =
+    location.pathname.replace(/\/+$/, '') === generatorPath
+      ? contentTypes.find((type) => type.id === generatorRoute)?.heading
+      : undefined;
 
   const generatorTitle = isHome
     ? 'Free QR Code Generator with Logo & Colors | QR Gen'
@@ -531,7 +537,8 @@ function Generator({ initialContentType = 'url', disableSeo = false }) {
       )}
 
       <HeroSection
-        customHeading={isHome ? null : `${typeLabel} QR Code Generator`}
+        customHeading={isHome ? null : pageHeading || `${typeLabel} QR Code Generator`}
+        customEyebrow={pageHeading ? `${typeLabel} QR code generator` : null}
         customDescription={isHome ? null : generatorDescription}
         onCreate={handleHeroCreate}
       />

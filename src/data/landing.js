@@ -44,7 +44,7 @@ export const HOME_FAQS = [
   {
     question: 'Is QR Gen really free?',
     answer:
-      'Yes. Static QR codes are free for personal and commercial use, with no sign-up, no scan limits, and no watermark. Paid plans only add dynamic QR codes at scale, bulk tools, and team analytics.',
+      'Yes. Static QR codes are free for personal and commercial use, with no sign-up, no scan limits, and no watermark. Pro only adds unlimited dynamic QR codes, full scan analytics and bulk generation.',
   },
   {
     question: 'Do static QR codes expire?',

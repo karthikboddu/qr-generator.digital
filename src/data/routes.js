@@ -10,9 +10,16 @@ import { GENERATOR_ALIASES } from './generatorAliases';
  */
 const SITE_UPDATED = '2026-12-11';
 
+/** Generator pages edited since SITE_UPDATED. */
+const GENERATOR_UPDATED = {
+  'google-review-qr-code-generator': '2026-12-22',
+  'dynamic-qr-generator': '2026-12-22',
+  'upi-qr-code-generator': '2026-12-22',
+};
+
 
 const STATIC_ROUTES = [
-  { path: '/', priority: 1.0, changefreq: 'weekly' },
+  { path: '/', priority: 1.0, changefreq: 'weekly', lastmod: '2026-12-22' },
   { path: '/features', priority: 0.8 },
   { path: '/pricing', priority: 0.8 },
   { path: '/templates', priority: 0.8 },
@@ -24,7 +31,7 @@ const STATIC_ROUTES = [
   { path: '/developers', priority: 0.6 },
   { path: '/inspiration', priority: 0.6 },
   { path: '/blog', priority: 0.7, changefreq: 'weekly' },
-  { path: '/faq', priority: 0.6 },
+  { path: '/faq', priority: 0.6, lastmod: '2026-12-22' },
   { path: '/about', priority: 0.5 },
   { path: '/contact', priority: 0.5 },
   { path: '/privacy-policy', priority: 0.3, changefreq: 'yearly', lastmod: '2026-12-21' },
@@ -38,7 +45,7 @@ export function getPublicRoutes() {
   );
   return [
     ...STATIC_ROUTES.map((r) => ({ changefreq: 'monthly', lastmod: SITE_UPDATED, ...r })),
-    ...generatorSlugs.map((slug) => ({ path: `/generator/${slug}`, priority: 0.8, changefreq: 'monthly', lastmod: SITE_UPDATED })),
+    ...generatorSlugs.map((slug) => ({ path: `/generator/${slug}`, priority: 0.8, changefreq: 'monthly', lastmod: GENERATOR_UPDATED[slug] || SITE_UPDATED })),
     ...blogPosts.map((post) => ({ path: `/blog/${post.slug}`, priority: 0.6, changefreq: 'yearly', lastmod: post.dateIso || SITE_UPDATED })),
   ];
 }
