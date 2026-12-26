@@ -15,6 +15,8 @@ const GENERATOR_UPDATED = {
   'google-review-qr-code-generator': '2026-12-22',
   'dynamic-qr-generator': '2026-12-22',
   'upi-qr-code-generator': '2026-12-22',
+  'youtube-qr-code-generator': '2026-12-26',
+  'bank-account-qr-generator': '2026-12-26',
 };
 
 

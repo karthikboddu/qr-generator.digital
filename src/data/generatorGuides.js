@@ -149,6 +149,7 @@ export const GENERATOR_GUIDES = {
       'Open the video, channel or playlist on YouTube and tap Share, then Copy link.',
       'Choose YouTube as the QR type and paste the link.',
       'To start a video at a certain moment, add ?t=90 (seconds) to the end of a youtu.be link.',
+      'Optional: open Logo Embedding and upload your channel avatar or a play-button icon, so people can see it is a YouTube link before they scan.',
       'Scan the code with your phone to check it opens the right video, then download it.',
     ],
     useCases: [
@@ -176,6 +177,14 @@ export const GENERATOR_GUIDES = {
       {
         question: 'Can I change the video after printing?',
         answer: 'Not with a static code, because the link is stored in the code itself. A dynamic QR code lets you change the video at any time without reprinting.',
+      },
+      {
+        question: 'How do I make a QR code for my YouTube channel instead of one video?',
+        answer: 'Paste your channel link, for example youtube.com/@yourname, instead of a video link. The code then opens your channel page, where people can subscribe and browse all your videos. Add ?sub_confirmation=1 to the link to show the subscribe prompt straight away.',
+      },
+      {
+        question: 'Can I put a logo in the middle of a YouTube QR code?',
+        answer: 'Yes. Upload your channel avatar or a play-button icon under Logo Embedding. Keep the logo to about a fifth of the code’s width so the code still scans, and test it with your phone before printing.',
       },
     ],
   },
@@ -539,6 +548,10 @@ export const GENERATOR_GUIDES = {
       'Sharing more than needed. The QR code should hold only what a payer needs: name, account number, IFSC and bank.',
     ],
     faqs: [
+      {
+        question: 'Can I create a QR code for my bank account?',
+        answer: 'Yes, for free. Choose Bank account as the QR type, enter the account holder name, account number, IFSC and bank name, then download the code as PNG or SVG. Anyone who scans it sees the details and can copy them into their banking app.',
+      },
       {
         question: 'How do I get a QR code that people can pay with?',
         answer: 'Create a UPI QR code with your UPI ID. Customers scan it with Google Pay, PhonePe, Paytm, BHIM or their bank’s app and pay straight into your linked bank account.',
