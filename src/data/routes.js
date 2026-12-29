@@ -12,9 +12,10 @@ const SITE_UPDATED = '2026-12-11';
 
 /** Generator pages edited since SITE_UPDATED. */
 const GENERATOR_UPDATED = {
-  'google-review-qr-code-generator': '2026-12-22',
-  'dynamic-qr-generator': '2026-12-22',
-  'upi-qr-code-generator': '2026-12-22',
+  'google-review-qr-code-generator': '2026-12-29',
+  'dynamic-qr-generator': '2026-12-29',
+  'upi-qr-code-generator': '2026-12-29',
+  'menu-qr-code-generator': '2026-12-29',
   'youtube-qr-code-generator': '2026-12-26',
   'bank-account-qr-generator': '2026-12-26',
 };
@@ -32,7 +33,7 @@ const STATIC_ROUTES = [
   { path: '/wedding-rsvp-qr-code-generator', priority: 0.8 },
   { path: '/developers', priority: 0.6 },
   { path: '/inspiration', priority: 0.6 },
-  { path: '/blog', priority: 0.7, changefreq: 'weekly' },
+  { path: '/blog', priority: 0.7, changefreq: 'weekly', lastmod: '2026-12-29' },
   { path: '/faq', priority: 0.6, lastmod: '2026-12-22' },
   { path: '/about', priority: 0.5 },
   { path: '/contact', priority: 0.5 },

@@ -54,6 +54,7 @@ export const GENERATOR_GUIDES = {
   },
 
   upi: {
+    related: { to: '/blog/how-to-create-a-upi-qr-code-for-your-shop', title: 'How to create a UPI QR code for your shop' },
     title: 'How to create a UPI payment QR code',
     intro: [
       'A UPI QR code lets customers pay you from any UPI app, such as Google Pay, PhonePe, Paytm or BHIM, by scanning and confirming. The code contains your UPI ID (VPA), your name and, optionally, a fixed amount.',
@@ -433,6 +434,7 @@ export const GENERATOR_GUIDES = {
   },
 
   dynamic: {
+    related: { to: '/blog/how-to-track-qr-scans', title: 'How to track QR code scans, and how to read the numbers' },
     title: 'How to create a dynamic QR code',
     intro: [
       'A dynamic QR code points to a short link that we host, which then sends people to your destination. Because the code itself never changes, you can change where it goes at any time, even after it is printed on 10,000 flyers.',
@@ -564,6 +566,7 @@ export const GENERATOR_GUIDES = {
   },
 
   menu: {
+    related: { to: '/blog/how-restaurants-use-qr-menus', title: 'QR code menus for restaurants: setup, printing and price changes' },
     title: 'How to create a QR code for your restaurant menu',
     intro: [
       'A menu QR code links guests to your menu as a PDF or web page. They see it on their own phone, in their own language settings and zoom level, and you avoid reprinting paper menus.',
@@ -605,6 +608,7 @@ export const GENERATOR_GUIDES = {
   },
 
   'google-review': {
+    related: { to: '/blog/how-to-use-qr-codes-for-your-business', title: 'How to use QR codes for your business' },
     title: 'How to create a Google review QR code',
     intro: [
       'A Google review QR code takes customers straight to the “write a review” box for your business, instead of making them search for you and find the right button.',

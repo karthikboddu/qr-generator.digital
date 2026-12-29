@@ -21,7 +21,7 @@ function BlogPost() {
     image: post.image,
     datePublished: post.dateIso,
     author: {
-      '@type': 'Person',
+      '@type': post.author === 'QR Gen Team' ? 'Organization' : 'Person',
       name: post.author,
     },
     publisher: {

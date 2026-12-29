@@ -1,5 +1,6 @@
 import React from 'react';
-import { Check, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { Container } from '../ui';
 import Accordion from '../Accordion';
 
@@ -74,6 +75,18 @@ function GuideSection({ guide }) {
                 ))}
               </ul>
             </div>
+            {guide.related && (
+              <Link
+                to={guide.related.to}
+                className="group block rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
+              >
+                <span className="text-[13px] text-fg-muted">Read next</span>
+                <span className="mt-1.5 flex items-start justify-between gap-4 text-[15px] font-semibold">
+                  {guide.related.title}
+                  <ArrowRight size={16} className="mt-1 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            )}
           </aside>
         </div>
 

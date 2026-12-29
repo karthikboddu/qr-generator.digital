@@ -281,27 +281,83 @@ export const blogPosts = [
   },
   {
     slug: 'how-restaurants-use-qr-menus',
-    title: 'How Restaurants Use QR Menus to Boost Sales and Safety',
-    author: 'Chef Alex',
-    date: 'April 23, 2026',
-    dateIso: '2026-04-23',
+    title: 'QR Code Menus for Restaurants: Setup, Printing and Price Changes',
+    author: 'QR Gen Team',
+    date: 'December 29, 2026',
+    dateIso: '2026-12-29',
     image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070',
-    excerpt: 'QR menus are more than just a contactless alternative. Discover how modern restaurants are using dynamic QR codes to increase order values, update menus instantly, and collect customer feedback.',
-    metaDescription: 'How restaurants use QR menus to update dishes and prices instantly, raise order values and collect feedback, plus tips on table placement.',
+    excerpt: 'How to set up a QR code menu guests will actually use: PDF or web page, static or dynamic, what size to print, where to put it, and how to change prices without reprinting.',
+    metaDescription: 'Set up a restaurant QR code menu: PDF or web page, static or dynamic code, print sizes, table placement, and how to change prices without reprinting.',
     content: `
-      <p>The restaurant industry has undergone a massive digital transformation, and at the center of it is the <strong>QR code menu</strong>. Initially adopted as a touchless safety measure, QR menus have evolved into powerful tools that drive sales, reduce printing costs, and improve the overall dining experience.</p>
+      <p>A QR code menu is simple: guests point their phone camera at a code on the table and your menu opens. Most problems come from the decisions around it, such as a PDF nobody can read on a phone, a code too small to scan, or a printed code that points to last season’s prices.</p>
+      <p>This guide covers those decisions in the order you will face them.</p>
 
-      <h2>1. Instant Menu Updates Without Printing Costs</h2>
-      <p>One of the biggest pain points for restaurant owners is the cost and time associated with reprinting menus. Whether you're changing seasonal items, updating prices due to inflation, or just 86'ing a sold-out dish, paper menus are restrictive. By using a <strong>Dynamic PDF Menu QR Code</strong>, you can swap out the PDF file in the backend at any time. The physical QR code on the table remains exactly the same, but the digital menu updates instantly.</p>
+      <h2>Step 1: Choose a PDF or a web page</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>PDF menu</th><th>Web page menu</th></tr></thead>
+        <tbody>
+          <tr><td>Setup</td><td>Quick, if you already have the print file</td><td>Needs a website or online menu tool</td></tr>
+          <tr><td>Reading on a phone</td><td>Only good if designed for a small screen</td><td>Text fits the screen by itself</td></tr>
+          <tr><td>Changing a price</td><td>Export and upload the file again</td><td>Edit one line</td></tr>
+          <tr><td>Best for</td><td>Small cafés, fixed menus, a first try</td><td>Long menus and frequent changes</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>If you use a PDF, don’t upload the A4 or A3 file made for print. Make a phone version: one column, large text, prices next to the dish names, and a small file so it opens quickly on mobile data.</p>
 
-      <h2>2. Upselling with High-Quality Visuals</h2>
-      <p>A digital menu isn't restricted by the size of a piece of paper. Restaurants are using QR menus to link to highly visual, mobile-optimized landing pages. When customers see a mouth-watering, high-resolution image of your signature dessert or specialty cocktail, they are significantly more likely to order it. Studies show that visual digital menus can increase average ticket sizes by up to 15%.</p>
+      <h2>Step 2: Choose a static or dynamic code</h2>
+      <p>This choice decides whether you will have to reprint.</p>
+      <ul>
+        <li><strong>Static code:</strong> the menu link is stored in the pattern. It is free and never expires, but the link can’t be changed. It works well when the link stays the same and you edit the page behind it.</li>
+        <li><strong>Dynamic code:</strong> the pattern holds a short link that you can point somewhere else later. Swap the lunch menu for the festival menu and every printed code follows.</li>
+      </ul>
+      <p>A simple rule: if a new menu means a <em>new link</em>, which is usual with PDFs, use a <a href="/generator/dynamic-qr-generator">dynamic QR code</a>. The free plan includes five. If your menu always lives at the same web address, a static code from the <a href="/generator/menu-qr-code-generator">menu QR code generator</a> is enough.</p>
 
-      <h2>3. Seamless Table-Side Ordering and Payments</h2>
-      <p>Long wait times for the check can ruin an otherwise perfect dining experience. Many restaurants are integrating their QR codes with their Point of Sale (POS) systems. Guests can scan the code to not only view the menu but also order additional drinks and pay their bill directly from their phones via Apple Pay or UPI, turning tables faster and increasing staff efficiency.</p>
+      <h2>Step 3: Print it at the right size</h2>
+      <p>A useful rule of thumb is that a code should be about one tenth as wide as the distance it is scanned from.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Where</th><th>Typical distance</th><th>Code width</th></tr></thead>
+        <tbody>
+          <tr><td>Table tent or sticker</td><td>30 cm</td><td>3 cm or more</td></tr>
+          <tr><td>Counter card</td><td>50 cm</td><td>5 cm or more</td></tr>
+          <tr><td>Door or window</td><td>1 m</td><td>10 cm or more</td></tr>
+          <tr><td>Wall poster</td><td>2 m</td><td>20 cm or more</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Keep a clear margin around the code, use a dark code on a light background, and choose a matt finish. Glossy lamination reflects ceiling lights and is a common reason codes won’t scan at dinner time. Our guide to <a href="/blog/best-qr-code-colors-for-scanning">QR code colours that scan</a> lists safe colour pairs.</p>
 
-      <h2>4. Gathering Instant Customer Feedback and Reviews</h2>
-      <p>Why wait for a Yelp review when you can catch feedback before the customer even leaves the building? By placing a "Review Us" QR code at the bottom of the receipt or on the table tent, restaurants can direct happy diners straight to their Google Business profile. This is an incredible strategy for local SEO and building online reputation.</p>
+      <h2>Step 4: Put it where guests look</h2>
+      <ul>
+        <li><strong>On every table,</strong> not only at the entrance, with a short label such as “Scan for menu”.</li>
+        <li><strong>In the window,</strong> so people passing by can check dishes and prices before they come in.</li>
+        <li><strong>On takeaway bags,</strong> so customers have the menu at home for the next order.</li>
+        <li><strong>Next to the Wi-Fi code,</strong> if your mobile signal is weak indoors. A <a href="/generator/wifi-qr-code-generator">Wi-Fi QR code</a> lets guests connect without typing a password.</li>
+      </ul>
+
+      <h2>Changing prices without reprinting</h2>
+      <p>With a dynamic code, put the new menu online, open your dashboard, replace the destination link and save. Then scan one of the printed codes yourself to check that the new menu opens. It takes a minute, and it is the step people skip.</p>
+
+      <h2>Ask for a review at the right moment</h2>
+      <p>A second code on the bill folder can open your Google review page. Make it with the <a href="/generator/google-review-qr-code-generator">Google review QR code generator</a>, and ask every guest rather than only the happy ones. Google’s policies discourage picking who to ask, and don’t allow offering anything in return for a review.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Linking to a file in personal cloud storage that is later moved or made private.</li>
+        <li>Removing paper menus completely. Keep a few for guests with no phone, a flat battery or poor eyesight.</li>
+        <li>Printing hundreds of codes before testing one on both an iPhone and an Android phone.</li>
+        <li>Leaving stained or scratched stickers on tables. Check them when you clean.</li>
+      </ul>
+
+      <h2>Quick answers</h2>
+      <h3>Do guests need an app?</h3>
+      <p>No. Current iPhones and most Android phones scan QR codes from the built-in camera.</p>
+      <h3>Does a QR code menu cost anything?</h3>
+      <p>The code itself can be free. Static codes from QR Gen are free with no watermark, and five dynamic codes are included on the free plan. You pay only for printing.</p>
+      <h3>Can I see how many people scan the menu?</h3>
+      <p>Yes, with a dynamic code. See <a href="/blog/how-to-track-qr-scans">how to track QR code scans</a>.</p>
     `,
   },
   {
@@ -419,32 +475,77 @@ export const blogPosts = [
   },
   {
     slug: 'how-to-track-qr-scans',
-    title: 'How to Track QR Code Scans: A Complete Analytics Guide',
-    author: 'Mark Metrics',
-    date: 'April 10, 2026',
-    dateIso: '2026-04-10',
+    title: 'How to Track QR Code Scans: Dynamic Codes and UTM Tags',
+    author: 'QR Gen Team',
+    date: 'December 29, 2026',
+    dateIso: '2026-12-29',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070',
-    excerpt: 'Stop guessing if your marketing is working. Learn the difference between static and dynamic QR codes, and how to track scans, locations, and user devices in real-time.',
-    metaDescription: 'Static vs dynamic QR codes explained, and how to track scans, devices and dates to measure what your printed campaigns deliver.',
+    excerpt: 'Two ways to measure a printed QR code: a dynamic code that counts scans, and UTM tags that show what visitors do next. How to set up both, and how to read the numbers.',
+    metaDescription: 'Track QR code scans two ways: a dynamic code that counts every scan, and UTM tags in Google Analytics. How to set up both and read the numbers correctly.',
     content: `
-      <p>Printing a QR code on a billboard, direct mailer, or product packaging is only half the battle. If you aren't tracking how many people scan it, you have no idea if your marketing campaign is actually yielding a return on investment (ROI). Here is the complete guide to <strong>QR code tracking and analytics</strong>.</p>
+      <p>There are two ways to find out whether a printed QR code is working. A <strong>dynamic code</strong> counts the scans. <strong>UTM tags</strong> on the link tell your website analytics where visitors came from. They answer different questions, and using both costs nothing extra.</p>
 
-      <h2>Static vs. Dynamic QR Codes</h2>
-      <p>The most important concept to understand is the difference between static and dynamic codes. A <strong>Static QR Code</strong> directly encodes the final destination (like "www.yourwebsite.com") into the image pattern. Because there is no intermediary server, <em>static QR codes cannot be tracked</em> by the generator.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Dynamic QR code</th><th>UTM tags</th></tr></thead>
+        <tbody>
+          <tr><td>Question it answers</td><td>How many times was it scanned?</td><td>What did those visitors do on my site?</td></tr>
+          <tr><td>Works with a static code</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Needs your own website</td><td>No</td><td>Yes, with analytics installed</td></tr>
+          <tr><td>Link can be changed later</td><td>Yes</td><td>Only if the code is dynamic</td></tr>
+        </tbody>
+      </table>
+      </div>
 
-      <p>A <strong>Dynamic QR Code</strong>, however, encodes a short tracking URL (e.g., "qr-gen.digital/r/123"). When a user scans the code, they hit our servers for a fraction of a second, we log the scan data, and then we instantly redirect them to your final destination. <em>To track analytics, you must generate a Dynamic QR code.</em></p>
+      <h2>Can you track a static QR code?</h2>
+      <p>Not the scan itself. A static code holds your link directly, so the phone goes straight to the page and nobody in between can count it. What you can do is add UTM tags to the link before making the code, then count the visits in your own analytics. If the code opens something you don’t control, such as a social profile or a review page, a static code can’t be measured.</p>
 
-      <h2>What Data Can You Track?</h2>
-      <p>When you use our Dynamic QR generator, our analytics dashboard provides a wealth of actionable data:</p>
+      <h2>Method 1: Count scans with a dynamic code</h2>
+      <ol>
+        <li>Sign in and choose the <a href="/generator/dynamic-qr-generator">Dynamic QR</a> type.</li>
+        <li>Name the code after its location, such as “Counter card” or “March flyer”.</li>
+        <li>Paste the destination link, create the code and download it.</li>
+        <li>Open your dashboard after it is printed to see the count.</li>
+      </ol>
+      <p>In QR Gen, the free plan shows the total number of scans for each of your five dynamic codes. Pro adds scans by day, device and browser, plus a CSV export.</p>
+
+      <h2>Method 2: Add UTM tags for Google Analytics</h2>
+      <p>UTM tags are short labels at the end of a link. Three are enough for print:</p>
       <ul>
-        <li><strong>Total Scans vs. Unique Scans:</strong> See how many total times the code was scanned, and how many unique individuals scanned it.</li>
-        <li><strong>Time and Date:</strong> Identify peak scanning hours. Do people scan your coffee shop flyer more in the morning or evening?</li>
-        <li><strong>Geographic Location:</strong> Discover which cities or neighborhoods are engaging most with your printed materials. (Note: This is based on IP address routing, which provides regional data, not precise GPS).</li>
-        <li><strong>Device OS:</strong> See if your audience uses iOS or Android, which is crucial if you are linking to an app download.</li>
+        <li><strong>utm_source:</strong> where the code is, for example <em>table-tent</em></li>
+        <li><strong>utm_medium:</strong> always <em>qr</em>, so that all your codes group together</li>
+        <li><strong>utm_campaign:</strong> the reason, for example <em>diwali-2026</em></li>
+      </ul>
+      <p>The finished link looks like this: <em>yourshop.com/offer?utm_source=table-tent&amp;utm_medium=qr&amp;utm_campaign=diwali-2026</em>. The free <a href="/utm-builder">UTM link builder</a> puts it together for you. In Google Analytics 4, open the Traffic acquisition report and look for <em>table-tent / qr</em> under session source / medium.</p>
+      <p>Use lower case every time. Analytics treats <em>QR</em> and <em>qr</em> as two different sources.</p>
+
+      <h2>Use one code per location</h2>
+      <p>This matters more than any tool. If the same code is on your flyer, window and counter, you get one number and can’t tell which spot earned it. Make a separate code for each, even when they all open the same page.</p>
+
+      <h2>How to read the numbers</h2>
+      <ul>
+        <li><strong>Scans are not people.</strong> One guest who scans twice counts as two scans. Your own tests count too, so note the number on the day you print.</li>
+        <li><strong>Scans and visits won’t match.</strong> Some people close the page before it loads, and some browsers block analytics. Expect visits to be lower than scans.</li>
+        <li><strong>Compare with the number of people who saw it.</strong> 20 scans from 200 flyers is a 10% scan rate. 20 scans from a poster in a busy station is a weak result.</li>
+        <li><strong>Give it time.</strong> Look after a full week, so that weekdays and weekends are both included.</li>
       </ul>
 
-      <h2>A/B Testing with UTM Parameters</h2>
-      <p>For advanced marketers, combine Dynamic QR codes with Google Analytics UTM parameters. If you place a QR code on a flyer and another on a poster, use the same base URL but different UTM tags (e.g., \`?utm_source=qr&utm_medium=flyer\`). Then, use our dashboard to see total scans, and check your Google Analytics to see what those users actually did once they reached your website.</p>
+      <h2>If a code gets few scans</h2>
+      <p>Change one thing at a time, in this order:</p>
+      <ol>
+        <li><strong>The label.</strong> “Scan for today’s menu” gives people a reason. A bare code doesn’t.</li>
+        <li><strong>The position.</strong> Eye level, good light, and somewhere people wait.</li>
+        <li><strong>The size.</strong> At least 3 cm on a table, and about 10 cm for every metre of distance.</li>
+        <li><strong>The colours.</strong> Check yours against these <a href="/blog/best-qr-code-colors-for-scanning">colour pairs that scan reliably</a>.</li>
+      </ol>
+
+      <h2>Quick answers</h2>
+      <h3>Is it free to track QR code scans?</h3>
+      <p>Yes, for small numbers of codes. QR Gen’s free plan includes five dynamic codes with a scan count and no trial period, and UTM tags are free to use.</p>
+      <h3>Can I add tracking to a code I have already printed?</h3>
+      <p>Not to a static code, because its link is fixed. If the printed code is dynamic, you can add UTM tags to its destination at any time.</p>
+      <h3>Can I see who scanned my code?</h3>
+      <p>No. Scan counts don’t identify anyone. To collect names or phone numbers, ask for them on a form and say how you will use them.</p>
     `,
   }
 ];
